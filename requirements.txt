@@ -1,0 +1,8 @@
+# Install PyTorch separately for the target GPU/CPU. Do not replace a working CUDA installation.
+transformers==5.15.1
+peft==0.21.2
+accelerate==1.13.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+PyYAML>=6,<7
+pytest>=8,<10

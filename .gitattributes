@@ -1,0 +1,2 @@
+# NSE library is hash-pinned: store bytes exactly, never convert line endings.
+nse-library/** -text

@@ -1,0 +1,178 @@
+<div align="center">
+
+<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+
+# Phronesis
+
+**Das nächste Nmap-NSE-Skript, das sich wirklich lohnt**
+
+![Lizenz Apache 2.0](https://img.shields.io/badge/Lizenz-Apache%202.0-E8C46A)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-00E08A)
+![Offline-Entscheidung](https://img.shields.io/badge/Entscheidung-offline-8E1C5B)
+![Plattformen](https://img.shields.io/badge/CPU-Windows%20%7C%20Linux%20%7C%20macOS-4A0E5C)
+
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · **Deutsch** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+[Modellkarte auf Hugging Face](https://huggingface.co/34zY/Phronesis) · [Benutzerdokumentation](docs/index.de.md)
+
+<img src="docs/assets/phronesis-suggest.gif" alt="Phronesis bewertet NSE-Skripte für jeden Port" width="720">
+
+</div>
+
+**Phronesis wertet aus, was dein Scan bereits gefunden hat, und schlägt das nächste sinnvolle NSE-Skript vor. Lohnt sich kein weiterer Lärm mehr, antwortet es mit `STOP`.**
+
+Du übergibst den Zustand des Scans (offene Ports, erkannte Dienste, bisherige Ausgaben) und eine Liste möglicher Skripte. Zurück kommt genau eine Skript-ID oder `STOP`. Der Wrapper zeigt dann den passenden Nmap-Befehl an, führt ihn aber nicht aus.
+
+## Projekt unterstützen
+
+Ein Stern, ein Like oder eine kurze Rückmeldung zu deinem Einsatz hilft schon sehr.
+
+- ⭐ Stern auf GitHub: [github.com/34zY/Phronesis](https://github.com/34zY/Phronesis)
+- ❤️ Like für die Modellkarte: [34zY/Phronesis](https://huggingface.co/34zY/Phronesis)
+- 💖 GitHub Sponsors: [github.com/sponsors/34zY](https://github.com/sponsors/34zY)
+- ☕ Einen Kaffee spendieren: [buymeacoffee.com/34zy](https://buymeacoffee.com/34zy)
+
+## Systemanforderungen
+
+| Ressource | Minimum | Empfohlen |
+|---|---|---|
+| Python | 3.10 | 3.11 |
+| CPU | 64 Bit, 4 Kerne | 8 Kerne oder mehr |
+| RAM | 6 GB (2 GB mit dem GGUF) | 8 GB |
+| Festplatte | 3 GB | 4 GB mit dem GGUF |
+| GPU | keine | optional |
+
+Gemessen auf einer CPU mit 8 Kernen: 2,6 GB RAM nach dem Laden des Modells, 3,6 GB in der Spitze, im Median 0,37 s pro Port. Mehr dazu unter [Installation](docs/installation.de.md#mindestkonfiguration).
+
+## Schnellstart
+
+```powershell
+git clone https://github.com/34zY/Phronesis.git
+cd Phronesis
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install torch
+python -m pip install -r requirements.txt
+python -m pip install -e .
+hf download 34zY/Phronesis --local-dir ship/hf
+phronesis --xml examples/quickstart-scan.xml --top 8
+```
+
+Unter Linux oder macOS aktivierst du die Umgebung stattdessen mit `source .venv/bin/activate`.
+
+Der letzte Befehl liest eine Demo-XML-Datei und erzeugt keinerlei Netzwerkverkehr. Er zeigt das gewählte Skript und den Nmap-Befehl, den du ausführen würdest.
+
+Die Gewichte liegen nicht im Git-Repository. `hf download` legt sie unter `ship/hf` ab, wo Phronesis standardmäßig sucht. Für einen anderen Ordner gibt es `--model-dir`.
+
+## Direkt hinter Nmap
+
+```bash
+nmap -Pn -sV -oX - 10.10.10.5 | phronesis
+```
+
+Mit `-oX -` schreibt Nmap sein XML auf die Standardausgabe. Du bekommst eine Zeile pro Port. `--format jsonl` liefert ein JSON-Objekt pro Entscheidung, `--commands` nur die Nmap-Befehle.
+
+## Mitgelieferte NSE-Bibliothek
+
+`nse-library/` enthält 649 Skripte samt der benötigten `nselib`: die 619 offiziellen Skripte aus Nmap 7.992 und dokumentierte Ergänzungen aus der Community. Phronesis nutzt standardmäßig diese Bibliothek und sucht nirgendwo sonst nach Skripten.
+
+Der automatische Pool umfasst offizielle Skripte aus den Kategorien `safe`, `default`, `discovery`, `version`, `vuln`, `auth` und `info`, außer solchen, die zugleich riskant (`intrusive`, `brute`, `dos`, `exploit`, `malware`, `fuzzer`) oder `external` sind. Riskante offizielle Skripte erfordern `--allow-risky`, Community-Skripte `--all-scripts` und `external`-Skripte `--allow-external`. Dokumentierte, sichere eigene Skripte werden automatisch aufgenommen, sobald `--personal-dir` auf ihren Ordner zeigt; mit `--scripts` erzwingst du jede angegebene ID. Siehe [NSE-Bibliothek](docs/guide/bibliotheque-nse.de.md).
+
+## Was das Tool macht
+
+- Liest eine vorhandene Nmap-XML-Datei und wählt pro Port ein Skript oder `STOP`.
+- Nimmt XML über die Standardeingabe an, `nmap ... -oX - ziel | phronesis` funktioniert also direkt.
+- Kann selbst einen `-sV`-Scan gegen ein freigegebenes Ziel starten und danach ein Skript vorschlagen.
+- Führt ein Skript nur aus, wenn du `--run` angibst.
+- Listet die gesamte Bibliothek mit `phronesis --catalog`.
+- Läuft lokal auf der CPU. Das Modell ist rund 988 MB groß als Safetensors oder 531 MB als Q8_0-GGUF.
+
+## Ergebnisse
+
+171 Laborkontexte, für jede Methode derselbe Prompt und dieselben Einstellungen:
+
+| Methode | Trifft die beste Aktion | Treffer ohne STOP | Mittlerer Regret | STOP | Ungültige Ausgaben |
+|---|---:|---:|---:|---:|---:|
+| Immer STOP | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
+| Einfache Regel | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
+| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
+| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
+| Phronesis GGUF Q8_0, JSON-Schema | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| Orakel (Obergrenze) | 100 % | 100 % | 0 | 66,7 % | 0 % |
+
+Das Safetensors-Modell hört bei allen 114 Kontexten auf, in denen `STOP` richtig ist, und findet in 35 der übrigen 57 genau das beste Skript. Die GGUF-Zeile ohne Schema nutzt einen toleranten Parser: Bei striktem JSON sind 54,4 % der Antworten unbrauchbar.
+
+Vorsicht bei diesen Zahlen: Das Modell kannte diese Kontexte aus dem Training. Bei 124 Kontexten, die es nie gesehen hat, fällt der Top-1-Wert auf 0,81 %, und `STOP` kommt kein einziges Mal. Auf neue Umgebungen überträgt es sein Wissen also noch nicht. Alle Details stehen im [Benchmark](docs/benchmark.de.md).
+
+## Verwendung
+
+Eine vorhandene XML-Datei auswerten:
+
+```bash
+phronesis --xml pfad/zum/scan.xml --top 8
+```
+
+Ein Ziel scannen, für das du eine Freigabe hast:
+
+```bash
+phronesis 10.10.10.5 -p 80,443
+```
+
+Unter Windows verwendet Phronesis das Nmap aus dem `PATH` und weicht notfalls auf WSL aus. Gib `--run` nur an, wenn das vorgeschlagene Skript wirklich laufen soll. Alle Optionen und Ausgabeformate stehen im [Benutzerhandbuch](docs/guide/utilisation.de.md).
+
+## Sortierte Vorschläge
+
+`phronesis suggest` sortiert pro Port mehrere Skripte und zeigt für jedes eine Wahrscheinlichkeit an, auch für eigene Skripte.
+
+```bash
+phronesis suggest --xml scan.xml --all-scripts --top-k 5
+phronesis suggest --xml scan.xml --templates templates --format jsonl
+phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
+```
+
+Diese Wahrscheinlichkeiten gelten nur für Zustände, die dem Trainingslabor ähneln, und sie sind nicht kalibriert. Hat ein Port mehr Kandidaten oder einen längeren Prompt als alles im Training, gibt `suggest` eine Warnung aus. Mit YAML-Templates kannst du Skripte je nach Dienst, Produkt, Port oder Befund bevorzugen, ausschließen oder ergänzen. Siehe [Vorschläge und Templates](docs/guide/suggestions.de.md).
+
+## Eigene Skripte und Updates
+
+```bash
+phronesis index --personal ./meine-skripte --output ./meine-skripte/catalog.jsonl
+phronesis suggest --xml scan.xml --personal-dir ./meine-skripte
+phronesis update-db --check
+phronesis update-db --source-dir ./nse-scripts
+phronesis update-db --registry nseft-sources.json --source nmap-official-tarball --online --dry-run
+```
+
+Dokumentierte und sichere eigene Skripte werden automatisch aus ihrem Ordner übernommen. `update-db` baut die Bibliothek in einem separaten Bereich neu auf, prüft jeden Hash, sichert die vorherige Version und kann ein Rollback durchführen.
+
+## Modellformate
+
+- Safetensors, rund 988 MB, genutzt von `phronesis` und `nmap_select.py`.
+- Q8_0-GGUF, rund 531 MB, für `llama.cpp` mit `--jinja`.
+
+Das GGUF packt seine Antwort manchmal in Markdown-Codeblöcke. Plane also einen toleranten Parser ein und prüfe das Verhalten mit deinen eigenen Daten. Ein `json_schema`, das `action` auf die Kandidaten-IDs und `STOP` beschränkt, senkt die ungültigen Ausgaben im Test auf 0 %, macht die Entscheidungen aber nicht besser.
+
+## Dokumentation
+
+- [Startseite](docs/index.de.md)
+- [Installation](docs/installation.de.md)
+- [Schnellstart](docs/quickstart.de.md)
+- [Das Modell](docs/modele.de.md)
+- [Benchmark](docs/benchmark.de.md)
+- [NSE-Bibliothek](docs/guide/bibliotheque-nse.de.md)
+- [Vorschläge und Templates](docs/guide/suggestions.de.md)
+- [Verwendung](docs/guide/utilisation.de.md)
+- [Funktionsweise](docs/guide/architecture.de.md)
+- [Sicherheit](docs/guide/securite.de.md)
+- [Bereitstellung](docs/guide/deploiement.de.md)
+- [Lizenz und Links](docs/guide/references.de.md)
+
+## Einschränkungen
+
+- Ein Vorschlag bedeutet nicht, dass Ziel oder Umfang freigegeben sind.
+- Der Benchmark stammt aus einem kontrollierten Labor, nicht aus echten Kundenprojekten.
+- `--run` führt die vorgeschlagenen Skripte tatsächlich aus. Prüfe vorher Befehl, Skript und Ziel.
+- Eigene NSE-Skripte sind ausführbarer Code, den du selbst mitbringst.
+
+## Lizenz
+
+Projekt und Modell stehen unter der Apache-2.0-Lizenz. Siehe `LICENSE`.

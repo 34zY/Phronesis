@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "method": "sequence",
+  "temperature": 1.0,
+  "calibrated": false,
+  "calibration_scope": "none",
+  "target_format": "json_space+eos",
+  "limitations": [
+    "No temperature has been fitted on fresh held-out contexts.",
+    "The shipped model was distilled from all RLVR splits, so validation and test are in-sample.",
+    "Scores are conditional on the supplied candidate list and are ranking scores, not validated probabilities."
+  ]
+}

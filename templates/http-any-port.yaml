@@ -1,0 +1,12 @@
+schema: 1
+id: http-any-port
+description: Prefer HTTP-aware discovery wherever an HTTP service is exposed.
+when:
+  service: [http, https, http-alt, http-proxy, ssl/http, domain]
+  product: ["*nginx*", "*apache*", "*httpd*", "*tomcat*", "*caddy*"]
+apply:
+  scripts: ["http-*", "ssl-*"]
+  add: ["http-title"]
+  exclude: ["http-brute", "*-dos"]
+  logit_boost: 0.7
+  stop: false

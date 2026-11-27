@@ -1,0 +1,314 @@
+/* Phronesis - couche thème par-dessus MkDocs Material.
+   À copier vers docs/assets/theme.css (référencé par extra_css).
+   Aucune fonte externe, aucun JavaScript. */
+
+/* ---- Variables ---- */
+:root {
+  --ph-primary: #8E1C5B;        /* magenta prune de l'en-tête du logo */
+  --ph-primary-dark: #5B0F3A;
+  --ph-primary-light: #D0457F;
+  --ph-accent: #00E08A;         /* vert émeraude des liens et accents */
+  --ph-purple: #4A0E5C;         /* violet profond du capuchon */
+  --ph-gold: #E8C46A;           /* or des cadres et du titre */
+  --ph-info: #9C6BFF;
+  --ph-ok: #00E08A;
+  --ph-warn: #E8A33D;
+  --ph-danger: #FF4D6D;
+  --ph-radius: 10px;
+}
+
+/* Branchement sur les variables Material (palette: primary/accent "custom") */
+:root {
+  --md-primary-fg-color: var(--ph-primary);
+  --md-primary-fg-color--light: var(--ph-primary-light);
+  --md-primary-fg-color--dark: var(--ph-primary-dark);
+  --md-accent-fg-color: var(--ph-accent);
+  --md-typeset-a-color: var(--ph-primary-dark);
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #6E1246;
+  --md-primary-fg-color--light: var(--ph-primary-light);
+  --md-primary-fg-color--dark: #3D0826;
+  --md-typeset-a-color: var(--ph-accent);
+  --md-default-bg-color: #140A12;
+  --md-default-bg-color--light: #1C0E19;
+  --md-code-bg-color: #1E0F1C;
+  --md-code-fg-color: #F3E4EA;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ph-accent) 30%, transparent);
+}
+
+/* ---- Boutons : icônes alignées et largeurs régulières ---- */
+.md-typeset .md-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+.md-typeset .md-button svg {
+  height: 1.1em;
+  width: 1.1em;
+  fill: currentColor;
+  flex: none;
+}
+.ph-hero .md-button { min-width: 15.5rem; }
+/* Le bouton est enveloppé dans un <p> : c'est lui qui doit être poussé en bas */
+.ph-card > p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+.ph-card .md-button {
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+}
+@media screen and (max-width: 480px) {
+  .ph-hero .md-button { min-width: 0; width: 100%; }
+}
+
+/* ---- Bannière visuelle ---- */
+.ph-banner {
+  margin-block: 0 1.2rem;
+}
+.ph-banner img {
+  display: block;
+  width: 100%;
+  border-radius: var(--ph-radius);
+  box-shadow: 0 4px 18px rgb(0 0 0 / .25);
+}
+
+/* ---- Bandeau hero ----
+   Usage markdown (avec md_in_html + attr_list) :
+   <div class="ph-hero" markdown="1"> ... </div> */
+.ph-hero {
+  background: linear-gradient(135deg,
+    #7A1348 0%, var(--ph-purple) 50%, #063B2E 100%);
+  border: 1px solid color-mix(in srgb, var(--ph-gold) 45%, transparent);
+  color: #FFF6EC;
+  border-radius: var(--ph-radius);
+  padding: 2.2rem 1.6rem;
+  margin-block: 0 1.6rem;
+}
+.ph-hero h1 {
+  margin-block-start: 0;
+  color: #FFF6EC;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ph-hero strong { color: var(--ph-gold); }
+.ph-hero > :last-child { margin-block-end: 0; }
+.ph-hero p { opacity: .93; }
+.ph-hero code,
+.ph-hero :not(pre) > code {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+.ph-hero a:not(.md-button) { color: #fff; text-decoration: underline; }
+.ph-hero .md-button {
+  color: #fff;
+  border-color: rgb(255 255 255 / .6);
+}
+.ph-hero .md-button:hover {
+  background: rgb(255 255 255 / .16);
+  border-color: #fff;
+  color: #fff;
+}
+.ph-hero .md-button--primary {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ph-primary-dark);
+}
+.ph-hero .md-button--primary:hover {
+  background: rgb(255 255 255 / .88);
+  color: var(--ph-primary-dark);
+}
+
+/* ---- Admonitions : une couleur par type ---- */
+.md-typeset .admonition {
+  --ph-adm: var(--ph-info);
+  border: none;
+  border-left: 4px solid var(--ph-adm);
+  border-radius: 0 var(--ph-radius) var(--ph-radius) 0;
+  background: color-mix(in srgb, var(--ph-adm) 7%, var(--md-default-bg-color));
+  box-shadow: 0 1px 3px rgb(0 0 0 / .12);
+}
+.md-typeset .admonition.note,
+.md-typeset .admonition.abstract,
+.md-typeset .admonition.summary,
+.md-typeset .admonition.tldr   { --ph-adm: var(--ph-info); }
+.md-typeset .admonition.tip,
+.md-typeset .admonition.success { --ph-adm: var(--ph-ok); }
+.md-typeset .admonition.question,
+.md-typeset .admonition.help,
+.md-typeset .admonition.info    { --ph-adm: var(--ph-purple); }
+.md-typeset .admonition.warning,
+.md-typeset .admonition.caution,
+.md-typeset .admonition.attention { --ph-adm: var(--ph-warn); }
+.md-typeset .admonition.danger,
+.md-typeset .admonition.error,
+.md-typeset .admonition.bug     { --ph-adm: var(--ph-danger); }
+.md-typeset .admonition.example { --ph-adm: var(--ph-primary); }
+.md-typeset .admonition-title {
+  background: color-mix(in srgb, var(--ph-adm) 14%, transparent);
+  color: inherit;
+}
+.md-typeset details summary { color: inherit; }
+
+/* ---- Tableaux : en-tête arrondi, zebra ---- */
+.md-typeset table:not([class]) {
+  border: none;
+  border-radius: var(--ph-radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .12);
+  font-size: .8rem;
+}
+.md-typeset thead th {
+  background: var(--ph-primary);
+  color: #fff;
+  border-bottom: none;
+}
+.md-typeset tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--ph-primary) 5%, transparent);
+}
+[data-md-color-scheme="slate"] .md-typeset tbody tr:nth-child(even) {
+  background: rgb(255 255 255 / .04);
+}
+
+/* ---- Blocs de code : garder les couleurs Pygments, juste la caisse ---- */
+.md-typeset .highlight {
+  border-radius: var(--ph-radius);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .18);
+}
+.md-typeset .highlight pre,
+.md-typeset .highlight code { border-radius: var(--ph-radius); }
+.md-typeset code:not(.highlight) {
+  /* code inline : fond teal très clair, texte sombre, lisible dans les deux thèmes */
+  background: color-mix(in srgb, var(--ph-primary) 10%, var(--md-code-bg-color));
+  color: var(--md-code-fg-color);
+}
+
+/* ---- Couleurs de syntaxe alignées sur le logo ----
+   Material ne garantit pas le rendu de pygments_style, donc on fixe les
+   jetons utiles. Le reste tombe sur le style du thème. */
+/* Thème clair : teintes foncées, lisibles sur fond clair */
+.md-typeset .highlight .k,
+.md-typeset .highlight .kd,
+.md-typeset .highlight .kn,
+.md-typeset .highlight .kr { color: #A81250; font-weight: 600; }
+.md-typeset .highlight .s,
+.md-typeset .highlight .s1,
+.md-typeset .highlight .s2,
+.md-typeset .highlight .sb,
+.md-typeset .highlight .se { color: #8A5B00; }
+.md-typeset .highlight .nf,
+.md-typeset .highlight .nb,
+.md-typeset .highlight .nc { color: #00694F; }
+.md-typeset .highlight .mi,
+.md-typeset .highlight .mf,
+.md-typeset .highlight .m { color: #5B2E8F; }
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1,
+.md-typeset .highlight .cm { color: #6B5B6E; font-style: italic; }
+
+/* Thème sombre : teintes vives du logo */
+[data-md-color-scheme="slate"] .md-typeset .highlight .k,
+[data-md-color-scheme="slate"] .md-typeset .highlight .kd,
+[data-md-color-scheme="slate"] .md-typeset .highlight .kn,
+[data-md-color-scheme="slate"] .md-typeset .highlight .kr { color: #FF6EC7; }
+[data-md-color-scheme="slate"] .md-typeset .highlight .s,
+[data-md-color-scheme="slate"] .md-typeset .highlight .s1,
+[data-md-color-scheme="slate"] .md-typeset .highlight .s2,
+[data-md-color-scheme="slate"] .md-typeset .highlight .sb,
+[data-md-color-scheme="slate"] .md-typeset .highlight .se { color: var(--ph-gold); }
+[data-md-color-scheme="slate"] .md-typeset .highlight .nf,
+[data-md-color-scheme="slate"] .md-typeset .highlight .nb,
+[data-md-color-scheme="slate"] .md-typeset .highlight .nc { color: var(--ph-accent); }
+[data-md-color-scheme="slate"] .md-typeset .highlight .mi,
+[data-md-color-scheme="slate"] .md-typeset .highlight .mf,
+[data-md-color-scheme="slate"] .md-typeset .highlight .m { color: #B79CFF; }
+[data-md-color-scheme="slate"] .md-typeset .highlight .c,
+[data-md-color-scheme="slate"] .md-typeset .highlight .c1,
+[data-md-color-scheme="slate"] .md-typeset .highlight .cm { color: #9A8A9E; }
+
+/* ---- Cartes "prochaines étapes", grille 3 colonnes ----
+   <div class="ph-cards" markdown="1">
+     <div class="ph-card ph-card--primary" markdown="1"> ### Titre ... </div>
+     ...
+   </div> */
+.ph-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1.2rem;
+}
+.ph-card {
+  --ph-card: var(--ph-primary);
+  background: var(--md-default-bg-color);
+  border: 1px solid color-mix(in srgb, var(--ph-gold) 28%, transparent);
+  border-top: 3px solid var(--ph-card);
+  border-radius: var(--ph-radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ph-card {
+  display: flex;
+  flex-direction: column;
+}
+.ph-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .14);
+}
+.ph-card > h3,
+.ph-card > .md-typeset h3 { margin-block-start: 0; }
+.ph-card > :last-child { margin-block-end: 0; }
+.ph-card--accent  { --ph-card: var(--ph-accent); }
+.ph-card--purple  { --ph-card: var(--ph-purple); }
+.ph-card--info    { --ph-card: var(--ph-info); }
+.ph-card--ok      { --ph-card: var(--ph-ok); }
+
+/* ---- Badges pillules ----
+   <span class="ph-badge">Nouveau</span>
+   <span class="ph-badge ph-badge--warn">BETA</span> */
+.ph-badge {
+  --ph-badge: var(--ph-primary);
+  display: inline-block;
+  padding: .15rem .65rem;
+  border-radius: 999px;
+  background: var(--ph-badge);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ph-badge--accent  { --ph-badge: var(--ph-accent); }
+.ph-badge--purple  { --ph-badge: var(--ph-purple); }
+.ph-badge--ok      { --ph-badge: var(--ph-ok); }
+.ph-badge--warn    { --ph-badge: var(--ph-warn); }
+.ph-badge--danger  { --ph-badge: var(--ph-danger); }
+.ph-badge--info    { --ph-badge: var(--ph-info); }
+
+/* ---- Ajustements thème sombre ---- */
+[data-md-color-scheme="slate"] .ph-card {
+  border-color: rgb(255 255 255 / .12);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .5);
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition {
+  box-shadow: 0 1px 3px rgb(0 0 0 / .5);
+}
+
+/* ---- Mobile (360 px) ---- */
+@media screen and (max-width: 720px) {
+  .ph-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+@media screen and (max-width: 480px) {
+  .ph-cards { grid-template-columns: 1fr; }
+  .ph-hero { padding: 1.5rem 1rem; }
+  .ph-hero h1 { font-size: 1.6rem; }
+}

@@ -1,0 +1,25 @@
+# Phronesis profile: data only, no code.
+# Every key is optional; explicit CLI flags win. Relative paths resolve from this file.
+schema: 1
+
+templates:
+  - wordpress.yaml
+
+top: 12              # max candidates kept for the one-action path
+max_candidates: 24   # candidates scored by `suggest`
+top_k: 5             # suggestions displayed
+
+min_prob: 0.05       # drop scripts below this probability
+stop_threshold: 0.5  # STOP wins above this probability
+
+format: lines        # lines | table | jsonl | commands
+method: sequence     # sequence | generative
+
+all_scripts: false   # include safe community scripts
+allow_risky: false   # include intrusive/brute/dos/exploit scripts
+allow_external: false  # include scripts that contact a third party
+
+# personal_dir: ../mes-scripts
+# datadir: ../nse-library
+# model_dir: ../ship/hf
+# device: cpu

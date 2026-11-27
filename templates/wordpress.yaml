@@ -1,0 +1,11 @@
+schema: 1
+id: wordpress-detected
+description: Boost WordPress enumeration when the state fingerprints WordPress.
+when:
+  findings: ["*wordpress*"]
+apply:
+  scripts: ["http-wordpress-*"]
+  add: ["http-wordpress-info"]
+  exclude: ["http-wordpress-brute", "http-wordpress-users"]
+  logit_boost: 1.2
+  stop: false

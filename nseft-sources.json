@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "name": "nmap-official",
+      "kind": "local",
+      "path": "D:/nse-scripts/nmap-official",
+      "url": "https://github.com/nmap/nmap",
+      "sha256": null,
+      "license": "NPSL-0.95",
+      "review_status": "approved",
+      "allowed_paths": ["scripts", "nselib", "LICENSE"]
+    },
+    {
+      "name": "nmap-official-tarball",
+      "kind": "archive",
+      "url": "https://github.com/nmap/nmap/archive/f06480daed9a9b2cdce61904222cc87788afdf84.tar.gz",
+      "target_dir": "nmap-official",
+      "sha256": "793b49dc2728b70a263baceb2785ae7def9c68ed4fb582dbae6e7ee8314eaed8",
+      "license": "NPSL-0.95",
+      "review_status": "approved",
+      "allowed_paths": ["scripts", "nselib", "LICENSE"]
+    },
+    {
+      "name": "cldrn",
+      "kind": "local",
+      "path": "D:/nse-scripts/nmap-nse-scripts-cldrn",
+      "url": "https://github.com/cldrn/nmap-nse-scripts",
+      "sha256": null,
+      "license": "none",
+      "review_status": "pending",
+      "allowed_paths": ["."]
+    },
+    {
+      "name": "hackertarget",
+      "kind": "local",
+      "path": "D:/nse-scripts/nmap-nse-scripts-hackertarget",
+      "url": "https://github.com/hackertarget/nmap-nse-scripts",
+      "sha256": null,
+      "license": "GPL-3.0",
+      "review_status": "pending",
+      "allowed_paths": ["."]
+    },
+    {
+      "name": "vulners",
+      "kind": "local",
+      "path": "D:/nse-scripts/nmap-vulners",
+      "url": "https://github.com/vulnersCom/nmap-vulners",
+      "sha256": null,
+      "license": "NPSL-0.95",
+      "review_status": "pending",
+      "allowed_paths": ["."]
+    },
+    {
+      "name": "psc4re",
+      "kind": "local",
+      "path": "D:/nse-scripts/NSE-scripts",
+      "url": "https://github.com/psc4re/NSE-scripts",
+      "sha256": null,
+      "license": "none",
+      "review_status": "pending",
+      "allowed_paths": ["."]
+    },
+    {
+      "name": "emadshanab-collection",
+      "kind": "local",
+      "path": "D:/nse-scripts/Nmap-NSE-scripts-collection",
+      "url": "https://github.com/emadshanab/Nmap-NSE-scripts-collection",
+      "sha256": null,
+      "license": "none",
+      "review_status": "pending",
+      "allowed_paths": ["."]
+    }
+  ]
+}

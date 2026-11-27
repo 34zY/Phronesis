@@ -1,0 +1,4386 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-22T09:48:12Z",
+  "sources": {
+    "nmap-official": {
+      "url": "https://github.com/nmap/nmap",
+      "commit": "f06480daed9a9b2cdce61904222cc87788afdf84",
+      "version": "7.992",
+      "license": "NPSL-0.95"
+    },
+    "cldrn": {
+      "url": "https://github.com/cldrn/nmap-nse-scripts",
+      "commit": "4fcc9e1a445bb4ff53a22df68d5ee5b279c3a55d",
+      "license": "unlicensed",
+      "license_file": null
+    },
+    "hackertarget": {
+      "url": "https://github.com/hackertarget/nmap-nse-scripts",
+      "commit": "2d65c20a449111be2c66130f9eea2cb4772d4165",
+      "license": "see LICENSE",
+      "license_file": "LICENSE"
+    },
+    "vulners": {
+      "url": "https://github.com/vulnersCom/nmap-vulners",
+      "commit": "47c73ec5addcaad04904f233c6f85dfe76c58ed5",
+      "license": "see LICENSE",
+      "license_file": "LICENSE"
+    },
+    "psc4re": {
+      "url": "https://github.com/psc4re/NSE-scripts",
+      "commit": "b9aa5cdc49d353707fecbf2bc42215b5c337c24c",
+      "license": "unlicensed",
+      "license_file": null
+    },
+    "personal": {
+      "url": "local personal scripts",
+      "commit": null,
+      "license": "unlicensed",
+      "license_file": null
+    }
+  },
+  "counts": {
+    "official_scripts": 619,
+    "community_scripts": 30,
+    "scripts": 649,
+    "files": 1004,
+    "default_safe": 364,
+    "community_duplicates": 63
+  },
+  "duplicates": [
+    {
+      "script_id": "http-awstatstotals-exec",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-axis2-dir-traversal",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-cakephp-version",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-default-accounts",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-form-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-google-malware",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-huawei-hg5xx-vuln",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-joomla-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-litespeed-sourcecode-download",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-majordomo2-dir-traversal",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-phpself-xss",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-trace",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-vuln-cve2012-1823",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-waf-detect",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-wordpress-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-cfind-ls",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-cmove",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-get",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-info",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-ping",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "dicom-store-fuzzer",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "hostmap-crtsh",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "hostmap",
+      "source": "cldrn",
+      "reason": "duplicate of community"
+    },
+    {
+      "script_id": "http-adobe-coldfusion-apsa1301",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-awstatstotals-exec",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-axis2-dir-traversal",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-cakephp-version",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-coldfusion-subzero",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-default-accounts",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-email-harvest",
+      "source": "cldrn",
+      "reason": "duplicate of community"
+    },
+    {
+      "script_id": "http-form-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-google-malware",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-huawei-hg5xx-vuln",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-iis-short-name-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-joomla-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-litespeed-sourcecode-download",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-majordomo2-dir-traversal",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-method-tamper",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-phpself-xss",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-tplink-dir-traversal",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-trace",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-vuln-cve2012-1823",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-vuln-cve2013-0156",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-vuln-cve2015-1635",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-waf-detect",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-wordpress-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-wordpress-enum",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "huawei5xx-udp-info",
+      "source": "cldrn",
+      "reason": "duplicate of community"
+    },
+    {
+      "script_id": "mikrotik-routeros-brute",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "mysql-vuln-cve2012-2122",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-conficker",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-cve2009-3103",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-ms06-025",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-ms07-029",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-ms08-067",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-ms17-010",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "smb-vuln-regsvc-dos",
+      "source": "cldrn",
+      "reason": "duplicate of official"
+    },
+    {
+      "script_id": "http-shellshock-spider",
+      "source": "cldrn",
+      "reason": "duplicate of community"
+    },
+    {
+      "script_id": "nse-script-template",
+      "source": "cldrn",
+      "reason": "duplicate of community"
+    },
+    {
+      "script_id": "vulners",
+      "source": "vulners",
+      "reason": "duplicate of official"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/acarsd-info.nse",
+      "sha256": "4d088f9fe599a1b1218944dbba3dbf33ede88685e8d1b6e0110afc12c64fff2f"
+    },
+    {
+      "path": "scripts/address-info.nse",
+      "sha256": "f2c1ae6524f996f064ae53028d44de50301bdb027e43bfbbdd0d388c0ddff853"
+    },
+    {
+      "path": "scripts/afp-brute.nse",
+      "sha256": "7208ffe8c49f4b570b20aa4a4484c0863ea0d9a0cb0eb19251ff81e7fc17359e"
+    },
+    {
+      "path": "scripts/afp-ls.nse",
+      "sha256": "476317896c3d9635df8d495a37fa628ebbf5e5623174d22dd207eb6a077bded7"
+    },
+    {
+      "path": "scripts/afp-path-vuln.nse",
+      "sha256": "af08d0ba69454d74c6921ed2e9224d0892f1bf16824117c328f0683ab7afebb3"
+    },
+    {
+      "path": "scripts/afp-serverinfo.nse",
+      "sha256": "cfd8e552453817339e0751f925cce2d7d2fce3e88e978fbce0311ef6401b116d"
+    },
+    {
+      "path": "scripts/afp-showmount.nse",
+      "sha256": "7291c13d1bc28501d509163b1f7a034eb5a23fccb0290d81ba765886c1e88805"
+    },
+    {
+      "path": "scripts/ajp-auth.nse",
+      "sha256": "39abd85ab4dbffbd973c354270e50a11b988c187acf8357b0f83ec64e972688f"
+    },
+    {
+      "path": "scripts/ajp-brute.nse",
+      "sha256": "6a8c3e73e20dab673aa959a3234731e6e0412ebaa61881ae58840bf61fd7333a"
+    },
+    {
+      "path": "scripts/ajp-headers.nse",
+      "sha256": "2413550905da964233b77c6d1a12e74a6f6c87b6c52a997b5d23143ecf3925b3"
+    },
+    {
+      "path": "scripts/ajp-methods.nse",
+      "sha256": "1a574da05dbacdb80c936860fbfb45c0855353d435e5360b0dc6acbdde72b52c"
+    },
+    {
+      "path": "scripts/ajp-request.nse",
+      "sha256": "0fe272d78a3e481f655eb4115efa572b384db1e156219792662760988341f33e"
+    },
+    {
+      "path": "scripts/allseeingeye-info.nse",
+      "sha256": "0e2de96902739a114718efe9b1ad83c9051179117b60306379add09282642424"
+    },
+    {
+      "path": "scripts/amqp-info.nse",
+      "sha256": "6c4771ec0a93a841f643e5df73ea15c45d7e6166717174788df48d246711a106"
+    },
+    {
+      "path": "scripts/asn-query.nse",
+      "sha256": "a458d5dcebc5c4bca1f0d7d9144b3fbd67e23d30015468fad09f12f952aa5d55"
+    },
+    {
+      "path": "scripts/auth-owners.nse",
+      "sha256": "ac3597d7a05ae5e26e0a03a67783864d8f16c577cec60ad6c3982dc13df8e8ff"
+    },
+    {
+      "path": "scripts/auth-spoof.nse",
+      "sha256": "eafe9209c8b0f14586fbbaefbe222dfa3aa4fdb0132a0d5178ebd077dd7e36af"
+    },
+    {
+      "path": "scripts/backorifice-brute.nse",
+      "sha256": "487d676125d4343908ed7eb1cfa9a46fa9d0288855ac8ba02d583464d118b69c"
+    },
+    {
+      "path": "scripts/backorifice-info.nse",
+      "sha256": "8570675cb080ae3d64e64105ee6ad4acd89c7194112f152dc8600bcb329696a9"
+    },
+    {
+      "path": "scripts/bacnet-info.nse",
+      "sha256": "8f878e1b87dd162375d548ef6a23ddebebc620116ae88a0622e38814a0d72fe6"
+    },
+    {
+      "path": "scripts/banner.nse",
+      "sha256": "4147d897eba3a55abd7cbe66f68aa17b3eeffbdf281cfca4ad2a7396bd651038"
+    },
+    {
+      "path": "scripts/bitcoin-getaddr.nse",
+      "sha256": "0c577d1d6dae7bbd3affe6c5c741d7ad381669069ba54f55395b44b68d4c8b5c"
+    },
+    {
+      "path": "scripts/bitcoin-info.nse",
+      "sha256": "3a015036d75781eade6bb37781623535abbe5d0f7133703601681452b91cb8a5"
+    },
+    {
+      "path": "scripts/bitcoinrpc-info.nse",
+      "sha256": "27f869ad1904257f0ddc6cad9837f0b637aef02da980ea08b829b7aaa0b7331a"
+    },
+    {
+      "path": "scripts/bittorrent-discovery.nse",
+      "sha256": "fb74d608809d9b24ae2c9e0e6fe2f952a8ddd63b2a55fe7f31d583845326943e"
+    },
+    {
+      "path": "scripts/bjnp-discover.nse",
+      "sha256": "c6a6f5fc642c53cf5b9a79810e8daeb2dbc524c92c91f076212deb5c5b5ec740"
+    },
+    {
+      "path": "scripts/broadcast-ataoe-discover.nse",
+      "sha256": "fe9d137a04fb67e7c7054f55e0f2632f025e337dd6db4ee0dfb034af8b606be3"
+    },
+    {
+      "path": "scripts/broadcast-avahi-dos.nse",
+      "sha256": "567e2ebe5678c3d05b70c2511f5843388f723121c15102a952df15eb2d97de9e"
+    },
+    {
+      "path": "scripts/broadcast-bjnp-discover.nse",
+      "sha256": "c73bd6a90873af1f61e46a0983af89be5d130740a25beab9cabab0c86bca8c55"
+    },
+    {
+      "path": "scripts/broadcast-db2-discover.nse",
+      "sha256": "e86f2f64a9224f63236eb1af0cfd81562f358bd5d3ac8cc503403c4f60b03885"
+    },
+    {
+      "path": "scripts/broadcast-dhcp-discover.nse",
+      "sha256": "95d69ef864cbc87044e1736a9ae420d98b1225ccb12e8861a8f404039acead33"
+    },
+    {
+      "path": "scripts/broadcast-dhcp6-discover.nse",
+      "sha256": "d937e3f76880ce783968d4ce8b2d6f9d8c997a3e6276bd3472ac93bcb722fd55"
+    },
+    {
+      "path": "scripts/broadcast-dns-service-discovery.nse",
+      "sha256": "75e03eab0e3ad85cc653ec4ac5ca8d7c65e71af8e74e58b68604b84d20a5848d"
+    },
+    {
+      "path": "scripts/broadcast-dropbox-listener.nse",
+      "sha256": "321223c8be35c1008d55b84855d4c4bed39cd39858b2538432858bf892dbd477"
+    },
+    {
+      "path": "scripts/broadcast-eigrp-discovery.nse",
+      "sha256": "71de1ecc0a58a3cd0d5c3c3b5dabbd330f73840894a19bee084a4f1fe0a1b7ea"
+    },
+    {
+      "path": "scripts/broadcast-hid-discoveryd.nse",
+      "sha256": "fac72a1f2ae86f6f6119088c463aeccd6aa78528cadcd2605d7b12b01066698f"
+    },
+    {
+      "path": "scripts/broadcast-igmp-discovery.nse",
+      "sha256": "fc4c3b62054c7a8787da6f886c943a4355d611dfba4f84e18e013b796b4a069e"
+    },
+    {
+      "path": "scripts/broadcast-jenkins-discover.nse",
+      "sha256": "4d7e25361c930b079ea1a908c919633d9673a2ba9911b38f7909eebd0a948b11"
+    },
+    {
+      "path": "scripts/broadcast-listener.nse",
+      "sha256": "878548ba261fb1f8738e01280f15f98faaf7c7de6f96e36c5f338b4eaa5b5949"
+    },
+    {
+      "path": "scripts/broadcast-ms-sql-discover.nse",
+      "sha256": "fdac4137b6cecb5ef94d2b1d09dddcb3c86df5d6f0c6a9e8d5e0535fb92fdd7b"
+    },
+    {
+      "path": "scripts/broadcast-netbios-master-browser.nse",
+      "sha256": "ce8e295597ea639041552ece8647ddf13374a684298306d4e7bcf9f743a5cea5"
+    },
+    {
+      "path": "scripts/broadcast-networker-discover.nse",
+      "sha256": "96f67151713c0b5f6401dca74edb3af6ec1ff969f04b1ddba782943469b33f37"
+    },
+    {
+      "path": "scripts/broadcast-novell-locate.nse",
+      "sha256": "8c57c9b3cb3d71d3e033988128df5ecbb3e0a42424da5608cd390ea31cc488bc"
+    },
+    {
+      "path": "scripts/broadcast-ospf2-discover.nse",
+      "sha256": "dc959c3b8275a1b64b26931f61451be38ccb7a9f380873c1da62ffad0a60c6c4"
+    },
+    {
+      "path": "scripts/broadcast-pc-anywhere.nse",
+      "sha256": "61f27dc02d5445313845c2c3615e5dbbb37076c28b6b4edc18a4740fcc4cf97a"
+    },
+    {
+      "path": "scripts/broadcast-pc-duo.nse",
+      "sha256": "8e40318c15f8026403ae842478a205d6ab5125da86dc74b3cead25d3d8b2523e"
+    },
+    {
+      "path": "scripts/broadcast-pim-discovery.nse",
+      "sha256": "b4e567fb171ae456c09ea1e4c778f3dd2d43a24d643a48a9d470b54d6d78cc8c"
+    },
+    {
+      "path": "scripts/broadcast-ping.nse",
+      "sha256": "c161789bcec817da7e46c14384239b5403f9b7ed497d725270eb54dacccba2a7"
+    },
+    {
+      "path": "scripts/broadcast-pppoe-discover.nse",
+      "sha256": "71dd2a91fa0ff7cc2a5cc1ac91bac03d2da22519f0e4425f51f1f0d3a5878823"
+    },
+    {
+      "path": "scripts/broadcast-rip-discover.nse",
+      "sha256": "a448d27547d644113ae2ae8342e3aff89781452d91b64a107d0f0ebe99a981f7"
+    },
+    {
+      "path": "scripts/broadcast-ripng-discover.nse",
+      "sha256": "00eda1f4f97e03a2371caa17104a5ac579fde3af3af9445941cd216d978f933d"
+    },
+    {
+      "path": "scripts/broadcast-sonicwall-discover.nse",
+      "sha256": "5a4e5965da09a62f50850ead386c5bdf8e2ec95dcc27e1cde4806ef441229e55"
+    },
+    {
+      "path": "scripts/broadcast-sybase-asa-discover.nse",
+      "sha256": "136daf8259af5efc3beb0a26d9803933bc842c0168375828d5bf40143e9cb6de"
+    },
+    {
+      "path": "scripts/broadcast-tellstick-discover.nse",
+      "sha256": "b6095d936e601b24371871292946a6b8201c4aa9497ccd1f5b60fafd79685e85"
+    },
+    {
+      "path": "scripts/broadcast-upnp-info.nse",
+      "sha256": "75ca47e04dd03059e4df646b336dfcf4f0d4dead34b11de719c6b7c250857235"
+    },
+    {
+      "path": "scripts/broadcast-versant-locate.nse",
+      "sha256": "bbd73fa5c02ae7dce01e25ff22b125640b856a8e73596256a01dfbfc6ce5a611"
+    },
+    {
+      "path": "scripts/broadcast-wake-on-lan.nse",
+      "sha256": "1d418829d15e87c1aaa3a31e4a7b3e6d064ccb93ed90e8ab1fd737e8d574162e"
+    },
+    {
+      "path": "scripts/broadcast-wpad-discover.nse",
+      "sha256": "26c03fec9ab873c590d903a1bdca3953f2a66afc073c69487f040569c3b269ab"
+    },
+    {
+      "path": "scripts/broadcast-wsdd-discover.nse",
+      "sha256": "5a47742e1632db944b9967e630ade4ce9313bb98c0ec5c90f0134d37bfe05a0c"
+    },
+    {
+      "path": "scripts/broadcast-xdmcp-discover.nse",
+      "sha256": "fbd32533633f89a3480074c582649fcd11ee43b62a7d3ae43f4cfe8f5eef0f8b"
+    },
+    {
+      "path": "scripts/cassandra-brute.nse",
+      "sha256": "45b839fffd5612ebe1bad35b6ff1b13ee1a2f2c194969fb91ce92d944732723b"
+    },
+    {
+      "path": "scripts/cassandra-info.nse",
+      "sha256": "bc94f0fd8a8278670313dc0ec7b3abfd7140e078e5abfa48a78b62f3bfafe5b2"
+    },
+    {
+      "path": "scripts/cccam-version.nse",
+      "sha256": "469e53583fe13648ae2aa8879a97ca0455f3ae72073cf1f2e7a23178525f1264"
+    },
+    {
+      "path": "scripts/cics-enum.nse",
+      "sha256": "ad7b491d99ca0bde764789af7d76a4d5ed8f333b887a67ba68c3f72ce3f9c38e"
+    },
+    {
+      "path": "scripts/cics-info.nse",
+      "sha256": "8b3ae673815b6674d8da818fbb777f109af606170043a9585aee64f4160c6ff1"
+    },
+    {
+      "path": "scripts/cics-user-brute.nse",
+      "sha256": "547f5e19aafdfd5719d9c002c048004d7f832bc9ac6962cc74005b85b3681f95"
+    },
+    {
+      "path": "scripts/cics-user-enum.nse",
+      "sha256": "aac39f45ca8411e73af664fe53ebb1088ad1414f14dc960a4c4fb60007eb0ebc"
+    },
+    {
+      "path": "scripts/citrix-brute-xml.nse",
+      "sha256": "fe4275002e04663e99fac438103ca0ed13dfed206fbcc8b9d1edbb596fe273dc"
+    },
+    {
+      "path": "scripts/citrix-enum-apps-xml.nse",
+      "sha256": "d452f26293ac525d855e51ccf8c7959cdd0ac78dc9f5a196b9340f89112f9c09"
+    },
+    {
+      "path": "scripts/citrix-enum-apps.nse",
+      "sha256": "cc672f3f492d41c1bc7118dcc09ccb1acd7c08ec4599e38dd904b12b92736042"
+    },
+    {
+      "path": "scripts/citrix-enum-servers-xml.nse",
+      "sha256": "4cf18d967c2fb805c6767d9ec2cff2b35daaf13cf7f4e435f170b9e99dc9ad56"
+    },
+    {
+      "path": "scripts/citrix-enum-servers.nse",
+      "sha256": "b5643027d32de19df940da5d404bdd25a5c1099c19d914796a6996d24444a455"
+    },
+    {
+      "path": "scripts/clamav-exec.nse",
+      "sha256": "930ccf570f54715f2f10be8fee87760ed264652c87f54634b27ca6e77ced8093"
+    },
+    {
+      "path": "scripts/clock-skew.nse",
+      "sha256": "a025d746bb65440224ca256206d9755db8394dcc4198506ecbc78ff718ac1229"
+    },
+    {
+      "path": "scripts/coap-resources.nse",
+      "sha256": "3694b7d9bacbdfeb06a55d0fe56ab1dc7ce198241d6eb42dcebd48aa3b3e3c5d"
+    },
+    {
+      "path": "scripts/couchdb-databases.nse",
+      "sha256": "ea0947ca6d23233c7bf9bc2fe7430b1629e962e1ed12b93533bd260f43fc8fb3"
+    },
+    {
+      "path": "scripts/couchdb-stats.nse",
+      "sha256": "6faa3ad0676cc0de009183be45ade624a6d3d7e8969b80a20d238b0c288b79a2"
+    },
+    {
+      "path": "scripts/creds-summary.nse",
+      "sha256": "56b7053ec0a7c2246bde6d3194850afe1579766c08a25e30f12e033699ccd7f5"
+    },
+    {
+      "path": "scripts/cups-info.nse",
+      "sha256": "13a825757963cc0cda1af2b38b3e337cf7f3e6787afca8f44e64dd6c415d3e48"
+    },
+    {
+      "path": "scripts/cups-queue-info.nse",
+      "sha256": "f8230571381f6f64d621a39fcd9ae945394630f2006c65a77b6bc45428a32405"
+    },
+    {
+      "path": "scripts/cvs-brute-repository.nse",
+      "sha256": "c6f370f4fd51cc501aa03ac89249654f687e186148853fb94252ef10a018f8d4"
+    },
+    {
+      "path": "scripts/cvs-brute.nse",
+      "sha256": "17c008b1d293d08ff5bca1cb64d57d5b7129c86a0795759489b4ddb47c9f64f9"
+    },
+    {
+      "path": "scripts/daap-get-library.nse",
+      "sha256": "8e31782baa386e149dc6e816f0dfefdd283aae37bbbb4700485b255abe0dd624"
+    },
+    {
+      "path": "scripts/daytime.nse",
+      "sha256": "f30bb4b809063c2c3708882b96d3c48a2194f6b63867189729d79d7af332a0f6"
+    },
+    {
+      "path": "scripts/db2-das-info.nse",
+      "sha256": "eac627498fdcaeab71b7d4a2b8d311ae7d012c73a190342d601b2732ff1cd2cb"
+    },
+    {
+      "path": "scripts/deluge-rpc-brute.nse",
+      "sha256": "b8fd9b683addeaba333f0734a2e2e07bfe4c663e1642ce62a414d299e5dc51db"
+    },
+    {
+      "path": "scripts/dhcp-discover.nse",
+      "sha256": "caca087993d2a41e26c7e48a37635f32bd4a4e692f1fa5249d42640ef0b6a043"
+    },
+    {
+      "path": "scripts/dicom-brute.nse",
+      "sha256": "06baefadae14976b09a966f29c589b0357a6f8f78f0abf5c4683ba5dc4a6e0fb"
+    },
+    {
+      "path": "scripts/dicom-cfind-ls.nse",
+      "sha256": "ad695c82628f2de7d428017f8989006446fea6b8ed6479f029445a89a63e82ee"
+    },
+    {
+      "path": "scripts/dicom-cmove.nse",
+      "sha256": "b695241646269f5c382604d1165939853fd3e4ec26b17e6caa8a0dd3cee09854"
+    },
+    {
+      "path": "scripts/dicom-get.nse",
+      "sha256": "ce7aa1b440dc4683e21dd841207df07c5433fa44a4e63bf9a18bb09b80fd4d36"
+    },
+    {
+      "path": "scripts/dicom-info.nse",
+      "sha256": "c8ace52304f5c75fbf99738a4fb86e99108948085fb63cf7c44300079a65aee8"
+    },
+    {
+      "path": "scripts/dicom-ping.nse",
+      "sha256": "6df9fa741521d60c8d133943bea3147514066583a0b55ff114d3321805cccd8a"
+    },
+    {
+      "path": "scripts/dicom-slowloris.nse",
+      "sha256": "e936bfea7b29d21fe2ef909d153715473f3a2b29edbc624703acaf61b7a342e1"
+    },
+    {
+      "path": "scripts/dicom-store-fuzzer.nse",
+      "sha256": "1683d076ffe165b8c8916885b2f0457bffe8be10cfad7a6939174cb5b760ee7b"
+    },
+    {
+      "path": "scripts/dicom-store-inject.nse",
+      "sha256": "9cad28323ac6b67020e197c2328d3ce9495602d4e0a5a14a050337f66ba9b440"
+    },
+    {
+      "path": "scripts/dicom-web-enum.nse",
+      "sha256": "4378b2acc57ee53913514fa0aad07ea8f62709b3babebf5a9ea1ae7ce46519fd"
+    },
+    {
+      "path": "scripts/dict-info.nse",
+      "sha256": "731191e54f489b20bee9576508d8ba9b497c44a35e284f712455d3daa4694f74"
+    },
+    {
+      "path": "scripts/distcc-cve2004-2687.nse",
+      "sha256": "28c7224cdec8c2d1d0051d6bba380f8234fb422e14074a3252f1c7e9db5987b7"
+    },
+    {
+      "path": "scripts/dns-blacklist.nse",
+      "sha256": "0a0e4be9ec11fecfe041248cf3afd63fb24ea18be0d7d1fb7b49e93f15f0edbb"
+    },
+    {
+      "path": "scripts/dns-brute.nse",
+      "sha256": "c015fc485b1ac87a3fb3cd756124c174c803eac87fd6a82f005234c472598753"
+    },
+    {
+      "path": "scripts/dns-cache-snoop.nse",
+      "sha256": "28cc18f917edc48c5bbb78634fcb7c9288961a02f4f91ad580b2f98b4484207b"
+    },
+    {
+      "path": "scripts/dns-check-zone.nse",
+      "sha256": "2c965c83a570a57bdceafcb87662aad564030628ae840899399fbe4066c79f39"
+    },
+    {
+      "path": "scripts/dns-client-subnet-scan.nse",
+      "sha256": "7002a71e2d704495d13ff8ad10c92e6ebcb13ffc2e73e95c0390b21c1497ebde"
+    },
+    {
+      "path": "scripts/dns-fuzz.nse",
+      "sha256": "5b9eb20e3b54a435110d586122bba5ce0282d71ee7e869497fddd670a400cb42"
+    },
+    {
+      "path": "scripts/dns-ip6-arpa-scan.nse",
+      "sha256": "45410eef16412f51f4812503145a841cf0d4e1235666aa8bbee4af9fe182bd00"
+    },
+    {
+      "path": "scripts/dns-nsec-enum.nse",
+      "sha256": "cb0091bf58bc1c796d928854b70d1d8f0c5c281b7496b7be7bbd5a0f8bff4589"
+    },
+    {
+      "path": "scripts/dns-nsec3-enum.nse",
+      "sha256": "fb0d2f841f11ef772b79f3b1092ce1c177912280aad758878348782040703d7d"
+    },
+    {
+      "path": "scripts/dns-nsid.nse",
+      "sha256": "77ed5ef5a04cf6cb7704699d24c470c1bf00dc1e62e1ddf221ac127533769e2d"
+    },
+    {
+      "path": "scripts/dns-random-srcport.nse",
+      "sha256": "30439d688c4d13e02cad77e1fb18081815b7403755ceddd7bc007705b4d341a4"
+    },
+    {
+      "path": "scripts/dns-random-txid.nse",
+      "sha256": "9dff8d187f8a1eecac18723346c2f9bca64a8eaacfbb42bf0b3f0adf2d2b07f0"
+    },
+    {
+      "path": "scripts/dns-recursion.nse",
+      "sha256": "53344a8837a9904b12ea9f60789b2b2bd3988fc617ccfffcd300e1e23cdab016"
+    },
+    {
+      "path": "scripts/dns-service-discovery.nse",
+      "sha256": "e2367f7a2b7347ed1f5820b513d1988e1f67f94ba645b01e341ffc2fdbf936bb"
+    },
+    {
+      "path": "scripts/dns-srv-enum.nse",
+      "sha256": "26509d66bcb92b8006b2ac8649281217e1a82a0d02fee34e88be6debd199d4ad"
+    },
+    {
+      "path": "scripts/dns-update.nse",
+      "sha256": "9a616d8c296c7f241b5c6d59f9e1c538244c1280a5aca1b170959eb232e08889"
+    },
+    {
+      "path": "scripts/dns-zeustracker.nse",
+      "sha256": "2d2465a1e40f2cc446302d4c1c6d97bbce8c4485e80689b9fa83a8092eaac1f3"
+    },
+    {
+      "path": "scripts/dns-zone-transfer.nse",
+      "sha256": "308068e12ca0df06b939cf49986a8174fdd1e27dae61e29f7f8aa281abdaea59"
+    },
+    {
+      "path": "scripts/docker-version.nse",
+      "sha256": "2c0e7ff0bed62d73685ef2c7f30e152fce021f89756966c48d2659df72f240eb"
+    },
+    {
+      "path": "scripts/domcon-brute.nse",
+      "sha256": "cda11817fcd9db9158f107ba05667712bd5bc86514ff94308a0bffa0047b23bf"
+    },
+    {
+      "path": "scripts/domcon-cmd.nse",
+      "sha256": "79397ed54f9e43213163030f6c593d94746d28f2f8cc331ee6b5c091540156ae"
+    },
+    {
+      "path": "scripts/domino-enum-users.nse",
+      "sha256": "eebbed4b83852b9d8f2684065dda8aced4761066877c360a7e16ba586ea20ba7"
+    },
+    {
+      "path": "scripts/dpap-brute.nse",
+      "sha256": "b06e45aef4672c27bf3ac6d87387a343c51416d6a9152a4bd67c24de3b92e414"
+    },
+    {
+      "path": "scripts/drda-brute.nse",
+      "sha256": "07160b0175b713da476bc80a510a4eb1b68d16179f99531f6ce200c87c3cc48e"
+    },
+    {
+      "path": "scripts/drda-info.nse",
+      "sha256": "6ef63983f84906750fae69e188114ca9ceb36a2df8340de576790faa90594188"
+    },
+    {
+      "path": "scripts/duplicates.nse",
+      "sha256": "db0349ecaaa2ae2c6a6ac9a1ee6d0181b0c37576e9e461be5d2294e5ed54bb88"
+    },
+    {
+      "path": "scripts/eap-info.nse",
+      "sha256": "a5bd4ba0cb6bdee8518ead23364e742fc9e0e97a021a0bdfd7c250eaa437ae37"
+    },
+    {
+      "path": "scripts/enip-info.nse",
+      "sha256": "7478a90354478e0c031952c625ab9f75558fc85d7ef8a113b80b2285b7478255"
+    },
+    {
+      "path": "scripts/epmd-info.nse",
+      "sha256": "bf1acca1e3e4663e250cf0d86798ddb9f75c6c703f63cfced778f807baf97246"
+    },
+    {
+      "path": "scripts/eppc-enum-processes.nse",
+      "sha256": "42b622cb23a91713d3703b7657ef4b8405d7c014848f7617d71993a58df037e5"
+    },
+    {
+      "path": "scripts/fcrdns.nse",
+      "sha256": "0dd378f2ae8d0119a429e7a3d67aa3bdd009234d90e3ba30fb37f7c2b16488a5"
+    },
+    {
+      "path": "scripts/finger.nse",
+      "sha256": "e6205f38c811b70f1a7c28cf3b106cb4bd33f3408f9dac349efef2e3cc982e06"
+    },
+    {
+      "path": "scripts/fingerprint-strings.nse",
+      "sha256": "ccefd4ca33977ab77a9aaf5c6fd92a5e03aae5febd12ad6068a5faaf462d7dce"
+    },
+    {
+      "path": "scripts/firewalk.nse",
+      "sha256": "23969639ae31853b9b674e5e01b04d0ed04ca4c685d6f387472972a256c35c96"
+    },
+    {
+      "path": "scripts/firewall-bypass.nse",
+      "sha256": "a48785b893fc1a2a6e5729c2fe4a2177280740b9d7f80ab24333a606ff33a6e3"
+    },
+    {
+      "path": "scripts/flume-master-info.nse",
+      "sha256": "495979febb9d3a208fbbf01c5acca91220b911718f2b18a68a66c8554671ea35"
+    },
+    {
+      "path": "scripts/fox-info.nse",
+      "sha256": "a34042205e2463f50930ec01fb46cfa120a008dce93c7029c7473bf8e489a3f8"
+    },
+    {
+      "path": "scripts/freelancer-info.nse",
+      "sha256": "b1c202eeea2c0e8b519c75cf665b82f59309e1a43a0b22b6dffbb2ffec1344b3"
+    },
+    {
+      "path": "scripts/ftp-anon.nse",
+      "sha256": "6bb8baf2e5b75083dd471c019064670304de81190618b4bb8693f2f32d8f5284"
+    },
+    {
+      "path": "scripts/ftp-bounce.nse",
+      "sha256": "559c779b554330739fbf8f4255d3477b5440773d264fd481d4c733a65b236f3f"
+    },
+    {
+      "path": "scripts/ftp-brute.nse",
+      "sha256": "02d7fc48263696d6a147d5f1cbd41436e9d55e59c341600bd99f22db3a019dc5"
+    },
+    {
+      "path": "scripts/ftp-libopie.nse",
+      "sha256": "34d5603c8968b49f57675ea31441fc4dacf8ef5aabb87e12f671a057cac1a2ae"
+    },
+    {
+      "path": "scripts/ftp-proftpd-backdoor.nse",
+      "sha256": "72088f45d91d1a042fafaece75ad56b7eaaf5fab302a695ea44efd1f8b3de6f1"
+    },
+    {
+      "path": "scripts/ftp-syst.nse",
+      "sha256": "1435f28716d5c89bb3e564650924cabfc0568a16ed7b5cc1406012146c7c5aea"
+    },
+    {
+      "path": "scripts/ftp-vsftpd-backdoor.nse",
+      "sha256": "8cd2cc7f777b38e6e360e872baec9d08a3e40f99d8d218ecbfa7cf85a9f94191"
+    },
+    {
+      "path": "scripts/ftp-vuln-cve2010-4221.nse",
+      "sha256": "268996eb661a5b6e9f91d1fd2eb31deefc2009e81779649cffee26c443e85752"
+    },
+    {
+      "path": "scripts/ganglia-info.nse",
+      "sha256": "0c78e7038b077eaf82cd3c17bdb1b8fd4ad9e13bc2a594734cb50dc2604a305f"
+    },
+    {
+      "path": "scripts/giop-info.nse",
+      "sha256": "f31d6089383688cc5760b2c088ef2c848c7e8965ccf8eb1636c15eecb81dfcd3"
+    },
+    {
+      "path": "scripts/gkrellm-info.nse",
+      "sha256": "e70cd454cb3c22de3865a1c031c033fa27deb30212f40132bcdd7de5189e6afa"
+    },
+    {
+      "path": "scripts/gopher-ls.nse",
+      "sha256": "05dcaf31a64572e8b28789f89f7a43eddd4faaab4278764922a44511cd26bc70"
+    },
+    {
+      "path": "scripts/gpsd-info.nse",
+      "sha256": "42dd26db0a06f8d71745591ed9f0ab3623faf35b708da321de82af9bc99ea35b"
+    },
+    {
+      "path": "scripts/hadoop-datanode-info.nse",
+      "sha256": "6f735a26a0e7f8048d7b068ba45ca1b52b51098b6070ab87e5e0500a6a3579ab"
+    },
+    {
+      "path": "scripts/hadoop-jobtracker-info.nse",
+      "sha256": "1c35f09805f37f8202a54fa0d923a2dac94fbf6d03d29af293393552fe36a53c"
+    },
+    {
+      "path": "scripts/hadoop-namenode-info.nse",
+      "sha256": "9f238c7e86a3e266ef86bdd38e6fd10271f0e10d486ea82ba4e33cfcd1b420a8"
+    },
+    {
+      "path": "scripts/hadoop-secondary-namenode-info.nse",
+      "sha256": "11b96910131859248b2fe5b67b72b2fe9b400c1242be8f50d66eb5d4a98606b7"
+    },
+    {
+      "path": "scripts/hadoop-tasktracker-info.nse",
+      "sha256": "ace68ed954592be751cd33ad84923e368d46d1e87655bf1daf7c8d5cffe60f86"
+    },
+    {
+      "path": "scripts/hartip-info.nse",
+      "sha256": "e49266ca46df80b387e5e0d0530fe3c6c1611614eaeba8f9453e71c95db0b01d"
+    },
+    {
+      "path": "scripts/hbase-master-info.nse",
+      "sha256": "76522916d999044068d7c29a059822a21f188e59aedba3129b086f1c8878eef8"
+    },
+    {
+      "path": "scripts/hbase-region-info.nse",
+      "sha256": "72ce5bdf11588fd58e0c8334d0dcf9b69ba66ca0018296af9144a0bee59aec48"
+    },
+    {
+      "path": "scripts/hddtemp-info.nse",
+      "sha256": "9b90758bb0e2638dbb0beb7f9546f688e77980fdb38da277e9204fd3b23dd86e"
+    },
+    {
+      "path": "scripts/hnap-info.nse",
+      "sha256": "4b8c92df690f0b6a14cba32b6e31bc6880d9996e98faeefb2d9f90f742ed5ae1"
+    },
+    {
+      "path": "scripts/hostmap-crtsh.nse",
+      "sha256": "662655b8eae390ed4037c7ff72573eafa084e2e7e92999ac7baacbb2347af206"
+    },
+    {
+      "path": "scripts/hostmap-robtex.nse",
+      "sha256": "fbd6825f930f662770e2f1eebc1479659f3e01d81faedb40d2dc6bf605e4ebd8"
+    },
+    {
+      "path": "scripts/http-adobe-coldfusion-apsa1301.nse",
+      "sha256": "bb0c42771e656bc41d19050099e5c838913a117cc5c97ad7e76389e7fd1d4fc9"
+    },
+    {
+      "path": "scripts/http-affiliate-id.nse",
+      "sha256": "1379e1167fdafd35968a1c6bd66aea3b00b03c24396172ae311d400004ea3e30"
+    },
+    {
+      "path": "scripts/http-apache-negotiation.nse",
+      "sha256": "e9b6c7c87bfe994c313948ff47cb0a76fa9938a76bf97038251779bd360d6914"
+    },
+    {
+      "path": "scripts/http-apache-server-status.nse",
+      "sha256": "1ad9624ab33bd2ee3f2cfd8c1061efa29627c140255a1eac5bbbbff6f94f3dd8"
+    },
+    {
+      "path": "scripts/http-aspnet-debug.nse",
+      "sha256": "bb77b7455fdb8849e2b36c06fd78318bfd9bd140bb362b2c07be7d3e967689d1"
+    },
+    {
+      "path": "scripts/http-auth-finder.nse",
+      "sha256": "206e27cca4f27400996f97c2f0ce3a65a541b131f27ff83be1327a15e91b5d7e"
+    },
+    {
+      "path": "scripts/http-auth.nse",
+      "sha256": "42bad4f623dc35b447d0ca57c69f4e9f1c69c4ae1d8bd143048073976d94de45"
+    },
+    {
+      "path": "scripts/http-avaya-ipoffice-users.nse",
+      "sha256": "fa18aedae363234538d0eb24c0ec2e960ef73b85f5f8b6f95830696e55e885d8"
+    },
+    {
+      "path": "scripts/http-awstatstotals-exec.nse",
+      "sha256": "915e837287f5904f609e93b73db20bb88b1d93cb9801ba365e4402eb05fac26c"
+    },
+    {
+      "path": "scripts/http-axis2-dir-traversal.nse",
+      "sha256": "931b3038444900628d0d5bb2fe296462e1742844a10f4d1ff904e9bcb5901959"
+    },
+    {
+      "path": "scripts/http-backup-finder.nse",
+      "sha256": "13f49228d11757857f0b21dc5fa7b2cd9bf5b9ec682453ac9016828f31a97768"
+    },
+    {
+      "path": "scripts/http-barracuda-dir-traversal.nse",
+      "sha256": "ec949439eeaa8fc7e798dbf84040e9023501df8d2c4a86a35a1bbe5a29adefc8"
+    },
+    {
+      "path": "scripts/http-bigip-cookie.nse",
+      "sha256": "7eab01a2a683cc05ca34bfbede9e0bfb2ae68a809b9bb8bf0ceaa42a49a4f114"
+    },
+    {
+      "path": "scripts/http-brute.nse",
+      "sha256": "4a4ee235cd19dd638cddabcd5dcce136f30281557b23e1569dcd4088590b6503"
+    },
+    {
+      "path": "scripts/http-cakephp-version.nse",
+      "sha256": "73b6643a3f147007a56e474cf756b4755d95ef9bb9c9391d64c5749dc26a2534"
+    },
+    {
+      "path": "scripts/http-chrono.nse",
+      "sha256": "87cd120b544992cb37e9f28619468c21fe4a9a066f36d073239addb96e7f69da"
+    },
+    {
+      "path": "scripts/http-cisco-anyconnect.nse",
+      "sha256": "8200db6c0416d09ffd13561bec663c93a3040a3571fc1b3514f99ba7ce51321f"
+    },
+    {
+      "path": "scripts/http-coldfusion-subzero.nse",
+      "sha256": "b18552578cbc761589275d93d36f7e4554851291cf8311aba629d140f66c93e6"
+    },
+    {
+      "path": "scripts/http-comments-displayer.nse",
+      "sha256": "491075c2aa2fbb274ebded3de6509d71cdcf2373f15ec43a37079e4d8392d89e"
+    },
+    {
+      "path": "scripts/http-config-backup.nse",
+      "sha256": "01bd311dc845846913a69cf4ec7c9544487a88a518dccb90972afdc430ef2c24"
+    },
+    {
+      "path": "scripts/http-cookie-flags.nse",
+      "sha256": "cf513c57eed3c13f7aeb35b895a82ccef6dcc5424426a6e3ea3c296748306b23"
+    },
+    {
+      "path": "scripts/http-cors.nse",
+      "sha256": "b1d8cc24ffb4b16c33e6e1638119576168258bd48e801740971ae3f7f9068608"
+    },
+    {
+      "path": "scripts/http-cross-domain-policy.nse",
+      "sha256": "c2a93231d109e4973d186be55f6b95edfaf2d91433230e5036306e011d2ae432"
+    },
+    {
+      "path": "scripts/http-csrf.nse",
+      "sha256": "7a3243defc1f84eb5d340d94ab571f2b9398a5e295e7e982bd2220dcccbfd486"
+    },
+    {
+      "path": "scripts/http-date.nse",
+      "sha256": "6ba132b3018d0fddba284b1904b0d409efc9e6cfbaf6609ab581be5798f97a87"
+    },
+    {
+      "path": "scripts/http-default-accounts.nse",
+      "sha256": "40ee2755b280a465f33e724b5cc4246bce8171bf5709fdfbfcf9e58f3fce3590"
+    },
+    {
+      "path": "scripts/http-devframework.nse",
+      "sha256": "bd325a010cb2aa6fb375ef1ea29b11ee4555e4e80953a3a87104c54126d2f709"
+    },
+    {
+      "path": "scripts/http-dlink-backdoor.nse",
+      "sha256": "42c9248c5520154f44942b3602ee1c6b29dfd1a210e2b3dc29af8916fb4a7d3d"
+    },
+    {
+      "path": "scripts/http-dombased-xss.nse",
+      "sha256": "dbebca4e1167b65626e73c24a3095a68c687c63886437666686d8ba2ea81a279"
+    },
+    {
+      "path": "scripts/http-domino-enum-passwords.nse",
+      "sha256": "a13ec4686b9c000d6823a0500ce01dd124e25ab4e6d6c68c599a5c7b829c2332"
+    },
+    {
+      "path": "scripts/http-drupal-enum-users.nse",
+      "sha256": "34aa7ff2fdd4dffc74b875673378af16daaf99113b98ab6d72945a9ec883e0fd"
+    },
+    {
+      "path": "scripts/http-drupal-enum.nse",
+      "sha256": "718646b984a2373d350f9351f7f0841d1351ae84c5a0dfbde8f737eeef5e7dec"
+    },
+    {
+      "path": "scripts/http-enum.nse",
+      "sha256": "6a14c6d56d787d8d83cadc5ad936b43d761d6a50e731475451cff022414def5f"
+    },
+    {
+      "path": "scripts/http-errors.nse",
+      "sha256": "4cc59e1bce202c108c4cd805ef194ebb749991430b4e55c5c9f5f6df64d0aae9"
+    },
+    {
+      "path": "scripts/http-exif-spider.nse",
+      "sha256": "59321e83e8b66605d0b75dd44ba52bbff01b58a7dd3fe3942bbe7f5d72ae723a"
+    },
+    {
+      "path": "scripts/http-favicon.nse",
+      "sha256": "98818592f01bbd2e58f14b532fc9cdafda024dc7c005134a5fb7b446e6b8bb58"
+    },
+    {
+      "path": "scripts/http-feed.nse",
+      "sha256": "4730c7f6071ef3c102794bf350338d7b5485cb3a045f77dc1bf7d07131778a9b"
+    },
+    {
+      "path": "scripts/http-fetch.nse",
+      "sha256": "0ca98fd0019a2ea3a50847d2f6d66f9050e7437e45645c5d867d454bcde7fb3f"
+    },
+    {
+      "path": "scripts/http-fileupload-exploiter.nse",
+      "sha256": "f64d0fb75ec378185c94d00f1dcdbbb2d1caee0667f1ebc44c56d3c8fab6ba9e"
+    },
+    {
+      "path": "scripts/http-form-brute.nse",
+      "sha256": "ad5fabc009638081440d922a135c4836c56d1fc0063eeed2fea8f2b365fa1822"
+    },
+    {
+      "path": "scripts/http-form-fuzzer.nse",
+      "sha256": "c061a93da660e074194b17bb7dc920d33e19b58ade37e6ce024efd3716f1a430"
+    },
+    {
+      "path": "scripts/http-frontpage-login.nse",
+      "sha256": "01820571595e6b9ecfa3be921f2f06315f49ebf9cc4cc331b411d287e10590f5"
+    },
+    {
+      "path": "scripts/http-generator.nse",
+      "sha256": "a594072b90f1e215a7f50b9e06ad29c17363a72103cd9d6baee482fedc7725ab"
+    },
+    {
+      "path": "scripts/http-git.nse",
+      "sha256": "1e48ab6600dd03d8a6b771111094095f130666d14e1ecbdfc1352f9e7dccfe33"
+    },
+    {
+      "path": "scripts/http-gitweb-projects-enum.nse",
+      "sha256": "58ed5c063c4706dc7147784516822d629d1510fdca0d08e4edac2f4650f21e3b"
+    },
+    {
+      "path": "scripts/http-google-malware.nse",
+      "sha256": "0506389d13415bd5c047e01865a60539bb6d2d7980edad73363fb53bc84fdd05"
+    },
+    {
+      "path": "scripts/http-grep.nse",
+      "sha256": "7364b745b48a0c5785b87b67f8f1929016dc549631b1c37fad76327a390ae5f8"
+    },
+    {
+      "path": "scripts/http-headers.nse",
+      "sha256": "75d1b2c7425037849a6129b7f39833967bee0867b6b000380998ae0650818672"
+    },
+    {
+      "path": "scripts/http-hp-ilo-info.nse",
+      "sha256": "a7238530d54e845e761bfe43d9369aeec88aa22ed919771d5d6f6f314b595c99"
+    },
+    {
+      "path": "scripts/http-huawei-hg5xx-vuln.nse",
+      "sha256": "0a94b9c55cc5bed3cb48333691c28b613e857a6e7badedd82113fe5f159704ec"
+    },
+    {
+      "path": "scripts/http-icloud-findmyiphone.nse",
+      "sha256": "f00ba2e521e8f5087ccf0e6e928a310933cd420dc52395e673465a4249133d5a"
+    },
+    {
+      "path": "scripts/http-icloud-sendmsg.nse",
+      "sha256": "cdcc0357691992c4f499bfa5592dc1fbcf02f62a4b09a6ef3b46e0e2828730b4"
+    },
+    {
+      "path": "scripts/http-iis-short-name-brute.nse",
+      "sha256": "cadf6c913fa6f036da864ae9295cb785b9248e03a27eda93dfa983f85ead50bf"
+    },
+    {
+      "path": "scripts/http-iis-webdav-vuln.nse",
+      "sha256": "f4ae19742d6ff84e053010de355005b882481b2a0b39dee88bf9a5369b2769c5"
+    },
+    {
+      "path": "scripts/http-internal-ip-disclosure.nse",
+      "sha256": "a5d45e5d5d43adb099afc71a6c63a1f3ab4f38b378ae9559c04ef9157a0f6713"
+    },
+    {
+      "path": "scripts/http-joomla-brute.nse",
+      "sha256": "c7f8d75078229937bd3bad481a36a8d3541f4001cbe81cc9e4ed172e43419932"
+    },
+    {
+      "path": "scripts/http-jsonp-detection.nse",
+      "sha256": "75696b3d79a221b638c791a8780cbc0167eff87498cd0538751150875dc8186e"
+    },
+    {
+      "path": "scripts/http-litespeed-sourcecode-download.nse",
+      "sha256": "3a034676bd5fd935420104569494cda7d5b0a0898c2adced372dab8f04e93ba1"
+    },
+    {
+      "path": "scripts/http-ls.nse",
+      "sha256": "cac3025eb853251065a28a642c397e7904c88daeee8ab5f04e63228150f1f23b"
+    },
+    {
+      "path": "scripts/http-majordomo2-dir-traversal.nse",
+      "sha256": "9aa4fe2df2e5ee974e4afd97964cd3b2984663e99e7e92826942b8aee2f1f8c2"
+    },
+    {
+      "path": "scripts/http-malware-host.nse",
+      "sha256": "5fa0d9724635a653f22e963a3e870d5ca5083969913c1fc426960e3382d58847"
+    },
+    {
+      "path": "scripts/http-mcmp.nse",
+      "sha256": "26921da0c3f4389de83c6f0cf8380492104a610130fb266894a68c272e8b43e6"
+    },
+    {
+      "path": "scripts/http-method-tamper.nse",
+      "sha256": "9e633299b160e0c25695257949008426cb9606729b652b186f94feebb165334a"
+    },
+    {
+      "path": "scripts/http-methods.nse",
+      "sha256": "4745b3768bc27d5d059423af3db68a965ab8f9f70b1781ecc89da8e7a95c5bcb"
+    },
+    {
+      "path": "scripts/http-mobileversion-checker.nse",
+      "sha256": "0169740abd940035e8b92948e24d9f82ec5993c8264119e48811a7c502c3cd52"
+    },
+    {
+      "path": "scripts/http-ntlm-info.nse",
+      "sha256": "68cfb44ccf4220a6c64e47e5e037a000274924eef4f4f1b4c00fbed98771f82e"
+    },
+    {
+      "path": "scripts/http-open-proxy.nse",
+      "sha256": "97e413ae133db96c87c8a441a5420210f2f41cf4c66a82598218cbc6b9967b52"
+    },
+    {
+      "path": "scripts/http-open-redirect.nse",
+      "sha256": "05b79343c5ac994df5ad2746264916267e31aa517c49dbe6e744bc2ef285cfb9"
+    },
+    {
+      "path": "scripts/http-passwd.nse",
+      "sha256": "4c71d877acf3902c916af0e7800374972526af9a6d3a45868863c0de6190d17e"
+    },
+    {
+      "path": "scripts/http-php-version.nse",
+      "sha256": "31743b52df555deb7ea3ceb51fc07b1135d254bfa7578d84ffa1aa685bfac3a1"
+    },
+    {
+      "path": "scripts/http-phpmyadmin-dir-traversal.nse",
+      "sha256": "d4ea950ae24a220eb89d5932d046dffd99e1e30536c40102ce797627eba3232a"
+    },
+    {
+      "path": "scripts/http-phpself-xss.nse",
+      "sha256": "3391f8bd881427e134b65e8006d3c091f83f0a95e958e06a6cc636c5aa7daf7d"
+    },
+    {
+      "path": "scripts/http-proxy-brute.nse",
+      "sha256": "4768364b49676b24962b52e8c4242a584771f35e88bcd766b1b3fc081b76b007"
+    },
+    {
+      "path": "scripts/http-put.nse",
+      "sha256": "730ba15d5d1a78ddab15f608d606b115605dcfccb8c8ed05ec22b469a1029f94"
+    },
+    {
+      "path": "scripts/http-qnap-nas-info.nse",
+      "sha256": "02967220db5ef66588d2c15a727eb237334f308bf427a6ec29d96f9e08701227"
+    },
+    {
+      "path": "scripts/http-referer-checker.nse",
+      "sha256": "1dccb3a03dbfac19185b70f42f15ad6e9bb633409d23fc96989229384d413925"
+    },
+    {
+      "path": "scripts/http-rfi-spider.nse",
+      "sha256": "8e010ba48ff8eb455fb2ebe2a03809c0867a9ad17ad279f85dbf3013e6092f7a"
+    },
+    {
+      "path": "scripts/http-robots.txt.nse",
+      "sha256": "e74fde9b4511761d6712fe3ff6bd0ce9bc0c2aea8668176beb0bd5446261c731"
+    },
+    {
+      "path": "scripts/http-robtex-reverse-ip.nse",
+      "sha256": "42563d511c1c1a47410604e4a945a3bc2ec9fc71eaad7a0d5a624c4d85622173"
+    },
+    {
+      "path": "scripts/http-robtex-shared-ns.nse",
+      "sha256": "8e951cb069e135bf8ef2222f214e7302f9fac00117c89a1572a59c2876112bc8"
+    },
+    {
+      "path": "scripts/http-sap-netweaver-leak.nse",
+      "sha256": "e94b8cc55f08169f9d50acc53104a473cd2a08ad5a618b905d8988b5f0defd33"
+    },
+    {
+      "path": "scripts/http-security-headers.nse",
+      "sha256": "dc1c8f50258b1aefdc92fe9c1f16b7535a80961ccd94fba1ca109bf582454d6e"
+    },
+    {
+      "path": "scripts/http-server-header.nse",
+      "sha256": "f5e7e6f0399f285246ab3e3ba31e47e45f3da0ee713dc09d6ba9b6e1c8a33220"
+    },
+    {
+      "path": "scripts/http-shellshock.nse",
+      "sha256": "849595657d9b8711af844b3109fe23baf92ff8cdd9a15475b34015fcce46ec93"
+    },
+    {
+      "path": "scripts/http-sitemap-generator.nse",
+      "sha256": "64472ff7b7ade2e0eb0621908de78de99a158d755a2a5dc859bd84729efb4ce8"
+    },
+    {
+      "path": "scripts/http-slowloris-check.nse",
+      "sha256": "3269d958c44bf0a11d6cc23c0cc4ac52511de32fa29f19870e56846b55cc85fb"
+    },
+    {
+      "path": "scripts/http-slowloris.nse",
+      "sha256": "073d0ef04cb5ea21683c76583ce65956053e6e9da054ee5a665d58defd15f009"
+    },
+    {
+      "path": "scripts/http-sql-injection.nse",
+      "sha256": "491035bfe3a8d357b2745c9a529df5623a6e7961a73a10cf490ae907241e7efa"
+    },
+    {
+      "path": "scripts/http-stored-xss.nse",
+      "sha256": "b9880e3196689da43f0c4db771478eb9ad083e02fd074f1a1f5dc05bdae84ba9"
+    },
+    {
+      "path": "scripts/http-svn-enum.nse",
+      "sha256": "55660864ac81da4abd31a14c0c246d92d5817d46da09483a91f72005159c2351"
+    },
+    {
+      "path": "scripts/http-svn-info.nse",
+      "sha256": "560f7ede1958285548b156d8014dc0c0f2037685676715459c9b80420d5643af"
+    },
+    {
+      "path": "scripts/http-title.nse",
+      "sha256": "6ca789cc65517efed33b19fcae3e4f40196a2a9629f97f5b62dd63eae965c16c"
+    },
+    {
+      "path": "scripts/http-tplink-dir-traversal.nse",
+      "sha256": "3eefd7a3c168c19cb8a328e098fdcd66959872111ae83764df1200b9a21a4564"
+    },
+    {
+      "path": "scripts/http-trace.nse",
+      "sha256": "cee8fd4789c3a75168ef7ede74e3372ea04a2ecb9d5841dc7aba695ba76a8a86"
+    },
+    {
+      "path": "scripts/http-traceroute.nse",
+      "sha256": "e60664ec180e41c0c0bdd314a4e88caf94b9f231399c9f4622a35d6e1ac0a571"
+    },
+    {
+      "path": "scripts/http-trane-info.nse",
+      "sha256": "d56c5f0048279d17dd0b907336089c45226abe2b5cee479b1b5c3a167ee1a6b6"
+    },
+    {
+      "path": "scripts/http-unsafe-output-escaping.nse",
+      "sha256": "29efb1b02da594cdd373554e0d7c433b6e81941e7121612bdae2e11a24c92be3"
+    },
+    {
+      "path": "scripts/http-useragent-tester.nse",
+      "sha256": "f409aa0adfd62f2ebda76697e625861ba29d55ed79fb7b99b70fabd06eb1a999"
+    },
+    {
+      "path": "scripts/http-userdir-enum.nse",
+      "sha256": "e08969265f19e9c394c7c458718bce59187f36bd336a4f1fea11270e1d6c0c96"
+    },
+    {
+      "path": "scripts/http-vhosts.nse",
+      "sha256": "5791231dfccad1182db148f4f907bc0655aa768dfb474cbbf2b80ad265698787"
+    },
+    {
+      "path": "scripts/http-virustotal.nse",
+      "sha256": "c71e554c519a22e0902aeab2ac80c14ca6bf09faa10890c55cbb3c4e5191dd8b"
+    },
+    {
+      "path": "scripts/http-vlcstreamer-ls.nse",
+      "sha256": "342c449b5143b8c76c28d9e1b972302d7723bed99dd985fe10aa393ec6762377"
+    },
+    {
+      "path": "scripts/http-vmware-path-vuln.nse",
+      "sha256": "628a1cf388c50b4d3ee2d7807d56380868f0ddc1ddc9d9c28cbb365fce78ae7a"
+    },
+    {
+      "path": "scripts/http-vuln-cve2006-3392.nse",
+      "sha256": "1e369333426c7f9dba819c8785744fe747286ad0ebd69fb385e9b8a9b8ab911c"
+    },
+    {
+      "path": "scripts/http-vuln-cve2009-3960.nse",
+      "sha256": "c06bc8e8bc80c5aa928e9108e8c9c17a446f98f15034d91c5f02101355440d47"
+    },
+    {
+      "path": "scripts/http-vuln-cve2010-0738.nse",
+      "sha256": "9e3ec006419fa14b6732e351cf510897621d908c7e0c8fd10f822ac1bed7952b"
+    },
+    {
+      "path": "scripts/http-vuln-cve2010-2861.nse",
+      "sha256": "bd610921b005b0339172820e06f17660757a8305b96a5a76e35199928a806e85"
+    },
+    {
+      "path": "scripts/http-vuln-cve2011-3192.nse",
+      "sha256": "351c49e0d589e1683d6c3c11c7c9263d77cce667024031689620e55e1ddf0527"
+    },
+    {
+      "path": "scripts/http-vuln-cve2011-3368.nse",
+      "sha256": "27749a740066660da949fadfc23bf30e7d1b8fa9a4e71ee4ad449740ff4b80a2"
+    },
+    {
+      "path": "scripts/http-vuln-cve2012-1823.nse",
+      "sha256": "61275fd7fb394415740bcb976c465f8992969300e6da57e96cfa1e2406251f2c"
+    },
+    {
+      "path": "scripts/http-vuln-cve2013-0156.nse",
+      "sha256": "1faab4f878f3e275a03211186256f540c1d37686df470d88a3c754162c38f05c"
+    },
+    {
+      "path": "scripts/http-vuln-cve2013-6786.nse",
+      "sha256": "c6f42f8fac5da6aea41551f814915530a778a3310b56c4c4cb7a48c9cee0b0bc"
+    },
+    {
+      "path": "scripts/http-vuln-cve2013-7091.nse",
+      "sha256": "7b4d07bc993bf51d1bd93cef6a268c9d3c651540596f6d5c947b0bbfccbfc729"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-2126.nse",
+      "sha256": "e475dbd38fcae98c9b2456f02876c96214824813d88dda24bebaf35a2a57aba7"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-2127.nse",
+      "sha256": "c77e6ea38349f286ae5747c06346bc3d706155454f0b2cd885166b72b262b21b"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-2128.nse",
+      "sha256": "45fdc47b2feeff744cf4bdd9ae98e855067058a13af6badd3933774a8ac062b0"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-2129.nse",
+      "sha256": "976ff3817b1824f622c4032971360649a77dc496ee03b8cf36fce75a222145bf"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-3704.nse",
+      "sha256": "43fe7af4711d7648d5b507f7cf41529acfef663a4b7bfe5e6ce3713390f4dc36"
+    },
+    {
+      "path": "scripts/http-vuln-cve2014-8877.nse",
+      "sha256": "7e5572f617d68d8bcf85e16a8cd3b0807fef655b4d3c03c622c537df43d4b304"
+    },
+    {
+      "path": "scripts/http-vuln-cve2015-1427.nse",
+      "sha256": "769c6d51aa5c661d37ae0f14c17ae0b672fe9e33ded35bbbd094c9bcbd0fe43a"
+    },
+    {
+      "path": "scripts/http-vuln-cve2015-1635.nse",
+      "sha256": "78acce707921b02aa69bad7128cf95def24f108945299d48d76877b01224bded"
+    },
+    {
+      "path": "scripts/http-vuln-cve2017-1001000.nse",
+      "sha256": "4f8630795d85e172ad66c613397ceab8732b7464df18d44070249a80212a2129"
+    },
+    {
+      "path": "scripts/http-vuln-cve2017-5638.nse",
+      "sha256": "cff3fb173a3c1b2041e7254dd00c8c3d80208e92b79a0a4a295e58b11df4b1f7"
+    },
+    {
+      "path": "scripts/http-vuln-cve2017-5689.nse",
+      "sha256": "adba6d46020239ae04e8559bad51bd31e6d078997744e474d9467d3bc8b8502a"
+    },
+    {
+      "path": "scripts/http-vuln-cve2017-8917.nse",
+      "sha256": "e718f0a61dd9519d476787ec50a0a66e9b182d63b5119936d1ec871942ce6f28"
+    },
+    {
+      "path": "scripts/http-vuln-misfortune-cookie.nse",
+      "sha256": "2bc8ea36bcd600a7fc8db3d5c4f8d5f5369cac93059933cdc3811c94bfb13c3f"
+    },
+    {
+      "path": "scripts/http-vuln-wnr1000-creds.nse",
+      "sha256": "505286ec297bb1c0c16811859440db69186248d02487ba4278f69f68fc2c1ba2"
+    },
+    {
+      "path": "scripts/http-waf-detect.nse",
+      "sha256": "4df5e66a4246d9f819c04c4d67b52060d9fdf48fb1756fe77afa476279233cc8"
+    },
+    {
+      "path": "scripts/http-waf-fingerprint.nse",
+      "sha256": "a68a1d9427e1e3341702f219759e5d4bf5f28a1fee8158fc4757e8b97fc598e5"
+    },
+    {
+      "path": "scripts/http-webdav-scan.nse",
+      "sha256": "cb5032c9feb6f089299df622ee4d89a17f14eb2a702c18826e500128628ec05d"
+    },
+    {
+      "path": "scripts/http-wordpress-brute.nse",
+      "sha256": "1a30ff26f22faa0cb416040838074017c23fd83531a71dfd9274e7582b7eb467"
+    },
+    {
+      "path": "scripts/http-wordpress-enum.nse",
+      "sha256": "ec3f8b412dc1fa6fc8307e7c32708bb168e3d844a938d3c08fad15294a0d90d0"
+    },
+    {
+      "path": "scripts/http-wordpress-users.nse",
+      "sha256": "5c4ee347e8a4a7a95809e1bb5e9d53617ca601f7b223250c02a6cc480d242204"
+    },
+    {
+      "path": "scripts/http-xssed.nse",
+      "sha256": "533f80dbcc641cac59c20553b884c61b967374966336677f4199c4c65365fd83"
+    },
+    {
+      "path": "scripts/https-redirect.nse",
+      "sha256": "5dfeb0d40644f6a73ca285f300d607510dc5f44a53882dc114799b49aebbcbcd"
+    },
+    {
+      "path": "scripts/iax2-brute.nse",
+      "sha256": "e2080bae8e3c4e55c2051557aa0f4aca82aa97f960b4fecfb6a77489e850554e"
+    },
+    {
+      "path": "scripts/iax2-version.nse",
+      "sha256": "917c81f741554bd615126ed08fc23db21f2b8444c51d6aa40e5c37fc44b9a461"
+    },
+    {
+      "path": "scripts/icap-info.nse",
+      "sha256": "8d2f8cb074894ee75ddac6ff726134c58e660fcc2e6dc274074fab7aa13eae46"
+    },
+    {
+      "path": "scripts/iec-identify.nse",
+      "sha256": "17dd00e6dd303ae2534d4e4dc76f9dedd7138399cedb4c93b3c3921a3a5e92bb"
+    },
+    {
+      "path": "scripts/iec61850-mms.nse",
+      "sha256": "2058297090a219f6f5c784c94355498e9f4c00fd2f35d9fe7187757d4e1c415a"
+    },
+    {
+      "path": "scripts/ike-version.nse",
+      "sha256": "46b86eaf3fbe2f200c6ae239a327301b8a0985c88b0cdf1ae6e0a14f2ba0616d"
+    },
+    {
+      "path": "scripts/imap-brute.nse",
+      "sha256": "4831e074803e2c9b51880b947d0a41d3f89be1588fc888197d9660f7533116d9"
+    },
+    {
+      "path": "scripts/imap-capabilities.nse",
+      "sha256": "d4873247abbdeb422c89e632fae0d95bb52d241d78d52acf50614620f967874e"
+    },
+    {
+      "path": "scripts/imap-ntlm-info.nse",
+      "sha256": "f7787994959a53df00bd588eb5001fbc330abbab03b3aeb8700ee240744568ae"
+    },
+    {
+      "path": "scripts/impress-remote-discover.nse",
+      "sha256": "f3f65437f613efe7d4e7fa8bc7aa66e266b604fb527b7df23a46631380897710"
+    },
+    {
+      "path": "scripts/informix-brute.nse",
+      "sha256": "e1dc76473be912eff7a18d0434dbc94fcf9cd06fc226cc08f39462a3bc938b73"
+    },
+    {
+      "path": "scripts/informix-query.nse",
+      "sha256": "e79c49f3896251b0a337cb53d729818f76b2dbe2b19b449ea02da4ef69df4fef"
+    },
+    {
+      "path": "scripts/informix-tables.nse",
+      "sha256": "28a90e4ad92474cbc45071f397b18b98e41cafb0489d18a78ede92d0e62e442d"
+    },
+    {
+      "path": "scripts/ip-forwarding.nse",
+      "sha256": "7a4bb3b550bc10e8e3e4959c2291d16f5fa9daf9a9d73e4bfaa2c84b411d644a"
+    },
+    {
+      "path": "scripts/ip-geolocation-geoplugin.nse",
+      "sha256": "44742690709f27d67c92254adc8e2d978396e91187b229a4f9c332c61215ad72"
+    },
+    {
+      "path": "scripts/ip-geolocation-ipinfodb.nse",
+      "sha256": "bcf5315ce0b7f098e17be5117f385a88fb411cd562a62f97c2244343c782b735"
+    },
+    {
+      "path": "scripts/ip-geolocation-map-bing.nse",
+      "sha256": "a269f72978151528a9a481ba94f3d963157da6d1618c2e446cd0e9db1f274259"
+    },
+    {
+      "path": "scripts/ip-geolocation-map-google.nse",
+      "sha256": "6ba6c0e219f98ccf6a8473bf8bb338c7927593f7a13f0b095cb5d7cd826c2b97"
+    },
+    {
+      "path": "scripts/ip-geolocation-map-kml.nse",
+      "sha256": "9c223d23f79e15dd89b6b785501dd1d10567787c12c40a5e98265dfc47d3a7a1"
+    },
+    {
+      "path": "scripts/ip-geolocation-maxmind.nse",
+      "sha256": "f8be8ca6dabb5ba0938a52e31586d1f892f754b4d8d82211a9be6c3aa6c7ee4a"
+    },
+    {
+      "path": "scripts/ip-https-discover.nse",
+      "sha256": "a28a529150860355fad2236ec593ec320b6248cae6227e6a87fead27a3dee003"
+    },
+    {
+      "path": "scripts/ipidseq.nse",
+      "sha256": "339f79f45d052a6976538cfe8d70ac3a210af4f0330475c528924250d349e6e7"
+    },
+    {
+      "path": "scripts/ipmi-brute.nse",
+      "sha256": "7efcf79ce793fad612da27f5424781f00ca28035bebb454687f76aba45e8c370"
+    },
+    {
+      "path": "scripts/ipmi-cipher-zero.nse",
+      "sha256": "7c511c9ce4b04bc635049725fc2975bcfe888fa004ecc564d94c881e23613433"
+    },
+    {
+      "path": "scripts/ipmi-version.nse",
+      "sha256": "c7cff9f42d8ff9f3976c771b174067189b1c90eab67558a008008583bc6f8ad9"
+    },
+    {
+      "path": "scripts/ipv6-multicast-mld-list.nse",
+      "sha256": "66134a9c244f5b1658dcc2b49674931255dbb9d420efc543b2a650cd30f4a92c"
+    },
+    {
+      "path": "scripts/ipv6-node-info.nse",
+      "sha256": "9a305687537864eadcf2be9cf1e2fb63b8c5c91898d7b706433d2510c04189ae"
+    },
+    {
+      "path": "scripts/ipv6-ra-flood.nse",
+      "sha256": "e658167347c3a1a0c3c25b00685e9c9db5bbe253870b1b099275a29c38dcb517"
+    },
+    {
+      "path": "scripts/irc-botnet-channels.nse",
+      "sha256": "6f903d444694c5e874f92178fe4497402629b6063eae4cf192bd4a220913a5d9"
+    },
+    {
+      "path": "scripts/irc-brute.nse",
+      "sha256": "60ba10dedc8abf1823ef37152f3da6cb7515e14106fa4a8b4d7f96178bbe18ae"
+    },
+    {
+      "path": "scripts/irc-info.nse",
+      "sha256": "3eb02d2a3fcf3751159550ac1a762c65327c10651c4bf7092b1a0073616579bc"
+    },
+    {
+      "path": "scripts/irc-sasl-brute.nse",
+      "sha256": "4c1dcf452aa35b81da7c557edf05a7b50a0fd87820fa5658b5a2d02003379214"
+    },
+    {
+      "path": "scripts/irc-unrealircd-backdoor.nse",
+      "sha256": "485f477ae3ecbd3de1f193f5b82d6910de2138b4d1d393cacad95c3404221cd4"
+    },
+    {
+      "path": "scripts/iscsi-brute.nse",
+      "sha256": "1beb588a25bba0e0e41cb6a94b3b478fccb357ac4d50b9825f48394acd913896"
+    },
+    {
+      "path": "scripts/iscsi-info.nse",
+      "sha256": "229d004d0a084fa0b26a52125fdd640a6f75adb80e5959c0f5afaa8293e8f990"
+    },
+    {
+      "path": "scripts/isns-info.nse",
+      "sha256": "d3e92271dbee25683044708c74d6749a4ff4f2ee2c548b311e11ef2e7fe775aa"
+    },
+    {
+      "path": "scripts/jdwp-exec.nse",
+      "sha256": "6d264dbfca283a7e16d77137393f29348fb6e1dc89f269cf8c3bfd4c15db60c0"
+    },
+    {
+      "path": "scripts/jdwp-info.nse",
+      "sha256": "9649a6324e816a03aef975af1ffa1fed5f163ded36ab087fbb9d0938ac4cfadb"
+    },
+    {
+      "path": "scripts/jdwp-inject.nse",
+      "sha256": "006d57b5aab05f8621d27b48f2e06be8d93ef87dd6d88068337dfafef6fe5dd6"
+    },
+    {
+      "path": "scripts/jdwp-version.nse",
+      "sha256": "c8b31748f3ef541909ee932c093e96267b7e0834976ea7cc2bd043e60b55f8b3"
+    },
+    {
+      "path": "scripts/knx-gateway-discover.nse",
+      "sha256": "f9ec281e507823da9db03de6b8d73674a09631cd2694fbfb8d35e8abedf18d59"
+    },
+    {
+      "path": "scripts/knx-gateway-info.nse",
+      "sha256": "9ffb01bce91435e4a7c54ce78e5f6223217ee6306170f020508302db400d34ac"
+    },
+    {
+      "path": "scripts/krb5-enum-users.nse",
+      "sha256": "15bfc85a5ec5d2c40d49a734dd362daa041ca4587969ae6b105126ec9a7aad93"
+    },
+    {
+      "path": "scripts/ldap-brute.nse",
+      "sha256": "3ac69faacf58ddee055f4b852ec3e628cd070eef2c8a051223f9da678437c450"
+    },
+    {
+      "path": "scripts/ldap-novell-getpass.nse",
+      "sha256": "9b6dd0375348e741948cbc53548e0cdcaf7acec630d75a1e816953cd1b0e8820"
+    },
+    {
+      "path": "scripts/ldap-rootdse.nse",
+      "sha256": "83d1b1d91605b859de2fa32905595ee998a0de3f380df6e68a4e6f64a72200c3"
+    },
+    {
+      "path": "scripts/ldap-search.nse",
+      "sha256": "df5e4de41c12144ca2dfb7686ac1efb31c9f2272708006f47dea988b5ca0a9c1"
+    },
+    {
+      "path": "scripts/lexmark-config.nse",
+      "sha256": "3b7f9aa24a38ab1c4813cda7bcbb58e1fbe84405c939623f74ada5c3fc6458ff"
+    },
+    {
+      "path": "scripts/llmnr-resolve.nse",
+      "sha256": "4daf2a59ba280c550a876dd51cab99e297bed3448015ef4fdf3bd413c5f8485b"
+    },
+    {
+      "path": "scripts/lltd-discovery.nse",
+      "sha256": "6ff5875ee3f5625e1a337ea6d770be33066ef0a6e69f678e3b68425f63fda43b"
+    },
+    {
+      "path": "scripts/lu-enum.nse",
+      "sha256": "00fef2446559eea37089b63918e503a32f51775a56b3948207dab55d9f6f3364"
+    },
+    {
+      "path": "scripts/maxdb-info.nse",
+      "sha256": "ff5c71d82ec0eb523aba2ccfbca5f844b0d7a2d95008f35c560e2072144216ec"
+    },
+    {
+      "path": "scripts/mcafee-epo-agent.nse",
+      "sha256": "203dc138f460aed0bd49021e30a14a3c7a864dc96fe1b2136ead545c4c127437"
+    },
+    {
+      "path": "scripts/membase-brute.nse",
+      "sha256": "0be5013084063b8dfa2f58f8c09608676c772794c506edcd904f95b135dc1f52"
+    },
+    {
+      "path": "scripts/membase-http-info.nse",
+      "sha256": "7831a497e6adee3fe1c41cecb058f101fb35e9d0a2c5fd1aac86d53edc458c9e"
+    },
+    {
+      "path": "scripts/memcached-info.nse",
+      "sha256": "c3deb1bc093a11cf78e2cfa2a374c3df43cbe7c9fb45c037fc61d63cd8a8ff65"
+    },
+    {
+      "path": "scripts/metasploit-info.nse",
+      "sha256": "0d6cf2165b971e6569adad2b454f756b215a9e32cc7b0baffe76a72273bddc34"
+    },
+    {
+      "path": "scripts/metasploit-msgrpc-brute.nse",
+      "sha256": "63b0d43824823482fe8a2f5e9f6eea3e3633b1486b4293a13950b2db70ca1b4f"
+    },
+    {
+      "path": "scripts/metasploit-xmlrpc-brute.nse",
+      "sha256": "c6bb5e35b5385f4c434d63fa323f615e177fcd544fd12433a1741530ffb73ed7"
+    },
+    {
+      "path": "scripts/mikrotik-routeros-brute.nse",
+      "sha256": "f89cdae3a15818ed09d5da76a133aefb802215f313dc0ecd2c96a8d8432696f7"
+    },
+    {
+      "path": "scripts/mikrotik-routeros-username-brute.nse",
+      "sha256": "bf8d496824ce266b15a881989f71a4a2208b40f829d925776dde0d4737587e4d"
+    },
+    {
+      "path": "scripts/mikrotik-routeros-version.nse",
+      "sha256": "ba28260c7b5974f5c47d9aa9ae85900ec6330e362a86063af212570aa8ec2e9e"
+    },
+    {
+      "path": "scripts/mmouse-brute.nse",
+      "sha256": "e1de7219b3bb1f162a77ad26ecc7e5dfda58d42dc6d4d95d22e811d01bf2c741"
+    },
+    {
+      "path": "scripts/mmouse-exec.nse",
+      "sha256": "36edf9e60ba76dd4c06da67d0fb126aff9f5cc079bfe083b92f7402a8f998299"
+    },
+    {
+      "path": "scripts/modbus-discover.nse",
+      "sha256": "a952c59b37e5a6aa5637460058f6c9e4d71d2da0eae094b3574a2688f2e16ca5"
+    },
+    {
+      "path": "scripts/mongodb-brute.nse",
+      "sha256": "eb93d456e43f387d1efe2599bfdf612c4baa0090f6cca55d8e9b358195ac1c61"
+    },
+    {
+      "path": "scripts/mongodb-databases.nse",
+      "sha256": "35ac3734e09ee97214ff0ce6afb2cbcc7fb5a61b13a56987df385ab4abd4a3aa"
+    },
+    {
+      "path": "scripts/mongodb-info.nse",
+      "sha256": "150d6d45eacd6900351cc80768b0b50e8301e27194a32a51d376b954ec17b287"
+    },
+    {
+      "path": "scripts/mqtt-subscribe.nse",
+      "sha256": "af660f0344f15c34a92727c77dbc829fe9a028fe97e2ec9f1b67cf4b95037921"
+    },
+    {
+      "path": "scripts/mrinfo.nse",
+      "sha256": "92d97b299f2e1becd559606caec40ee862a8fb6cb5f6b8256ab0ae66b4d6c4bc"
+    },
+    {
+      "path": "scripts/ms-sql-brute.nse",
+      "sha256": "f99f4c4a5da397bc9bb75e7ec5118f75acd9585357449328c99ad42b077dd638"
+    },
+    {
+      "path": "scripts/ms-sql-config.nse",
+      "sha256": "cfc1eb71c9bddf5ba8676fb2c21164bb656cddd6cb026da048f79399fac10243"
+    },
+    {
+      "path": "scripts/ms-sql-dac.nse",
+      "sha256": "b0fbbd432ce92261dc7b8347fab88d63e9a08cd2bd89792a79bc2089843cc1b8"
+    },
+    {
+      "path": "scripts/ms-sql-dump-hashes.nse",
+      "sha256": "061c21294fc13e43d8ccc43892bc86a350e60d4aee66a62a2fc750a1e78abeb8"
+    },
+    {
+      "path": "scripts/ms-sql-empty-password.nse",
+      "sha256": "567a9a462088bd966043e0ea7442d6a8822090fadcaa0200c41a93c8075c981b"
+    },
+    {
+      "path": "scripts/ms-sql-hasdbaccess.nse",
+      "sha256": "0f10f0c70bed95b109d53e15e1c4f058e46c8b77435faf7e2a9ef68673ff52b9"
+    },
+    {
+      "path": "scripts/ms-sql-info.nse",
+      "sha256": "47387fc0152e4463ea1eb94f818e0b69656057c46261e898f4a50f4c81d0e6c9"
+    },
+    {
+      "path": "scripts/ms-sql-ntlm-info.nse",
+      "sha256": "61b042b8acfdac55c81a96c4e49e3447e00f3eecea6e946d1f0a34438680df18"
+    },
+    {
+      "path": "scripts/ms-sql-query.nse",
+      "sha256": "4722a14c05083666bd9134b7d13fe52071a994f370212c8fb7302529c7d1e7c7"
+    },
+    {
+      "path": "scripts/ms-sql-tables.nse",
+      "sha256": "3d47616028ea554df6f9c1b356c924aa36f5b9911e5cc9a38221ffe09aebff2e"
+    },
+    {
+      "path": "scripts/ms-sql-xp-cmdshell.nse",
+      "sha256": "3e144dc6f341f941d3638cddc64d754c30d40481d0a2ecb313224e04e2f2d5d4"
+    },
+    {
+      "path": "scripts/msrpc-enum.nse",
+      "sha256": "45036f810df77596ad8cc6b5c9e53411d3f6cbea02c2b0b5b6f5bdffeb898b23"
+    },
+    {
+      "path": "scripts/mtrace.nse",
+      "sha256": "80739dde7f24b25ba93a7138c2ea8d3ce28ba73b9a7e5a723d8c8d0e6ae14a6e"
+    },
+    {
+      "path": "scripts/multicast-profinet-discovery.nse",
+      "sha256": "a867ef88e2b923cc44f9bec37124b505a9097f82653d9c708adb91e705ce20a6"
+    },
+    {
+      "path": "scripts/murmur-version.nse",
+      "sha256": "c6f794a00e021615c7a80ec092c1cccd4c969496f897583a9e255347339af636"
+    },
+    {
+      "path": "scripts/mysql-audit.nse",
+      "sha256": "e1ce122189ed22256ea9acbbb2f4fb00be0224dc0e3c9ded6b12d2868c591313"
+    },
+    {
+      "path": "scripts/mysql-brute.nse",
+      "sha256": "b1b67549cb58388420cae60a112e690e9b2572c9d73ccd1b9338d5bfbab4575e"
+    },
+    {
+      "path": "scripts/mysql-databases.nse",
+      "sha256": "d97839fd841ef7e43800f8501d0eb9efccf49f1b328d9be7e9d5d41ffba67d71"
+    },
+    {
+      "path": "scripts/mysql-dump-hashes.nse",
+      "sha256": "c54d0c89e99941195287b7cd5e7d6c04478cf9b35ea881833bf928d9d8bc6fdb"
+    },
+    {
+      "path": "scripts/mysql-empty-password.nse",
+      "sha256": "158fd1c9e2802eac5eb233fbb8a1fd7a6b51fc2170cef92e889cc673acf4270b"
+    },
+    {
+      "path": "scripts/mysql-enum.nse",
+      "sha256": "7007ed9271c165fed9f2b880dcbeb789e81d93f99906148a25cfcbf12c3f5f7e"
+    },
+    {
+      "path": "scripts/mysql-info.nse",
+      "sha256": "29f00f245a463d21fcdd77cbec921f09a6eadf7ad70d481ab97c70d9bc17c86f"
+    },
+    {
+      "path": "scripts/mysql-query.nse",
+      "sha256": "0a6f68e62c62ffc5d90484fa18441f207db864f1d059a2a7d0dda70f3bb66617"
+    },
+    {
+      "path": "scripts/mysql-users.nse",
+      "sha256": "d599d2133d57d8fbd27bb4bd38ecd6125fc3842141008dadee7ba217e8a88291"
+    },
+    {
+      "path": "scripts/mysql-variables.nse",
+      "sha256": "24ef24e7996ddf03a2efeca20bfcb1cc7fa77b627ba33cccb3ef113abc1e8244"
+    },
+    {
+      "path": "scripts/mysql-vuln-cve2012-2122.nse",
+      "sha256": "ead5c310c6edc59417dcf7becbaa4bf84e2f3eb15dc19d6b96f5ccabb78e5de0"
+    },
+    {
+      "path": "scripts/nat-pmp-info.nse",
+      "sha256": "3d27994ddb286ec29d4a196eeacaad7a1cf2d187bbb54f80c467932bfcc8c79d"
+    },
+    {
+      "path": "scripts/nat-pmp-mapport.nse",
+      "sha256": "58970f69ab183871dd96e8e6e6737d126561fea0e6c6297c20e34371748401fc"
+    },
+    {
+      "path": "scripts/nbd-info.nse",
+      "sha256": "4f0f5113adc7d842d2c2d0f81dee0e4a7117319866cce10f7ce62d40a9233e9c"
+    },
+    {
+      "path": "scripts/nbns-interfaces.nse",
+      "sha256": "aec3ebba3a1c3098d9de588f4b971aaa65cb53a9fb9d174d8235c4019b3cda58"
+    },
+    {
+      "path": "scripts/nbstat.nse",
+      "sha256": "a7710ee3f07317ca00bbc6d59c0081073be72aeb6989a06ebbad41a1c3538dcf"
+    },
+    {
+      "path": "scripts/ncp-enum-users.nse",
+      "sha256": "110dcf5d1c5d067b25a135b9412a7f9bd417d2725983d8195c5e2f7139d6aa1f"
+    },
+    {
+      "path": "scripts/ncp-serverinfo.nse",
+      "sha256": "c7632bd17c020ca0373557179612a3efa6316a39ad70c002c4cfacb02d6e2c5f"
+    },
+    {
+      "path": "scripts/ndmp-fs-info.nse",
+      "sha256": "bdd54e061445ac471978717f07ffe6717326d720ab968ef76176f7e7c42b1e50"
+    },
+    {
+      "path": "scripts/ndmp-version.nse",
+      "sha256": "50802d9ab59030e5546ed2b76276b750d09b65269cbbfd0b2b7e2342946d27b1"
+    },
+    {
+      "path": "scripts/nessus-brute.nse",
+      "sha256": "0c816e5fa7db7d4570dd31496f11c457ca9b1bf35c249b2e7a6ff09152c9fa6c"
+    },
+    {
+      "path": "scripts/nessus-xmlrpc-brute.nse",
+      "sha256": "ad7e3fe4db53cb22a471bd5e63fb97b7a0852d5da49c8826eb6465db2f5158ac"
+    },
+    {
+      "path": "scripts/netbus-auth-bypass.nse",
+      "sha256": "e7fd67fd93d2464d9f03c4d8318449ca4e45f18ebe423f747a05b1ab368014fd"
+    },
+    {
+      "path": "scripts/netbus-brute.nse",
+      "sha256": "c56da172fde0d7eef192a36c2ea90525a5b5a6cc8a2baaf03c78a37573224fc5"
+    },
+    {
+      "path": "scripts/netbus-info.nse",
+      "sha256": "9e67ae1ae9a1b85dea0ba3e2a0a0404c52f9b87542ec764b9db7ad2f83513dbe"
+    },
+    {
+      "path": "scripts/netbus-version.nse",
+      "sha256": "6ec7890720a74566b585985619e48f46ae155a2e6622d8690b82f4f6933b7709"
+    },
+    {
+      "path": "scripts/nexpose-brute.nse",
+      "sha256": "5b57565ed4386eebddd1c05d422bbfc4e0bf0244829fb15ea964a83a018febaf"
+    },
+    {
+      "path": "scripts/nfs-ls.nse",
+      "sha256": "1d450f7186ccfeebb0682c66add3f9c93e1f580294212a33d5b356ef122e09fc"
+    },
+    {
+      "path": "scripts/nfs-showmount.nse",
+      "sha256": "c41fe0b54ae8ed11a557dc903725045e2a94c7f2426f3e483ced95c199f487a9"
+    },
+    {
+      "path": "scripts/nfs-statfs.nse",
+      "sha256": "809cd508d667799c3d47f732dc6cf9bd1cff8cd8df3703006e70ed52cfdeb847"
+    },
+    {
+      "path": "scripts/nje-node-brute.nse",
+      "sha256": "fa6488f73847ea21169a3c89e267eff7eb96432d986815e1f027b77097ba32ff"
+    },
+    {
+      "path": "scripts/nje-pass-brute.nse",
+      "sha256": "f42d2f024183245850a1d84873a9fcfa78e2f44181227a532b8b0bdbac7643cf"
+    },
+    {
+      "path": "scripts/nntp-ntlm-info.nse",
+      "sha256": "68838bb8b434055ba37ab8fa7cffbb11d310052f53e4de7a5c9e62469782f280"
+    },
+    {
+      "path": "scripts/nping-brute.nse",
+      "sha256": "67bf93c7f22a3bfb76e99858afbf08f8d6e220f13f8765471caa3115abf214a2"
+    },
+    {
+      "path": "scripts/nrpe-enum.nse",
+      "sha256": "88e4fba4acc786d5b5fef97dfc26ffe8a4fbba80c4ef6a8ee5998409ea156edc"
+    },
+    {
+      "path": "scripts/ntp-info.nse",
+      "sha256": "e49f9601d7f2ac80906010035cec3af91095b1bb16d40d7f0e5e7a361fe2a07d"
+    },
+    {
+      "path": "scripts/ntp-monlist.nse",
+      "sha256": "8d1c3683bb674f934c94282691cd0329f8dc5ce779132898640e4f0d7e04c1c8"
+    },
+    {
+      "path": "scripts/omp2-brute.nse",
+      "sha256": "7d85bb1d2c3e1a992bdea48818f8733635f55469765a20e5b1a008b1f483589a"
+    },
+    {
+      "path": "scripts/omp2-enum-targets.nse",
+      "sha256": "10615a149255bfafafb9278a9e47d1c312714a5deec36309a43823676fa9190a"
+    },
+    {
+      "path": "scripts/omron-info.nse",
+      "sha256": "e344b35854ccfd54757e740327772258a4516cf016dfab88e20e11533555680f"
+    },
+    {
+      "path": "scripts/openflow-info.nse",
+      "sha256": "3701f1d91ffb3bbbc6a1a11d4943b5e78539883f4190e6ccba1f770c10fd71d6"
+    },
+    {
+      "path": "scripts/openlookup-info.nse",
+      "sha256": "aca353757d75949ae41f768ae4b8fb37db441c07f42f35ed4b49d164290cb746"
+    },
+    {
+      "path": "scripts/openvas-otp-brute.nse",
+      "sha256": "38341ea668bb0370d4bf01658aef05d8b4c3631d342d5f65a8c3e3c8db210cbf"
+    },
+    {
+      "path": "scripts/openwebnet-discovery.nse",
+      "sha256": "53a0778bc78f4ede4fff82f135f5139779c98c3b52617daa3668777e7283b0f2"
+    },
+    {
+      "path": "scripts/oracle-brute-stealth.nse",
+      "sha256": "14449d728a38fd61c098dc8997dc3fbb23637e164b3d09e40d36ddaeb087ae3c"
+    },
+    {
+      "path": "scripts/oracle-brute.nse",
+      "sha256": "41cfd19c0c88d15a8ae535043e7e01534a7c2c0de49a51c72703e27f30df4838"
+    },
+    {
+      "path": "scripts/oracle-enum-users.nse",
+      "sha256": "1f2727ca7114f56d32706c90675d4a323847184f85576f7b6aa862942a755b90"
+    },
+    {
+      "path": "scripts/oracle-sid-brute.nse",
+      "sha256": "8e2080349c55f0a55847a59575fc1411ca0025ee6f69396cd4b2e0137bf3aae6"
+    },
+    {
+      "path": "scripts/oracle-tns-version.nse",
+      "sha256": "72c2be975ccae7116b4c1951005b3b384bd137de0ade79ce7986be4afdecf806"
+    },
+    {
+      "path": "scripts/ovs-agent-version.nse",
+      "sha256": "46f8353d192f2132f73445b40f68e0bdcee80fff5023318632573362e9626208"
+    },
+    {
+      "path": "scripts/p2p-conficker.nse",
+      "sha256": "6fb99ebd98f51973d09dbe14abaa256f9894d1fadf8c06f8e4428367f3ada14c"
+    },
+    {
+      "path": "scripts/path-mtu.nse",
+      "sha256": "6d441e94781b556e29d632ec3565508f8e2791dad62775a61d4f539dfbbe0e78"
+    },
+    {
+      "path": "scripts/pcanywhere-brute.nse",
+      "sha256": "c6db1bc21d849b3f5f5be297c2bae5e98cc6f3061a0de424f7cfd98e7109a736"
+    },
+    {
+      "path": "scripts/pcworx-info.nse",
+      "sha256": "6bcfd2a6764c15a2e5a0247d0a433e28ae251e0b71bd007d1b0c3e560bcc8a42"
+    },
+    {
+      "path": "scripts/pgsql-brute.nse",
+      "sha256": "4378f4ba899193d3d46aa979c552cf0de8cc43abdadd011ff80d6523a77322a8"
+    },
+    {
+      "path": "scripts/pjl-ready-message.nse",
+      "sha256": "387eb59a047eba0579a93f48beb6c9b8bd380382a4ad46d706bebd3b8ba92729"
+    },
+    {
+      "path": "scripts/pop3-brute.nse",
+      "sha256": "7096b95368fbd46b5d378864f633b9e3f13bf542a2694518e4a7bddacd2ab0fa"
+    },
+    {
+      "path": "scripts/pop3-capabilities.nse",
+      "sha256": "3bb25a2c6e8aa9592c1dca8c22e383a59664850bb9e028535f754432a85393cf"
+    },
+    {
+      "path": "scripts/pop3-ntlm-info.nse",
+      "sha256": "db0f0c0ee909ffbc8c7aa2acd4597e8e108e2c410803afc5b6f4b155799e7e0b"
+    },
+    {
+      "path": "scripts/port-states.nse",
+      "sha256": "efe8062afc4c92d34cbb618c75f9c08b31d913a1387b5f2161ef9332228f8f08"
+    },
+    {
+      "path": "scripts/pptp-version.nse",
+      "sha256": "8881dd00e18e14f3cb3524be1f7626646c0212c87b2afbd8eff749d0dcfd117b"
+    },
+    {
+      "path": "scripts/profinet-cm-lookup.nse",
+      "sha256": "b372b9ea762d5a9b0cb8230498f24b500c2fff48737eca81d67ce70283322580"
+    },
+    {
+      "path": "scripts/puppet-naivesigning.nse",
+      "sha256": "23a0fe41d46b48b32341e5c3f30febdbbc50c209ed8752d14430cb2b75d399f7"
+    },
+    {
+      "path": "scripts/qconn-exec.nse",
+      "sha256": "81ac2395902224312cb42effa0621c96b7d56b2276aeb6b6cda1851b50ae39cb"
+    },
+    {
+      "path": "scripts/qscan.nse",
+      "sha256": "f6e27e0511bc131a82bb7abb2729de2a4df598d28a7181f459cfe1619ed45d1c"
+    },
+    {
+      "path": "scripts/quake1-info.nse",
+      "sha256": "517201eca757dabb4e5d7ab3ab3ad88d18d2ce9f00340cfd44c24f826bfa45cd"
+    },
+    {
+      "path": "scripts/quake3-info.nse",
+      "sha256": "1dfe58ac88a89b0d26f0d856c25b09ebbe922c5e170028c0bcc5500161e56405"
+    },
+    {
+      "path": "scripts/quake3-master-getservers.nse",
+      "sha256": "392f11d9d1dd442e92e3da438d21cb827195470733cf5db6300790718ac7af38"
+    },
+    {
+      "path": "scripts/rdp-enum-encryption.nse",
+      "sha256": "b35d33f309c5a42b4cc2388c5b54200b1cbcb151d3c936040c7c01b0f7e25e0d"
+    },
+    {
+      "path": "scripts/rdp-ntlm-info.nse",
+      "sha256": "b3dea2a19dd5eded300123c5c0a23dd6dc1ed6df23b2e8eea07a23b85c5234d9"
+    },
+    {
+      "path": "scripts/rdp-vuln-ms12-020.nse",
+      "sha256": "87151bff8aba09038096808b42543462b420e25911084ad7ab41a9cdb0d0d78c"
+    },
+    {
+      "path": "scripts/realvnc-auth-bypass.nse",
+      "sha256": "4a515dedd869ba55f5ccc29882ed548db943ab570befa944835bc5a4eaf40526"
+    },
+    {
+      "path": "scripts/redis-brute.nse",
+      "sha256": "7bc4e173355afab8406232a92d13a51849e8d114170d53a742be20ec62c0312b"
+    },
+    {
+      "path": "scripts/redis-info.nse",
+      "sha256": "5376999d63bd346e00f470365ea1d703be37f95cd687ed9f7f8e8e303c15f1f2"
+    },
+    {
+      "path": "scripts/resolveall.nse",
+      "sha256": "004c0de2741ab697e3b9fb45b9dafe704e0ec103232ab482d3c0a656659d19a2"
+    },
+    {
+      "path": "scripts/reverse-index.nse",
+      "sha256": "0a43461f908cb5cc0b5dc0576cd492581d00c57cca139633952b989750715fc6"
+    },
+    {
+      "path": "scripts/rexec-brute.nse",
+      "sha256": "6e66179ed255096acf4baba5d85bea8983944bc63ce4d6bbfd8413bd37b02aea"
+    },
+    {
+      "path": "scripts/rfc868-time.nse",
+      "sha256": "7d67f5b0f26fb99df8887bb849de0c64d9ebe1c861f85c73ac22a8273b377039"
+    },
+    {
+      "path": "scripts/riak-http-info.nse",
+      "sha256": "2cea5457aeb847027688b1cdc03b2f3810b5958c4c427c53baaf2ab7cd56ac79"
+    },
+    {
+      "path": "scripts/rlogin-brute.nse",
+      "sha256": "4cd49dbb996862c08d0f48e6b95893bc530305c68468f18a9acb70f5671bb95b"
+    },
+    {
+      "path": "scripts/rmi-dumpregistry.nse",
+      "sha256": "fcd2641240c45fb9510222edecd310e3ceac1950be49e270a0abe4af0dee6774"
+    },
+    {
+      "path": "scripts/rmi-vuln-classloader.nse",
+      "sha256": "a531708695b3455b59b345f6a0aa592aa648f91f3cccc94b01eeeccb3423c1e5"
+    },
+    {
+      "path": "scripts/rpc-grind.nse",
+      "sha256": "d782247bf07b57ebe7565dc874f18955cb3f6bb116d9a253cd9726f324ff8666"
+    },
+    {
+      "path": "scripts/rpcap-brute.nse",
+      "sha256": "f3b73119e46e9ceb04c36c67834f41cae18b05ddb4a79ba098843962726da2c1"
+    },
+    {
+      "path": "scripts/rpcap-info.nse",
+      "sha256": "e250d3ad215bceed883dda9a5681b93868a6637e6e30d8b6acc7dea24be8e1bc"
+    },
+    {
+      "path": "scripts/rpcinfo.nse",
+      "sha256": "6e336e20ffbe3a2a0a021603e89efcf2bd96cb36d7b46aee2cf2073d07026621"
+    },
+    {
+      "path": "scripts/rsa-vuln-roca.nse",
+      "sha256": "2526b29c144c6ab9450bec13fe4f0db66b3bb8b5cfbb2ebaab7019f1f5f9b028"
+    },
+    {
+      "path": "scripts/rsync-brute.nse",
+      "sha256": "358e1828ce8e58e8a521b15954e89bac111b90e86548b14497035b8fb865c618"
+    },
+    {
+      "path": "scripts/rsync-list-modules.nse",
+      "sha256": "83e2772e4f5a21a23e78ed9d093946f0a36aa275b2ed575114ca63de48eb5411"
+    },
+    {
+      "path": "scripts/rtsp-methods.nse",
+      "sha256": "ad64eb9858dfcb076c63522e7b74633e1b10ff431081b07db5ff23861ed438fb"
+    },
+    {
+      "path": "scripts/rtsp-url-brute.nse",
+      "sha256": "1189dc0e8d12659356664683a6bcf88388abaf73863d227484d29daa2afba8b0"
+    },
+    {
+      "path": "scripts/rusers.nse",
+      "sha256": "b4f8714e8b910262420378704e56be94829583edde79d7d14b158dff121a3ec5"
+    },
+    {
+      "path": "scripts/s7-info.nse",
+      "sha256": "4c3831153b324aa538076e27d3f942edc3b61734806e6d938b92718eedc40370"
+    },
+    {
+      "path": "scripts/samba-vuln-cve-2012-1182.nse",
+      "sha256": "6085fe32b2665cd6f81d8b949225750369feeb855c160f7f701ef516cba089d7"
+    },
+    {
+      "path": "scripts/script.db",
+      "sha256": "2410956978e0a9030385e68700c3400474bb14a4bfec4a9e378e1cfde901b5b4"
+    },
+    {
+      "path": "scripts/servicetags.nse",
+      "sha256": "8fc8ecee857a07fe2f4c72b3169626ffe18dbf3e89fe0582e06abea54e4d9009"
+    },
+    {
+      "path": "scripts/shodan-api.nse",
+      "sha256": "27348881c74f5ab2ac4787c23f9d14ce590e5d99d6fe3fac3da095bf14137183"
+    },
+    {
+      "path": "scripts/sip-brute.nse",
+      "sha256": "67de6c4b14b287fa7934045f1bbcaf520153bb026248d2b5ba75f168c247bb61"
+    },
+    {
+      "path": "scripts/sip-call-spoof.nse",
+      "sha256": "654d64134268e89e05b46816ca6385e24766bf4a4060fe2ddfb5dadbbd3b862d"
+    },
+    {
+      "path": "scripts/sip-enum-users.nse",
+      "sha256": "fa20a89c3713725eee141c8bccdb64545b299822182c30af0d7ee8528d07286d"
+    },
+    {
+      "path": "scripts/sip-methods.nse",
+      "sha256": "e191435e9d47a9a2903b24a3bb7491e33366d859313fe09961df48cfbd0aab45"
+    },
+    {
+      "path": "scripts/skypev2-version.nse",
+      "sha256": "55b7cf4ba3b57867f55999920f8bcd73fb63407612914fdbb668b5a92d23a231"
+    },
+    {
+      "path": "scripts/smb-brute.nse",
+      "sha256": "6078c7cecd5233b27700de2fb5a0054fc4d623e0fbd0935685c6edbe577c435f"
+    },
+    {
+      "path": "scripts/smb-double-pulsar-backdoor.nse",
+      "sha256": "a8aacb21cd046faef975549d4f0ab0eb11f3084cd37c67f17be67c52999e547c"
+    },
+    {
+      "path": "scripts/smb-enum-domains.nse",
+      "sha256": "e8d09c1675d73a2e5e11810fc8e500526c888ed3a84b14e41062647b3cd2a8c4"
+    },
+    {
+      "path": "scripts/smb-enum-groups.nse",
+      "sha256": "3858a7d9f1575c69fba3c4f39b2db0c28e42f6aa0feb787c7adb7a2354b770d3"
+    },
+    {
+      "path": "scripts/smb-enum-processes.nse",
+      "sha256": "5809314c0471143dd746450e9f43d0f8d311fbef959b5b80fe378a0cf6a2908b"
+    },
+    {
+      "path": "scripts/smb-enum-services.nse",
+      "sha256": "8a8897e5b29c9f3ad3947b1000307bfa4a9cbcc1e4454f4a3eacd882ffaacdf8"
+    },
+    {
+      "path": "scripts/smb-enum-sessions.nse",
+      "sha256": "9cefba437a72affc64e187a0d6e03071dd5a33244c99376e6ae495820fca56ac"
+    },
+    {
+      "path": "scripts/smb-enum-shares.nse",
+      "sha256": "3e307a9ea7451fc48cfe62f30544286f39329400ebabd68ed64d3b4c5647e1f5"
+    },
+    {
+      "path": "scripts/smb-enum-users.nse",
+      "sha256": "3486ca3147e023d0999da2637466c5a7cb86ed8d47dd0245f6dce9fbafa56069"
+    },
+    {
+      "path": "scripts/smb-flood.nse",
+      "sha256": "89f0be2302ac5ecf6080c34844dec3a388993eea16d1a26fb49274cf3b4c5acf"
+    },
+    {
+      "path": "scripts/smb-ls.nse",
+      "sha256": "663593b7eef3b23472abf62cfb2e73961f63b1fa664d7c84270a7b177b8b18f5"
+    },
+    {
+      "path": "scripts/smb-mbenum.nse",
+      "sha256": "d3aebd2d5fe8e15db648996803b5c9d3a6aadfda2d5c5b8e50ef22f0a5c69182"
+    },
+    {
+      "path": "scripts/smb-os-discovery.nse",
+      "sha256": "0403a0ba234dbf4543e7beba94cea1f3bcbe1682c6c9037968458e56e481edf9"
+    },
+    {
+      "path": "scripts/smb-print-text.nse",
+      "sha256": "b5216834e1af8193a1a9d0d5f14134b5c865b4e1e0fd24a3b2d62634dc6ce58d"
+    },
+    {
+      "path": "scripts/smb-protocols.nse",
+      "sha256": "535fa5ac5156d2835cb2dbb98808f028564784b28e3e4aa8861cac4f5b8f32ab"
+    },
+    {
+      "path": "scripts/smb-psexec.nse",
+      "sha256": "94d20d4eb0b562ec9340595b143da85f655f9af07d20c05bea5e1dae57977a96"
+    },
+    {
+      "path": "scripts/smb-security-mode.nse",
+      "sha256": "971e88a595ef3ac338fae757c01c35d83b5c9228ec5f07a5a2c75cb151c975ff"
+    },
+    {
+      "path": "scripts/smb-server-stats.nse",
+      "sha256": "df98680c8004f38ea768fa872f6bb0678547bb11433389995562cb858b9ed63c"
+    },
+    {
+      "path": "scripts/smb-system-info.nse",
+      "sha256": "8640f52847d7818ab40757c4ae77273155a1917469cc0e5a0631d750e19f915b"
+    },
+    {
+      "path": "scripts/smb-vuln-conficker.nse",
+      "sha256": "e91c0cb0bbab6ccc745506526a5943fcc893b73389a790c6ba46869ce201eb87"
+    },
+    {
+      "path": "scripts/smb-vuln-cve-2017-7494.nse",
+      "sha256": "de023ba847bbee185a31d002b8933bd3818f97ccf451516ef0bb51b18288fada"
+    },
+    {
+      "path": "scripts/smb-vuln-cve2009-3103.nse",
+      "sha256": "85f81e1cdc74be8f923dba0d0635ab35718f024be3c5267bdabf62d96a42ca3f"
+    },
+    {
+      "path": "scripts/smb-vuln-ms06-025.nse",
+      "sha256": "62f920aec1ee22c071623981f0f96ae2013da1df0b38df09983a11c86dd211c5"
+    },
+    {
+      "path": "scripts/smb-vuln-ms07-029.nse",
+      "sha256": "697d3e50ea73b888be3a1291f8e452af70e9a7d97ec27582b555f04d20926b2c"
+    },
+    {
+      "path": "scripts/smb-vuln-ms08-067.nse",
+      "sha256": "aa08f60794bf5ee81eb49135da2ef0cb8485f24b069eb10aba65621d3abedc5d"
+    },
+    {
+      "path": "scripts/smb-vuln-ms10-054.nse",
+      "sha256": "54b4666fa25a1e0f8c4588eeb84836669cbe882b479683d63aaaee6ae94ee004"
+    },
+    {
+      "path": "scripts/smb-vuln-ms10-061.nse",
+      "sha256": "345f72edad74757f868e2ae8a0484332a37e08f2da6508e2976416d6fabdeb02"
+    },
+    {
+      "path": "scripts/smb-vuln-ms17-010.nse",
+      "sha256": "501fb0e47629a1f0c634564ce3d636b7efcb7bde1ac9a8a3cd876dd49eba9854"
+    },
+    {
+      "path": "scripts/smb-vuln-regsvc-dos.nse",
+      "sha256": "7944bef14c621646f2f63c073a21fe07447276203cc509bc374155b79803c510"
+    },
+    {
+      "path": "scripts/smb-vuln-webexec.nse",
+      "sha256": "a8a8e520b7a5c2d88b6d503e861af2130ddbf85c8799d71a147ed8503a1f3b29"
+    },
+    {
+      "path": "scripts/smb-webexec-exploit.nse",
+      "sha256": "e534b1383fd432c39a72dc186335102e16e5f0b60830e6181eeb8ef9c5e10df7"
+    },
+    {
+      "path": "scripts/smb2-capabilities.nse",
+      "sha256": "e0ca04f46b89ca028983ce8a276091c576a9eb352cb10b0dabf6cbc018ba4c0d"
+    },
+    {
+      "path": "scripts/smb2-security-mode.nse",
+      "sha256": "41d73a6486bffd92376523fb61295ecdb5d88b73d31bc1fd7a3f6ca9baf8adef"
+    },
+    {
+      "path": "scripts/smb2-time.nse",
+      "sha256": "83088ece552ded32823c33060482f78b7e26a96338e1055c17f5c41a6a102dcf"
+    },
+    {
+      "path": "scripts/smb2-vuln-uptime.nse",
+      "sha256": "3b093948186e74d3f8b497dd58171a94b7886778c35117da720f16b150c27745"
+    },
+    {
+      "path": "scripts/smtp-brute.nse",
+      "sha256": "fef95010c5eac54940d609b879eb7c4080588f0ceeef6a84b1d1a0c053c37277"
+    },
+    {
+      "path": "scripts/smtp-commands.nse",
+      "sha256": "fec9287da0ab5d24e93792c52e32d3be9a1d801f3183b1d824eafd8db75ff91b"
+    },
+    {
+      "path": "scripts/smtp-enum-users.nse",
+      "sha256": "91bb6971cf94b94ab7b2f60cb4b6d5d991bc2e3647e4686246b1b6baf35a0652"
+    },
+    {
+      "path": "scripts/smtp-ntlm-info.nse",
+      "sha256": "6ed753ebbd70ef37d782eae095c7b2a0f96e4debab3310f5e0fc8131d3182954"
+    },
+    {
+      "path": "scripts/smtp-open-relay.nse",
+      "sha256": "a217944cf7d173a8a135d68c21b1f3ff25e70d901c88fed7f64e944d96615a84"
+    },
+    {
+      "path": "scripts/smtp-strangeport.nse",
+      "sha256": "f94f2de2f5a39f232e7fc5577d2980afa1c923d4554a13a589229c4be3923d64"
+    },
+    {
+      "path": "scripts/smtp-vuln-cve2010-4344.nse",
+      "sha256": "ffe7a45d11704b7066b0fd3d1b5ce3407f3bab36ce8162b252df90453c6352d1"
+    },
+    {
+      "path": "scripts/smtp-vuln-cve2011-1720.nse",
+      "sha256": "1c54ecc6398f7d8ac228385b5d685820d6b8d8e3b91a10f4e1c783935f32a66f"
+    },
+    {
+      "path": "scripts/smtp-vuln-cve2011-1764.nse",
+      "sha256": "d9d8cfcb68e3c82cb425d6f75ddd05e30c27d482f2d02e830964b84010c7ca0d"
+    },
+    {
+      "path": "scripts/sniffer-detect.nse",
+      "sha256": "5c3c38a5c5431a7eff30a04f7dac8d085ccda87557188a8a63a8a8eee7ff10b0"
+    },
+    {
+      "path": "scripts/snmp-brute.nse",
+      "sha256": "7deba26d735b08da6e2094ec0e041ddf0a93ccfc6511b0ab6b2a29eb4aab9bb6"
+    },
+    {
+      "path": "scripts/snmp-hh3c-logins.nse",
+      "sha256": "831289adf70b5c1f205939bbf12734fcd1e55d7f6a0530b5ba674861c0a315e7"
+    },
+    {
+      "path": "scripts/snmp-info.nse",
+      "sha256": "a83594d43f87436b28a36726858f2617369d30a4e2249b085dff446ea6734492"
+    },
+    {
+      "path": "scripts/snmp-interfaces.nse",
+      "sha256": "0a510cb258f0fac8195769a7df70c7d35a1cbb8b823384f1eee404b29deb147f"
+    },
+    {
+      "path": "scripts/snmp-ios-config.nse",
+      "sha256": "8206847aceb0875e17ee87d5a864ea26fc67c389781fbcef73038e05b40e3c8b"
+    },
+    {
+      "path": "scripts/snmp-netstat.nse",
+      "sha256": "8109599d7efee313a215bab8d8fb0cddd26c72bbc5cebf351c0039938fd12742"
+    },
+    {
+      "path": "scripts/snmp-processes.nse",
+      "sha256": "394fd3055dbf671931b79f05255b908d9fbfa3adccb6578a511a699f33513052"
+    },
+    {
+      "path": "scripts/snmp-sysdescr.nse",
+      "sha256": "43160873f6920420c6f5e03a22da67990754cff72199ee49dbbb3a576230547d"
+    },
+    {
+      "path": "scripts/snmp-win32-services.nse",
+      "sha256": "4e5dada393a2f471b56ef8f3ee95b34ed45d89abb570bd05d68aa50b9d21a2a3"
+    },
+    {
+      "path": "scripts/snmp-win32-shares.nse",
+      "sha256": "60ed67709a98e788982beb6e406b4d7187db89742d54ae0fcfe569ddddd095ec"
+    },
+    {
+      "path": "scripts/snmp-win32-software.nse",
+      "sha256": "ada181d196efdc1df1aa04afd97545ed58585b25c0b24cdd897404dab946b1ea"
+    },
+    {
+      "path": "scripts/snmp-win32-users.nse",
+      "sha256": "293c1743ce379c4afbce9289a3985651db279451d9434538fa7328d22c0d7c7f"
+    },
+    {
+      "path": "scripts/socks-auth-info.nse",
+      "sha256": "931be35eb9c683d8e48c6d16e2f52ede1bf000031c28bc64ba08be1205678a57"
+    },
+    {
+      "path": "scripts/socks-brute.nse",
+      "sha256": "8df7e778c15ca5d4e2075d889808aafe851cd1348c752b8964ab648472e1ebb7"
+    },
+    {
+      "path": "scripts/socks-open-proxy.nse",
+      "sha256": "d34cafa6c33ea7cd2fbcea90999ee527ac3bb1607d271932b16852b9bbb2b10a"
+    },
+    {
+      "path": "scripts/ssh-auth-methods.nse",
+      "sha256": "5c332d2e693a8ec2e0be7081f773f6f36a7511c5eda362fb40f37d3d92c5f3fc"
+    },
+    {
+      "path": "scripts/ssh-brute.nse",
+      "sha256": "376636473e7ceafcb8388be0fb729611e8841560213eca064fb83c8090456195"
+    },
+    {
+      "path": "scripts/ssh-hostkey.nse",
+      "sha256": "1a982306f6f58fb0042e052ec3a5137bcb248263409d9c35e8a376d00ae658e2"
+    },
+    {
+      "path": "scripts/ssh-publickey-acceptance.nse",
+      "sha256": "4f94b5df2db8d8a6b359fd2ce9f44c1389dbfea12a50acf41a90e5caec52d65a"
+    },
+    {
+      "path": "scripts/ssh-run.nse",
+      "sha256": "5e4a1628f65ecc1c6a94cec604b936f639ad2089251523b37d246d524761613d"
+    },
+    {
+      "path": "scripts/ssh2-enum-algos.nse",
+      "sha256": "9f71f1c14ba2c922228959f25537abcf59c0d09c61b2db1b9c1c0f9a445b3627"
+    },
+    {
+      "path": "scripts/sshv1.nse",
+      "sha256": "64c63aa8a045e88e1b9b0cb6d2bbfcaa69c4f844bf21a1bf01b151145570c22a"
+    },
+    {
+      "path": "scripts/ssl-ccs-injection.nse",
+      "sha256": "0256b984069e272f589339adce4415cbb69a5a67041c235da2585b6be6e84746"
+    },
+    {
+      "path": "scripts/ssl-cert-intaddr.nse",
+      "sha256": "67eaec018ecb1a35d1c5768eff3f8cd2bf1aee6a3baf814b27330d312361c9d1"
+    },
+    {
+      "path": "scripts/ssl-cert.nse",
+      "sha256": "3d1303a9a44443289e38fc92a405e4fec75b85fe2bb4412b5a14c76812add51e"
+    },
+    {
+      "path": "scripts/ssl-date.nse",
+      "sha256": "2188010307b799339d56b64ead71f0ed5e62cb4cc66355126edc136f66669cfe"
+    },
+    {
+      "path": "scripts/ssl-dh-params.nse",
+      "sha256": "e52b39f1574a9c5d920ac83919d2e4bab6e77765112a2d22ce2febb83fd2ec68"
+    },
+    {
+      "path": "scripts/ssl-enum-ciphers.nse",
+      "sha256": "65c7f86da1ecb531892b613c95ff47c7e0900925b91e5324ea593043fc3495ec"
+    },
+    {
+      "path": "scripts/ssl-heartbleed.nse",
+      "sha256": "0a4a0225cbc18c3800b000a6473cf61eefd21eaf66a83b6542d972f244686879"
+    },
+    {
+      "path": "scripts/ssl-known-key.nse",
+      "sha256": "1c581a21f9d75f3eb7180aa81c18e6a13dcb8076cbd9831b7be82330ba5b12fc"
+    },
+    {
+      "path": "scripts/ssl-poodle.nse",
+      "sha256": "97d839808a5f426f70c77263629f49f79484f068bbf010456720cfcabfa23f25"
+    },
+    {
+      "path": "scripts/sslv2-drown.nse",
+      "sha256": "c2c544747aaf6a2926d1e003469bdf664db4aca4e4d31748b02e3bfb6c365f51"
+    },
+    {
+      "path": "scripts/sslv2.nse",
+      "sha256": "5c207c7ed758275035ed890b04c05f74498f01dc60a4721b8e42783125e1612e"
+    },
+    {
+      "path": "scripts/sstp-discover.nse",
+      "sha256": "bd6cb4c84e2e6c88873fc3b1908e6e98a19d348525ac0a000d3f532716ba7e9b"
+    },
+    {
+      "path": "scripts/stun-info.nse",
+      "sha256": "3b9d88d654722cd680d26ae7b7035565e10ca151f2e5c77c88d83518e66e02d3"
+    },
+    {
+      "path": "scripts/stun-version.nse",
+      "sha256": "7cabb0c688b69327c0f224621038211e5f1283998b7a61f21bec4e63657f7ce6"
+    },
+    {
+      "path": "scripts/stuxnet-detect.nse",
+      "sha256": "0ca4f782e0b544aed8a0523f824ce10923f5087b7b72150d0177844ff877c3a1"
+    },
+    {
+      "path": "scripts/supermicro-ipmi-conf.nse",
+      "sha256": "d446e6ec64cd40d951e1c2a8d5e8a095fe503cb24803be6d3fdc71e9769ba009"
+    },
+    {
+      "path": "scripts/svn-brute.nse",
+      "sha256": "6f0aa1f74e458211107fd8777b8752dfbcbae608a9a8b6fa7f311541c799ce10"
+    },
+    {
+      "path": "scripts/targets-asn.nse",
+      "sha256": "5c77c0c39ccf6ad73a729fce79841c5024c8b7e5b5fef92e0cca16741427b335"
+    },
+    {
+      "path": "scripts/targets-ipv6-eui64.nse",
+      "sha256": "d4e5c3b7e2595449190806c6fcaff15c34cf4e63676d67258aeac8b1de51f0fd"
+    },
+    {
+      "path": "scripts/targets-ipv6-map4to6.nse",
+      "sha256": "68e9ea69c68d29e29b37bf142b5b5ca5196b4fd22ce96b4af51f0e6bac5592a8"
+    },
+    {
+      "path": "scripts/targets-ipv6-multicast-echo.nse",
+      "sha256": "e363d3a84909db858bea7a8ad2a3ac8a39d8b8541e3ca78de6666eedce4e8ef2"
+    },
+    {
+      "path": "scripts/targets-ipv6-multicast-invalid-dst.nse",
+      "sha256": "982129476c6b43a1d80d93b4934cc9c7b67dd211a874233f1c480048f65e6f6e"
+    },
+    {
+      "path": "scripts/targets-ipv6-multicast-mld.nse",
+      "sha256": "3889f3c64e78e348d4563fc67e3f69716484fa16562f0b9b42c1abb8b475e4b7"
+    },
+    {
+      "path": "scripts/targets-ipv6-multicast-slaac.nse",
+      "sha256": "9a610c1b34e83497f0e4ec922d953e2c43d710444291ec1fd4e063219d3555aa"
+    },
+    {
+      "path": "scripts/targets-ipv6-wordlist.nse",
+      "sha256": "3ac145ddf5e717f486805d309dca44468e4618016795665d9210dcaed1dbfb23"
+    },
+    {
+      "path": "scripts/targets-sniffer.nse",
+      "sha256": "7c9489dfd8f6f3260bb611ef16d0f1da5a2e840f66b8dff53e98d37dbc002847"
+    },
+    {
+      "path": "scripts/targets-traceroute.nse",
+      "sha256": "88a357b5fde2d2c12e3d80cef9f09ba9eb6fa189fdb22847c0d51de09d331674"
+    },
+    {
+      "path": "scripts/targets-xml.nse",
+      "sha256": "76c8f1661bfa953ab9a2ae534df0b5d831e4acefabdf7109f4846f9a3bb1d923"
+    },
+    {
+      "path": "scripts/teamspeak2-version.nse",
+      "sha256": "03d6d9193e695be10297ca71a69de0c0dcdb9e8e7cd9e50544bc2cb82ec1b8b7"
+    },
+    {
+      "path": "scripts/telnet-brute.nse",
+      "sha256": "98f61ff43dc3cdc5be584acc95d47fb87b911172048d58fea4e072644a5be9b5"
+    },
+    {
+      "path": "scripts/telnet-encryption.nse",
+      "sha256": "b40e6f0e6856dd2d82eabc26ae1be7eb5610a2eba9345d0bca93fb8efc50c456"
+    },
+    {
+      "path": "scripts/telnet-ntlm-info.nse",
+      "sha256": "0733f51aef9e4521ed5498f35aaccd6babccac1f2f820ec3dd99e16f40f21dd2"
+    },
+    {
+      "path": "scripts/tftp-enum.nse",
+      "sha256": "556d90d4c164ace1846460c9869d3f87bddad08eb1d4b49e34c1d8c5d1727ea1"
+    },
+    {
+      "path": "scripts/tftp-version.nse",
+      "sha256": "353790be9764fdc6bee9bacef42c3e5cd8854cbacb530446489c6802c2022af2"
+    },
+    {
+      "path": "scripts/tls-alpn.nse",
+      "sha256": "85ff74b8c86357ccedf4231fa867b35291c683ff1694db753a113608adabb249"
+    },
+    {
+      "path": "scripts/tls-nextprotoneg.nse",
+      "sha256": "f0a2b128b9ede6f8cac156ba0966734506eb5d3602fc09c919a3f7d0678aa589"
+    },
+    {
+      "path": "scripts/tls-ticketbleed.nse",
+      "sha256": "0149a1ba32d9037c4ce02c1e600c5dea32cd0a241c186620856c760c34dd0cf2"
+    },
+    {
+      "path": "scripts/tn3270-screen.nse",
+      "sha256": "c42c311cf02431492af1d09ca61bbde5da4d0fc42c79a9026e5f7c6f368c4031"
+    },
+    {
+      "path": "scripts/tor-consensus-checker.nse",
+      "sha256": "98cb930abf8fd0a55e8c71da55a3ab2be62bcf44d442d62c918d6d1bca238083"
+    },
+    {
+      "path": "scripts/traceroute-geolocation.nse",
+      "sha256": "38711ab8dd77a5444a154f9322149196ccda6d8b2158df200b597167fc35d27c"
+    },
+    {
+      "path": "scripts/tso-brute.nse",
+      "sha256": "f659e162d12f85bb943bc4aadcb36be670278fb2b540c61369070ef4f27873eb"
+    },
+    {
+      "path": "scripts/tso-enum.nse",
+      "sha256": "cfde2a407eeaf4f704bd5fe7e9d7304fcb25f63d7514695745b3fba45832304b"
+    },
+    {
+      "path": "scripts/ubiquiti-discovery.nse",
+      "sha256": "15250f9796adb448bfb6c5167ec8eb48458c85e2c99a1d6c2d1fb9ebc3f5a9d8"
+    },
+    {
+      "path": "scripts/unittest.nse",
+      "sha256": "eeaae6409445aea14cf5b786c97ba4e969bfbeddbbc5ee087f829105406e449e"
+    },
+    {
+      "path": "scripts/unusual-port.nse",
+      "sha256": "ef815e196d789a1849c06154b795317b9a641a071d8cce197078d5e5eb331c5f"
+    },
+    {
+      "path": "scripts/upnp-info.nse",
+      "sha256": "82388c9490672492eb7f5156a650755321aa7d3051c78585ebe294be19cf3de2"
+    },
+    {
+      "path": "scripts/uptime-agent-info.nse",
+      "sha256": "73091c9ed1e3ec95d98836ac1bf01d539450c2e13ebbd5593d75f5ca2bb0e7b3"
+    },
+    {
+      "path": "scripts/url-snarf.nse",
+      "sha256": "e87b9b5b58667ce3d5899542a82a1ebdc74c42bb0ce1c934b14206abc53d3540"
+    },
+    {
+      "path": "scripts/ventrilo-info.nse",
+      "sha256": "794e299b5440165da49e98235c33a9f0fae847cb520a665ee3f5be33aa50642d"
+    },
+    {
+      "path": "scripts/versant-info.nse",
+      "sha256": "a289df38768a42e6661bd11a88e50019c18accd3d1c045d4323251900ef9147b"
+    },
+    {
+      "path": "scripts/vmauthd-brute.nse",
+      "sha256": "2f02d331bbaed3c65ce3c4d663d4225e30841549005c1294c6c5daa39bb01312"
+    },
+    {
+      "path": "scripts/vmware-version.nse",
+      "sha256": "9ca0ecd230ad919cda6c7a09d48f1d1541c295ead19618a69e1dc3860f39d41d"
+    },
+    {
+      "path": "scripts/vnc-brute.nse",
+      "sha256": "c425fd0dc77e065eb2fe9d941539c3e5df301a3a882935cb7ffe35104aff2d49"
+    },
+    {
+      "path": "scripts/vnc-info.nse",
+      "sha256": "6503b836b682efba78af50b55a57dda24f7f3d6b613f03ecf1c51ef572a83551"
+    },
+    {
+      "path": "scripts/vnc-title.nse",
+      "sha256": "99e1a8b7133ff234ec97fa573fdd0ad8ed594cb157bcaf106ad74261b5176a29"
+    },
+    {
+      "path": "scripts/voldemort-info.nse",
+      "sha256": "4c11bc32e1390d5ce78e3ca1a99315699decd776bf8224832a8f47fbcce117ef"
+    },
+    {
+      "path": "scripts/vtam-enum.nse",
+      "sha256": "eff4f63748aebcf8f11024736e3933b0196a31f0c6e9d3d9671e7f3f82ebf036"
+    },
+    {
+      "path": "scripts/vulners.nse",
+      "sha256": "7ddfb88bc9802e5e6d5a8fb881e0ce666233c62c7c1bc2f95ee4bcee2d51444b"
+    },
+    {
+      "path": "scripts/vuze-dht-info.nse",
+      "sha256": "5852df268529ad58721a95cea469aee13f26c17f0b9fc43cdf1ce3636c65ec54"
+    },
+    {
+      "path": "scripts/wdb-version.nse",
+      "sha256": "1374725d24eedc9155facc0a04c0974721c77726a31174da9c011c8602a86eae"
+    },
+    {
+      "path": "scripts/weblogic-t3-info.nse",
+      "sha256": "0f85c9b1b2c2904aa99b9579b7bcb9bc1a3ff2804a77f248c9a70945cf76ec74"
+    },
+    {
+      "path": "scripts/whois-domain.nse",
+      "sha256": "059cc1244e6763aa677e86727c0d43ef3c2607cc779436c42ac3cc51a2beea3d"
+    },
+    {
+      "path": "scripts/whois-ip.nse",
+      "sha256": "52338c7f652368ef939565d77a742a4d49980071818696abfcf79a794b5b62c6"
+    },
+    {
+      "path": "scripts/wsdd-discover.nse",
+      "sha256": "2fe7cc52f4d1d6a57e748b98a956e9aa86495fd254114debd5504193e6c70951"
+    },
+    {
+      "path": "scripts/x11-access.nse",
+      "sha256": "5019d25756b97f1965564cccb6c2ccb3713c1d1cd8abebc475132be8b1988dc6"
+    },
+    {
+      "path": "scripts/xdmcp-discover.nse",
+      "sha256": "e43e4a1c89780eb72c194a86780f4dd2c9ffc1d830164274cd91f0848f4ac1f0"
+    },
+    {
+      "path": "scripts/xmlrpc-methods.nse",
+      "sha256": "210b17b9352e39681f59b13d49b1076aeadabc46555a0180c50e9cba8a57d4e4"
+    },
+    {
+      "path": "scripts/xmpp-brute.nse",
+      "sha256": "1854853e0bf3b6324aefa408b393596790d071e2d6a95c256727db6e10ca97b6"
+    },
+    {
+      "path": "scripts/xmpp-info.nse",
+      "sha256": "afd4bca01cffdac94590dc25888687fe7dd9207600bbe947776de0b4ba5e2993"
+    },
+    {
+      "path": "nselib/afp.lua",
+      "sha256": "378ca8bc5a1d02faa9be2b23d9adc32ef3f3f1e15145cfbd46a82a01dfc89ae8"
+    },
+    {
+      "path": "nselib/ajp.lua",
+      "sha256": "6515609f68c4acd7a15ace5002b7f4fe881663879b33430434afbdf4655dc732"
+    },
+    {
+      "path": "nselib/amqp.lua",
+      "sha256": "8ff35e500dc33bcbe30ee55d59aea699f5e99461d018b46b5a127ec83de804bc"
+    },
+    {
+      "path": "nselib/anyconnect.lua",
+      "sha256": "dc4ade6b900fc7d32cc96bee27071246c1d22ccd97632c1212f8cf314b0a7c09"
+    },
+    {
+      "path": "nselib/asn1.lua",
+      "sha256": "47a66db5c1466610d8f6a40b49c86981546e26f43d5acbc9546e7d8c26b8e2ee"
+    },
+    {
+      "path": "nselib/base32.lua",
+      "sha256": "da08e6311a7d4a776266a6ede5274d7bd65f658423199f1e0899e1d69125a0b4"
+    },
+    {
+      "path": "nselib/base64.lua",
+      "sha256": "98fc0cf683208ad069bcd6d6959cba9d3fe0b95ef43598964e1a7f4110ae3b30"
+    },
+    {
+      "path": "nselib/bin.lua",
+      "sha256": "19a98bc2ccc6f87d6db0bcb36b746ad8b6ae19d8a60e515552b886468ae6b7da"
+    },
+    {
+      "path": "nselib/bitcoin.lua",
+      "sha256": "37cf61776f688fee00eb34792a15e42d44276efc8c24d5de522f13b4956e0f63"
+    },
+    {
+      "path": "nselib/bits.lua",
+      "sha256": "c16586b94f5f9323ef0bd2dfa44cd61e0bf4944f4fe690eabc3412039870e16b"
+    },
+    {
+      "path": "nselib/bittorrent.lua",
+      "sha256": "ac78534b452fbf4062428c7ef3c270f74634089797f45fb9537db300d1647389"
+    },
+    {
+      "path": "nselib/bjnp.lua",
+      "sha256": "570f98b39c5ae46c50fe864bf7613df1aa7b76e9c15feb68facd76973b6b515e"
+    },
+    {
+      "path": "nselib/brute.lua",
+      "sha256": "7fdfdb50122dbd1b11f8fe8f05cf7ba98d47c03da1a5a40feb84b5786bf31f80"
+    },
+    {
+      "path": "nselib/cassandra.lua",
+      "sha256": "7817a41d5e048ccb55e98fc524ca2bda71d2ea83c7855d956b9a4035bafec014"
+    },
+    {
+      "path": "nselib/citrixxml.lua",
+      "sha256": "3215861ad7471f81ba08648ca64af23cbce741610a08dd65bce147ca61cfab99"
+    },
+    {
+      "path": "nselib/coap.lua",
+      "sha256": "c5420b443b57edfa2dd0187684bb6fbfd705c993ef34f8c288b8c649de088490"
+    },
+    {
+      "path": "nselib/comm.lua",
+      "sha256": "bf8236cca420d8a94fc74a813245e4e350eaa7bf237a78eca87d64d889c5d1e9"
+    },
+    {
+      "path": "nselib/creds.lua",
+      "sha256": "1706fced6c35ed41ea1c4fbd87a7ee52258b9a70261d882cb9cd521b2d00926e"
+    },
+    {
+      "path": "nselib/cvs.lua",
+      "sha256": "85c194f4d9c1aa3b3523c692d2a40d672ad87fd607626e167681c85d6db72a2e"
+    },
+    {
+      "path": "nselib/data/dns-srv-names",
+      "sha256": "13f9544bf50cdb7b68c806046a9f3ad865b426e97025e94410175ab03d98cfca"
+    },
+    {
+      "path": "nselib/data/drupal-modules.lst",
+      "sha256": "efd1a7031e36acef5b00514fc3bc570f48b9c3bda4a30d3a82b6d534b90f22c9"
+    },
+    {
+      "path": "nselib/data/drupal-themes.lst",
+      "sha256": "f1edc1e03f38c81bc12c220d3f8b2454ad0e18d84f02ac7037a3ff0f778ea501"
+    },
+    {
+      "path": "nselib/data/enterprise_numbers.txt",
+      "sha256": "f3928608d0522f1cff67b07932cf3bfecd532d88a8b6b550d6c0567959bb0050"
+    },
+    {
+      "path": "nselib/data/favicon-db",
+      "sha256": "41ecd59d49af0f0a4f88de22baff18c883bcc62b369287c690092f297190d35c"
+    },
+    {
+      "path": "nselib/data/http-default-accounts-fingerprints.lua",
+      "sha256": "39361decb19ec1ad63220ef71d5eadd9d62f1be1a3b0049b1638afc27fbe2711"
+    },
+    {
+      "path": "nselib/data/http-devframework-fingerprints.lua",
+      "sha256": "9ae4afe46ee32d72c6bd09398f685760a6e331c29e230b149d3c86315d0bd7b7"
+    },
+    {
+      "path": "nselib/data/http-fingerprints.lua",
+      "sha256": "4ee1bfb4220441d5a9d3ff88b2ac9072e070da93b2868e16d719fd40c104b4f6"
+    },
+    {
+      "path": "nselib/data/http-folders.txt",
+      "sha256": "fb4d9b54d59a2e92cc1e8dad9b8ef75ae10e062b36896c5bce63bf19c5755e86"
+    },
+    {
+      "path": "nselib/data/http-sql-errors.lst",
+      "sha256": "46ee88f1436f26ac18c777775d3de5b3e3508f19574dc363c7492cac54035f94"
+    },
+    {
+      "path": "nselib/data/http-web-files-extensions.lst",
+      "sha256": "6e659f67a1a95c89ee3222169eeaebbe7e62970d0808a82d9a2ab6c82199e694"
+    },
+    {
+      "path": "nselib/data/idnaMappings.lua",
+      "sha256": "790d6b6811392961c2fb48ceb46884e47baa6f93b708d5f701caf4ffbcff1097"
+    },
+    {
+      "path": "nselib/data/ike-fingerprints.lua",
+      "sha256": "6008e5d73eb980a40babb7a20779b849d07d37143002d38d187abcbf6b6f85f5"
+    },
+    {
+      "path": "nselib/data/jdwp-class/JDWPExecCmd.class",
+      "sha256": "07324b71438054febc1a0be08133d08959b76e119558322107498f76b3bd44b7"
+    },
+    {
+      "path": "nselib/data/jdwp-class/JDWPExecCmd.java",
+      "sha256": "9c0d8c0800cafe79ab3537a06573aae72f82cdc316eb796c841dfb6cd78cbd36"
+    },
+    {
+      "path": "nselib/data/jdwp-class/JDWPSystemInfo.class",
+      "sha256": "ea50c59ab2c2369e24e0396905b44d827c47fcd5fff59b2e04f947c2eb888e8c"
+    },
+    {
+      "path": "nselib/data/jdwp-class/JDWPSystemInfo.java",
+      "sha256": "604d700bee5325448839591936c09891972cf8aeb5c03e6aae4168b2b9892dd1"
+    },
+    {
+      "path": "nselib/data/jdwp-class/README.txt",
+      "sha256": "2d3a154264e471bab971947b3bcee7ffd647e95a8196a9c5d3e9816b587f68aa"
+    },
+    {
+      "path": "nselib/data/mgroupnames.db",
+      "sha256": "6d2dbcddb03c269045627b8614b414bd3f865fb5ada0755da47e2ade45b93876"
+    },
+    {
+      "path": "nselib/data/mysql-cis.audit",
+      "sha256": "902cf6b4607c38f2d5903134ff78cae1e27c81707977febbe049e143af21e3df"
+    },
+    {
+      "path": "nselib/data/oracle-default-accounts.lst",
+      "sha256": "975d3a60a4d37aa04561b35a218efde25fc383be5213206f85d3841abf099c86"
+    },
+    {
+      "path": "nselib/data/oracle-sids",
+      "sha256": "8ebee822f1e7242905679279b2178b5bd012b3d0a2b78f687f6670f73934531d"
+    },
+    {
+      "path": "nselib/data/packetdecoders.lua",
+      "sha256": "73025d2c4112994417fc2f293908e7c2f5fe5584e4db25bffbbea8a8a448ecfe"
+    },
+    {
+      "path": "nselib/data/passwords.lst",
+      "sha256": "f43a1e68051f1329107b34cb4ff949165b8e92e6bd851afc35d9b75581547a30"
+    },
+    {
+      "path": "nselib/data/pixel.gif",
+      "sha256": "38c81820ef65fe7a518846979199f868bf5c4c1c15f40cae7c7681f946853b64"
+    },
+    {
+      "path": "nselib/data/psexec/README",
+      "sha256": "fd308ddb86fa4e4d151d5159bf49b0359941b1df0a6c2b88f7aced3b68b91b7b"
+    },
+    {
+      "path": "nselib/data/psexec/backdoor.lua",
+      "sha256": "b9dd0b14595442dac042bbaf1f2412fda628a64034a7ea9347216a7e9ebf0059"
+    },
+    {
+      "path": "nselib/data/psexec/default.lua",
+      "sha256": "4bc388e555266a6ecc08310f916f685b53ff3f7edda8fb60abc740075093d775"
+    },
+    {
+      "path": "nselib/data/psexec/drives.lua",
+      "sha256": "1614641670c07e1e783bf39a5caeb902b7d614fbb8cf2dd739728f01de0ed942"
+    },
+    {
+      "path": "nselib/data/psexec/examples.lua",
+      "sha256": "f03595fe8fd5e33a97bc9238b025628479d23627a63f330ea58f607662b3b2bf"
+    },
+    {
+      "path": "nselib/data/psexec/experimental.lua",
+      "sha256": "eae7f70b378da1073e7f317ab8e007e5c9b56a5e51b9de8c4bd3bb7e1c7821a0"
+    },
+    {
+      "path": "nselib/data/psexec/network.lua",
+      "sha256": "d8cfd0679a5eedbb7f6f9ca40d4661572d0ec18568f2e9a9968c45f6eb16e021"
+    },
+    {
+      "path": "nselib/data/psexec/nmap_service.c",
+      "sha256": "0ea7d885cc0cd9d07a88ac3c835430bd1b390a69da84b1748354e131f4d87a6a"
+    },
+    {
+      "path": "nselib/data/psexec/nmap_service.vcproj",
+      "sha256": "338ffd2610a2f9010253f7a910727802f9a7a2af3cf865d2e2f98412ded17fdf"
+    },
+    {
+      "path": "nselib/data/psexec/pwdump.lua",
+      "sha256": "4cc3c51f4c1d9e40e8731a9eb20c81a83bf6c33fa7f3717e244e4c558e3ca9b1"
+    },
+    {
+      "path": "nselib/data/publickeydb",
+      "sha256": "caf64a8a778353ab5c0a2c5ccc0fef9510a9f33958cc1e8f697d1f053359d30f"
+    },
+    {
+      "path": "nselib/data/rtsp-urls.txt",
+      "sha256": "64e69e3b570953ede86e65c575404b3671e601e3a024fc8d52858ef0c32c6927"
+    },
+    {
+      "path": "nselib/data/snmpcommunities.lst",
+      "sha256": "9366a590c2a1a5ebc38a2ea7e055d51006bc58795689aec1ff427ace87076771"
+    },
+    {
+      "path": "nselib/data/ssl-fingerprints",
+      "sha256": "20213ab8decdddb5a4caed6417cd7772282b255912f6c94bac39fa4ffd5fab00"
+    },
+    {
+      "path": "nselib/data/targets-ipv6-wordlist",
+      "sha256": "8d9278369471db8e6133b5c87711af74c0f0a3da7acc3809a988039bcbaa9c3b"
+    },
+    {
+      "path": "nselib/data/tftp-fingerprints.lua",
+      "sha256": "d08ba918da108c0a19710977e627eb6781129ba56515b4bf0891eca5a37c4282"
+    },
+    {
+      "path": "nselib/data/tftplist.txt",
+      "sha256": "aff92afc8e9509fddd003ce92180578586cd3fd1b38b061cacab151249fc14d2"
+    },
+    {
+      "path": "nselib/data/usernames.lst",
+      "sha256": "d314cd83983a30d0c201d586873da543dc0d20e358eeddf57d0c197fe54f17a4"
+    },
+    {
+      "path": "nselib/data/vhosts-default.lst",
+      "sha256": "62f8f5b3d54bb11f5463720c22e600f6b31de68dae456aea7920a25519d94b6a"
+    },
+    {
+      "path": "nselib/data/vhosts-full.lst",
+      "sha256": "13231e8d7032d246cee40e7ce08117de633599d2ca2d9ed69c1086447ad767fa"
+    },
+    {
+      "path": "nselib/data/wp-plugins.lst",
+      "sha256": "8927c4e6dc4b7981ce83dcfd18d69867a1bcc726e31ebec9e31d039203634915"
+    },
+    {
+      "path": "nselib/data/wp-themes.lst",
+      "sha256": "7850cbee38b725722d805f8f8fb6300272ccb8fd5bcd6d76efb1f9305baae75d"
+    },
+    {
+      "path": "nselib/datafiles.lua",
+      "sha256": "16150b1778a837bbe35e412d8375d78afe698d3bd159714f9dd8eea2ae497d10"
+    },
+    {
+      "path": "nselib/datetime.lua",
+      "sha256": "e0ad83938ca408303451d5e418608b41143580ddde2e3905d009396893bba8ff"
+    },
+    {
+      "path": "nselib/dhcp.lua",
+      "sha256": "05516b737096f4ca464c88e43ec5caf1659e7b5adb75971ad20db0e9cfcfa1f3"
+    },
+    {
+      "path": "nselib/dhcp6.lua",
+      "sha256": "77fa320ef04b20c7318edd2939d85eaea0543a07e0fc739b68d33e0b5a3ca2af"
+    },
+    {
+      "path": "nselib/dicom.lua",
+      "sha256": "de5518c9d0b699b38c62d4e1899706ec0df965e06d146401acbf93374c370da3"
+    },
+    {
+      "path": "nselib/dns.lua",
+      "sha256": "e06139bea041b36d1b48789c3d3cea38c087a6c19627a64b1d0d4b437c49280b"
+    },
+    {
+      "path": "nselib/dnsbl.lua",
+      "sha256": "f171d2c3b07670e37043362c422c4c32d05c173ce680cbdb51bb4361616eb887"
+    },
+    {
+      "path": "nselib/dnssd.lua",
+      "sha256": "08dbbf2fe6138573d32a9824042398b8cf97941fe7fc448ba7f1a553a542a738"
+    },
+    {
+      "path": "nselib/drda.lua",
+      "sha256": "5b95b102321fa2d482cedd4d0cdfaf3af55e39330e1d505ad36fb3eeee90698a"
+    },
+    {
+      "path": "nselib/eap.lua",
+      "sha256": "9be2f8fcfc24442b497467af619c193d69f6089ad03de2011b46af59a4455a05"
+    },
+    {
+      "path": "nselib/eigrp.lua",
+      "sha256": "cb528aed82c83046a49a0aaf66953f53095d2ea8b49eff7c1a912f1624ea93b6"
+    },
+    {
+      "path": "nselib/formulas.lua",
+      "sha256": "f46a49c2164385b25b90d278680f098a6c0ef38656bffb5e026448ff7107a56a"
+    },
+    {
+      "path": "nselib/ftp.lua",
+      "sha256": "39200099b2941f0e1a3f8d7a1c9620c57f16d2aa0ba672a599e9bc21f22ff90a"
+    },
+    {
+      "path": "nselib/geoip.lua",
+      "sha256": "1e8d85f6fbb948765f2fc978e12ab8784f40b75be15687014c07a8e71d5d243b"
+    },
+    {
+      "path": "nselib/giop.lua",
+      "sha256": "27ecf87c7a49da8eb5d8867e1cfef216d1b1b0229a4c0e6d9d76120bab4a6a9c"
+    },
+    {
+      "path": "nselib/gps.lua",
+      "sha256": "fb1765e8867ccfa9e89d3111b710f2639666dc5e428c7405e033d7dae3635d14"
+    },
+    {
+      "path": "nselib/http.lua",
+      "sha256": "5073e434eec3390a1ff8f1073327fb746c7419f1e447ad06922a55f551e0fa2e"
+    },
+    {
+      "path": "nselib/httpspider.lua",
+      "sha256": "39d662e872afed5b15cb7a259cea9c8b98323dd1963e1c43b62eecf6d118b827"
+    },
+    {
+      "path": "nselib/iax2.lua",
+      "sha256": "e6ba88beda60e956d1986bc5d48ce395abf760b534bb59b37ca96ea575712993"
+    },
+    {
+      "path": "nselib/idna.lua",
+      "sha256": "a50a229a5eb9c5d4eb51d20dab3013dc7cbf0ccdbcadb361e6bce3bc33f8dced"
+    },
+    {
+      "path": "nselib/iec61850mms.lua",
+      "sha256": "ecba32ad358693e69e052f693e80db0a80730245ce335a12ef097f4235245bb1"
+    },
+    {
+      "path": "nselib/ike.lua",
+      "sha256": "4e834a46a64bffdd8ab792deb798fcf67134c4773b299b55113446b614ff57db"
+    },
+    {
+      "path": "nselib/imap.lua",
+      "sha256": "4419f4c3f6e287058938d4e4fc95b475d2a71870433b43ae6f627ffcae61b8ac"
+    },
+    {
+      "path": "nselib/informix.lua",
+      "sha256": "1e45f7059b94c3da849c10f8e9c64b3da2c2e9474df8657f4a18b7b53955df14"
+    },
+    {
+      "path": "nselib/ipOps.lua",
+      "sha256": "ceab400d9e0e716a6678da543ad48785c544c89a05d7c0812ad916619d43e397"
+    },
+    {
+      "path": "nselib/ipmi.lua",
+      "sha256": "96f41a1b303a674a3a673c32c186ec98e9510ae61709bb3def3032b672570c89"
+    },
+    {
+      "path": "nselib/ipp.lua",
+      "sha256": "4fa507f067f760ac2852fe2029af945394a89ac75efa7cbf00b1b7bd94d52a4c"
+    },
+    {
+      "path": "nselib/irc.lua",
+      "sha256": "d6a4cf9019253cc2a5fa78cb0a38e1b00ce227cb1ccba85b772541252137c4b8"
+    },
+    {
+      "path": "nselib/iscsi.lua",
+      "sha256": "0eac571a0840ed5c5e170dc706d18c291e69e65157eac0d522ea785f6d52a486"
+    },
+    {
+      "path": "nselib/isns.lua",
+      "sha256": "59ff70e82ec2cb31939ada693a3569944bfbf935bc70559628611f388fd00bac"
+    },
+    {
+      "path": "nselib/jdwp.lua",
+      "sha256": "8e8d540d1f412463fdcef64767d79bff229a1ed4cecac7bba89c200d5fd3c653"
+    },
+    {
+      "path": "nselib/json.lua",
+      "sha256": "cfad4e066e24880d6bda0902b06dba1cdc1629a0a23bf07c709ce613c0f85326"
+    },
+    {
+      "path": "nselib/knx.lua",
+      "sha256": "ad03d75abdc768284158a41d6b8fa2d27d2dc6ad003ee3a19921e7dfe7b23624"
+    },
+    {
+      "path": "nselib/ldap.lua",
+      "sha256": "49d68870a81f6ddd7d2a4e18fd21fcf4205e4ebe4a008a06dbd08d80c93fba41"
+    },
+    {
+      "path": "nselib/lfs.luadoc",
+      "sha256": "73fa8730bbe75beeaf9a3d3b445e0b17060c7647f9464663e4ea96b8437dbdaf"
+    },
+    {
+      "path": "nselib/libssh2-utility.lua",
+      "sha256": "f96655a76a0017e83dbb050ff0f2b65f1d39cf63bba14239061ee254e9970c7a"
+    },
+    {
+      "path": "nselib/libssh2.luadoc",
+      "sha256": "367ef562e10cd8812286028e4586be55eff14bf5bb76c233bee14a8bcb4f4733"
+    },
+    {
+      "path": "nselib/listop.lua",
+      "sha256": "00fca18935443f7dd3e415d27a04a112c15e0e66eb4f79363d53332ce7986455"
+    },
+    {
+      "path": "nselib/lpeg-utility.lua",
+      "sha256": "32e3ba149357ae4dd2a8387fad5045bb239c42a9dc307a161c64310d20f0d627"
+    },
+    {
+      "path": "nselib/lpeg.luadoc",
+      "sha256": "286bbe7af027effe6db792fb3ad093138eff66f1c8fd35ca49eef00003e73b92"
+    },
+    {
+      "path": "nselib/ls.lua",
+      "sha256": "c689f4e3cba5fc6d1268b07cf6536f4ca9c65e64d9375115ab443c64e6f952fd"
+    },
+    {
+      "path": "nselib/match.lua",
+      "sha256": "3d364a801894586fd9005d6d4d182e86b2ae64f0021bbaad6f146d066b392762"
+    },
+    {
+      "path": "nselib/membase.lua",
+      "sha256": "d22c3c5f430a3da4c1b6435982cab091bdf83d4ca294f1041c3ba53433e568b4"
+    },
+    {
+      "path": "nselib/mobileme.lua",
+      "sha256": "f3b21e33210f86c637449c1158667fc49ebdca5934f0f935817861b0d7c0879e"
+    },
+    {
+      "path": "nselib/mongodb.lua",
+      "sha256": "e5086b0905c097f16ad2615cc1b187df9c9ac2d57cbb2b65d53ef4c093dc9d36"
+    },
+    {
+      "path": "nselib/mqtt.lua",
+      "sha256": "f15d7283ddda5dfed65dc431a41c74e727f9502a47b9a379c9544d312117f73c"
+    },
+    {
+      "path": "nselib/msrpc.lua",
+      "sha256": "904d7d8ba30013917e35a407c3b64178c3dd432bb096547f34ce3310dd89481f"
+    },
+    {
+      "path": "nselib/msrpcperformance.lua",
+      "sha256": "649451f798e08d19998d8200baafeaf88bd827c748811933cbc3005eaaf84ff0"
+    },
+    {
+      "path": "nselib/msrpctypes.lua",
+      "sha256": "9173add1d352b3756e717e751a853dc1ec328a6429ce21e41107feb958259772"
+    },
+    {
+      "path": "nselib/mssql.lua",
+      "sha256": "71b8b82ce54bc58cc6f24b166bb62cdda91cbdacbb1873093a95af2653885f63"
+    },
+    {
+      "path": "nselib/multicast.lua",
+      "sha256": "76f050426675fc5b1d74c06f01b95600704f961f77ca4a1138a3be0aa810ca03"
+    },
+    {
+      "path": "nselib/mysql.lua",
+      "sha256": "08c014b90fe0980be0d2fa13432f6e5d356a41ee3a3531b8dd9cad2f82f9b82f"
+    },
+    {
+      "path": "nselib/natpmp.lua",
+      "sha256": "7f3b7dbc54ef10edcbba014ce2131acbce3515ab328b1a2e0f9d8f03d804015f"
+    },
+    {
+      "path": "nselib/nbd.lua",
+      "sha256": "39e287b458c9e5a5708e6602bf9d487a1a4073e75e6e5743a774cca2a08a70f6"
+    },
+    {
+      "path": "nselib/ncp.lua",
+      "sha256": "0318a9cd07222e731c520726f9e345816d5042c72cb0ef38bb5138871923e5d7"
+    },
+    {
+      "path": "nselib/ndmp.lua",
+      "sha256": "eec92752c55c6847b81cdb3e988dc9ab870a8ca4d7100d77a91fc8c234711da9"
+    },
+    {
+      "path": "nselib/netbios.lua",
+      "sha256": "1ea94257e5ce283078535b9c1c29e3b06d9aaf2e748c3177fac3d92891bacb82"
+    },
+    {
+      "path": "nselib/nmap.luadoc",
+      "sha256": "4a52759ed09658a12ca924ea50ca68092501530e691660420d01dcbccaafda46"
+    },
+    {
+      "path": "nselib/nrpc.lua",
+      "sha256": "b33120c2c029e2c9cc1f678cfad62f1933ef82c5f26ed24c6838e1550c033f52"
+    },
+    {
+      "path": "nselib/nsedebug.lua",
+      "sha256": "e08c3fa72a8e060b60d358f5b8a3550a7c6236658d276ae5927853343a13f1b9"
+    },
+    {
+      "path": "nselib/omp2.lua",
+      "sha256": "a815c09d1f1d184e48f18878016e5e87450d45d330508ea36e1c8280cd615df7"
+    },
+    {
+      "path": "nselib/oops.lua",
+      "sha256": "08421b577100708449c995410464a5627c5a04f94e69e9184b7f1b35b5ed3ace"
+    },
+    {
+      "path": "nselib/openssl.luadoc",
+      "sha256": "2b75348ae2290996e4cf873d32e2b19ea07400a031b885615bf6c6f651c7bfc2"
+    },
+    {
+      "path": "nselib/ospf.lua",
+      "sha256": "1b4cfa5a741453545ac952c3a4d36a82a65040ddb3f420b3158181a138cc5afa"
+    },
+    {
+      "path": "nselib/outlib.lua",
+      "sha256": "500a5b66c84451b3c749796fc4c148b784d1b5b441318e6a4b1584cb527d25d5"
+    },
+    {
+      "path": "nselib/packet.lua",
+      "sha256": "165fc2772a970f6e890502432fa1d8b2818ba7976ddec6ab8e447379d009e709"
+    },
+    {
+      "path": "nselib/pgsql.lua",
+      "sha256": "15f54e408628617d3532bb435e491f86c55c0ea4ec2045d1f0f468c4dd8050a9"
+    },
+    {
+      "path": "nselib/pop3.lua",
+      "sha256": "2668897a2f509b80cd556948d471c7176fd752f7349942dc92b703344cba62e9"
+    },
+    {
+      "path": "nselib/pppoe.lua",
+      "sha256": "ceae806b664114429f84d6e445c2c383606c4dd112ac04fa8afb5c26acab6528"
+    },
+    {
+      "path": "nselib/proxy.lua",
+      "sha256": "d828b06a3b11577823e6ca04ba2b2207995056a5eac183bc388e70ec2639fbcb"
+    },
+    {
+      "path": "nselib/punycode.lua",
+      "sha256": "fefe48f104c9673be4510f1211950a0cbceb05bf8098004e64fb64d93701da3b"
+    },
+    {
+      "path": "nselib/rand.lua",
+      "sha256": "117e88df2d0b27fada5940469920decc469cb60bfb26590617ea2ea333eeb81e"
+    },
+    {
+      "path": "nselib/rdp.lua",
+      "sha256": "3d5cd990999ab80daf7a7b0a197d52488632ab07458618d8691ffd829f821dee"
+    },
+    {
+      "path": "nselib/re.lua",
+      "sha256": "2ffe6670d75fe79150756b71574a6df532e6d1bc5594f50c806fbc45decc264b"
+    },
+    {
+      "path": "nselib/redis.lua",
+      "sha256": "3a7249c6a5c99ae0614801a930d8c3309435b392aceb34b6d173abc45b09da0e"
+    },
+    {
+      "path": "nselib/rmi.lua",
+      "sha256": "96a77fb630e08976f05e7d33ad6b5eee9492efeaad864fb6acddee0d1382d573"
+    },
+    {
+      "path": "nselib/rpc.lua",
+      "sha256": "b6675141183598efcbe7f2d6bd18d6d5f228f0130871eafa5c12a81d393e768a"
+    },
+    {
+      "path": "nselib/rpcap.lua",
+      "sha256": "684726c1fa525b8ac209cc1c1b44f5959af04872a7dca54b851eb7b10bb0a791"
+    },
+    {
+      "path": "nselib/rsync.lua",
+      "sha256": "5449a1ea27de0f273d1a46488a68365c559494c3fd716e5f9cbd00ea527a4cbb"
+    },
+    {
+      "path": "nselib/rtsp.lua",
+      "sha256": "41f52c4cfad4be0cecc91a6ca8abb98f3e83443766c47233b1949974da953299"
+    },
+    {
+      "path": "nselib/sasl.lua",
+      "sha256": "36a0b5dd2a6dc761b21b2fc5f3abf377ebb1af51c90dc49ffb0b5896ef95402f"
+    },
+    {
+      "path": "nselib/shortport.lua",
+      "sha256": "e89218e3ef3cbec8b7086ee31b32603a6c49f6eaabb4b7d9d81f9270d0beede1"
+    },
+    {
+      "path": "nselib/sip.lua",
+      "sha256": "c571f493cffa1b7aa1b66f8891e4ba4c154fad53a5ccb705e6ed51a6dce9193d"
+    },
+    {
+      "path": "nselib/slaxml.lua",
+      "sha256": "3f9b9a3853eff82278e679743ac207a787b5d787c713aedd4b9ae92c0f2a54c6"
+    },
+    {
+      "path": "nselib/smb.lua",
+      "sha256": "66e23b12b5733ee4d76c57fee7d6d8e6a9823cc1a7839b5b7137b0d11ab7a7c0"
+    },
+    {
+      "path": "nselib/smb2.lua",
+      "sha256": "03023303500e26b52e71a487be13d9398a2f90d6495b2ed6ec8055b849a180d6"
+    },
+    {
+      "path": "nselib/smbauth.lua",
+      "sha256": "cd38ca0bf6e4955afd5db158ef3c38ffe31da3364d27f7f9965c1683a7950f08"
+    },
+    {
+      "path": "nselib/smtp.lua",
+      "sha256": "ba499e4645ffe37e21b18907fb6af03b52a4304b1b331e73dd30cae32d85ee84"
+    },
+    {
+      "path": "nselib/snmp.lua",
+      "sha256": "61666e33c177ca050ac5b9570f7025066b2b35654e97365d8ea750c381d44a7e"
+    },
+    {
+      "path": "nselib/socks.lua",
+      "sha256": "9cf0b5852a1dacd22800d82c2c1ce2438704763c6c0d7c19c287748b30106ab9"
+    },
+    {
+      "path": "nselib/srvloc.lua",
+      "sha256": "0f80d418b2bb12c18b29e172b8d61a9361f7224eafd05f27496099926f3a01d7"
+    },
+    {
+      "path": "nselib/ssh1.lua",
+      "sha256": "e7642304abc165049fcf0a9e68a6ea1c424c889e6e564cc61f62544a8271a17e"
+    },
+    {
+      "path": "nselib/ssh2.lua",
+      "sha256": "e25a67d14fe2205630c02cbb2cd8e82d23323a922df78484fcbecf2b9f892330"
+    },
+    {
+      "path": "nselib/sslcert.lua",
+      "sha256": "29ceffa783ff24c2d04279965d82c50e347e9f67eac79bfb4cfff422d173dc37"
+    },
+    {
+      "path": "nselib/sslv2.lua",
+      "sha256": "4a914cb160d4d8f82040e3e805ec9de70d4a5dd561a0988b7849879cb8e1edb4"
+    },
+    {
+      "path": "nselib/stdnse.lua",
+      "sha256": "5bee1aecaac6b8833cdb788211a759999314cbae7e6a4a549a8d424fe81ef066"
+    },
+    {
+      "path": "nselib/strbuf.lua",
+      "sha256": "bf1fe1729a6f276a3f850a195bd4f6fa2f6960e0e0754d97265d76b62eee3f8a"
+    },
+    {
+      "path": "nselib/strict.lua",
+      "sha256": "654aa579d23aa8251506ec7bb13ab9c59e8d8df08b4cde17c18f6879beb78fda"
+    },
+    {
+      "path": "nselib/stringaux.lua",
+      "sha256": "432430a6b21d43a249cf8cdd7e08a56fbdaafa0a5334669a23e9caa443c028bd"
+    },
+    {
+      "path": "nselib/stun.lua",
+      "sha256": "a3c887086b3981fca0fe89df8d3283da2a5118401358e7d4d277e50bd7e1f992"
+    },
+    {
+      "path": "nselib/tab.lua",
+      "sha256": "a58167c58128e9b47562c0e4dd3d197cc20187892921e8ff724150a4e59cd30f"
+    },
+    {
+      "path": "nselib/tableaux.lua",
+      "sha256": "d5da938e39a6d73d849cbd43eaafe2276a250be795c0c5dc8a97d68b084a2f8f"
+    },
+    {
+      "path": "nselib/target.lua",
+      "sha256": "396b707d5ef8ed308adcb598898c5741c7bf018fa3cb8d2d041dd6c1187c8ae7"
+    },
+    {
+      "path": "nselib/tftp.lua",
+      "sha256": "f0541f2b4065de7424482989fd230dc193c6f48f2ac1beec0be5d0be2f61b623"
+    },
+    {
+      "path": "nselib/tls.lua",
+      "sha256": "cf15519138773c21670f9831eb14ef4e6dce3ccae5af5034335ee70be67eab88"
+    },
+    {
+      "path": "nselib/tn3270.lua",
+      "sha256": "ea8e522d51f3a804153e64eb1522804411809f4e19e0498730909d4356d5e8f3"
+    },
+    {
+      "path": "nselib/tns.lua",
+      "sha256": "49cae4e82ab98c183dba752fdc332330d44a9115730b4ae351bdef5e59472ef5"
+    },
+    {
+      "path": "nselib/unicode.lua",
+      "sha256": "30597881977c17e48155991efdfb9ae15caba52be7fb63da201eca4929e82d37"
+    },
+    {
+      "path": "nselib/unittest.lua",
+      "sha256": "d1f50b1383680202476f67b194a8f5a3cdf6a0e6f3f5674ca5d286b549e6bf67"
+    },
+    {
+      "path": "nselib/unpwdb.lua",
+      "sha256": "50181d8bdc0f82d38428c78eec9e1eeb586b3cbb66575d699756da2a6e61445a"
+    },
+    {
+      "path": "nselib/upnp.lua",
+      "sha256": "15b640a03f30b232768f63e72734b502db56340253dcd19d6062152d8f53ac49"
+    },
+    {
+      "path": "nselib/url.lua",
+      "sha256": "f85495abc47c3337e710b22d78ef7610a98320f72c9c4ce97c1d0e1b8c5b180f"
+    },
+    {
+      "path": "nselib/versant.lua",
+      "sha256": "06f4d7c04eda2e28f7e0d850305de81f465e031b9085f9e6fba22897dbeba083"
+    },
+    {
+      "path": "nselib/vnc.lua",
+      "sha256": "4fd4efc7a699619699855501393977869d77f7028b5905e7bb78039b45c52ed2"
+    },
+    {
+      "path": "nselib/vulns.lua",
+      "sha256": "e96eeeb79d43af4238a3bcbc8206785761ca2095362ff28d23226ebfed17889b"
+    },
+    {
+      "path": "nselib/vuzedht.lua",
+      "sha256": "e93020fbb7a16c63165a0af5101434fb95ea8c5932557bc1fe2d3e1276529173"
+    },
+    {
+      "path": "nselib/wsdd.lua",
+      "sha256": "e29a1d54350e5c30608526567cb54a5279d295a9909f6b43c02f5ebc3caabcb1"
+    },
+    {
+      "path": "nselib/xdmcp.lua",
+      "sha256": "195a3ada96057aa37090aae4456188fc029f9dc262b852f6db311e74186b2cc0"
+    },
+    {
+      "path": "nselib/xmpp.lua",
+      "sha256": "f931371b5d317b839d9cecca4c934179a40104ab84fb3a6587a30fdbaa0430d9"
+    },
+    {
+      "path": "nselib/zlib.luadoc",
+      "sha256": "d509be139e3f826c5ed5aeb799bb2e42b6af012320f9de99ab73e0f9743d2adf"
+    },
+    {
+      "path": "community/cldrn/scripts/dns-cname-dangling.nse",
+      "sha256": "93f7a57b543eca0f8a9b64bf241ef6c3b54ef727603b15c9101d03230b5bf5a6"
+    },
+    {
+      "path": "community/cldrn/scripts/dns-openresolvers-check.nse",
+      "sha256": "14bdce53cf367f23f1327f8f15a3a577bf0ea56641db95dad3e008b8b7ee7b56"
+    },
+    {
+      "path": "community/cldrn/scripts/google-people-enum.nse",
+      "sha256": "07c376efe0f2e7450711eb122b148a82c35e54f1dcf2cb40527f5ab87631612a"
+    },
+    {
+      "path": "community/cldrn/scripts/hostmap-ip2hosts.nse",
+      "sha256": "72c2ee6780384311020118d274fe38898178c1fa694d5257005698980376e2dc"
+    },
+    {
+      "path": "community/cldrn/scripts/hostmap.nse",
+      "sha256": "1e7746da012c5d279e0061e3fb66c20ffb56b1b6848a64d9126c29019944ca86"
+    },
+    {
+      "path": "community/cldrn/scripts/http-email-harvest.nse",
+      "sha256": "940f8d398227864635f9a739a5fa78a036de05b1ec42d8ae2ec73992a0ee4c35"
+    },
+    {
+      "path": "community/cldrn/scripts/http-httpoxy.nse",
+      "sha256": "27013fe5b6d2ce35f3c91deaf803f9bca6bc0ae65201659e3f0eac443a0c73f5"
+    },
+    {
+      "path": "community/cldrn/scripts/http-iis-shortname-dos.nse",
+      "sha256": "18a6be6bc68e3628ccec0e6a9be573bac2d28440f3145ee939b6e2bd7f20f2bc"
+    },
+    {
+      "path": "community/cldrn/scripts/http-phpselfxss-scan.nse",
+      "sha256": "09cba3853e3adc20508a0d4740ca9c6d03fdb2ef3971a15060ef918760034a46"
+    },
+    {
+      "path": "community/cldrn/scripts/http-shellshock-spider.nse",
+      "sha256": "395b2751a554b3fb2c68198fc56a47263b7e1a4db47c612a01857e6349ff2e02"
+    },
+    {
+      "path": "community/cldrn/scripts/http-sitemap-dump.nse",
+      "sha256": "d60d5bb46490f5f2386b9a0d0753a9768e19c21380f7cecb715b43ef5e6f5408"
+    },
+    {
+      "path": "community/cldrn/scripts/http-sitemap.nse",
+      "sha256": "e17b0e4c7b39914d62845aae548e8156824a19942e893f9553923585273cf5ef"
+    },
+    {
+      "path": "community/cldrn/scripts/http-tomcat-brute.nse",
+      "sha256": "61f86a0f6204e9a989a099a5d1924a2597921e250b27fb16c36d27a8241ad09f"
+    },
+    {
+      "path": "community/cldrn/scripts/http-trendnet-tvip110w.nse",
+      "sha256": "b343255010ec8946e7d5b6b816883182d5a539e155c6d7cfe09df3ca33b69904"
+    },
+    {
+      "path": "community/cldrn/scripts/http-wp-enum.nse",
+      "sha256": "15d9c06c725f9414571390c2d9b24da8147a144ca2d2276c0e17ab8b7e2536da"
+    },
+    {
+      "path": "community/cldrn/scripts/huawei5xx-udp-info.nse",
+      "sha256": "bbae5f747a71d03fa8177c57dc2f3d6d234a658060c0bc63b477aeb54a748a47"
+    },
+    {
+      "path": "community/cldrn/scripts/nse-script-template.nse",
+      "sha256": "b629b3fecab5d1217c8e72adf735489a4aac711370b70c81b82c2268b5d851d4"
+    },
+    {
+      "path": "community/cldrn/scripts/smtp-dovecot-exim-exec.nse",
+      "sha256": "e3a2b7214f39c3eb3924f65082af973def5ae9ac2ab0c465a47ef74643e1e121"
+    },
+    {
+      "path": "community/cldrn/scripts/vulscan.nse",
+      "sha256": "3f393b150b9f92c50001b1fac3704acd78852a8e6d85819d3fca7d3bbb46971d"
+    },
+    {
+      "path": "community/hackertarget/scripts/hostmap-hackertarget.nse",
+      "sha256": "b416ab9d63cd6b5d5b6083597b3c90e165fc8e22b2075a0c7791ef419150978d"
+    },
+    {
+      "path": "community/hackertarget/scripts/http-wordpress-info.nse",
+      "sha256": "9bac1c40d86b9c38a399b32bb9a5633762c3c7fcc73b65d5cea4a6283cc1b514"
+    },
+    {
+      "path": "community/hackertarget/scripts/http-wordpress-plugins.nse",
+      "sha256": "b56b8dc084c2fa147582105f775038f6335265e221ec57c10ed586ee93cf9f52"
+    },
+    {
+      "path": "community/hackertarget/scripts/http-wordpress-themes.nse",
+      "sha256": "0dd917743c6a2bdb34a80250a581e5ae1c0759e6aeeac678b9504b28c9118ece"
+    },
+    {
+      "path": "community/personal/scripts/exploit-xunlei-rce.nse",
+      "sha256": "1781924f39aa242833801e44db82effcdd2c8daa047a90f3f8cd90d2946f325b"
+    },
+    {
+      "path": "community/personal/scripts/my-dokuwiki-audit.nse",
+      "sha256": "7955e00423460229f8cf3aaef6ac9fe981c9a25b8e44c4bffd5502fda74556c8"
+    },
+    {
+      "path": "community/psc4re/scripts/CVE-2021-21972.nse",
+      "sha256": "b2fe3c24d4b0e1eea8af47b7b37f5abc238b09a86f4e5b127f755b5348c729f3"
+    },
+    {
+      "path": "community/psc4re/scripts/cve-2020-0796.nse",
+      "sha256": "ac9aa58ed92c603ba782eb9a487695f9cee89cb633b0495a61723e6a96214e74"
+    },
+    {
+      "path": "community/psc4re/scripts/cve-2020-1350.nse",
+      "sha256": "44be9876a4327c311545437d95289be242521e0c88a4bd27e03dfc6beab1f496"
+    },
+    {
+      "path": "community/psc4re/scripts/http-custom-title.nse",
+      "sha256": "f3f5dae71327077899ff9836ef047cad2a091557fe0b308424ddb1665da62f53"
+    },
+    {
+      "path": "community/psc4re/scripts/proxyshell.nse",
+      "sha256": "e68ab39ab861c15334af257ca113da27e56a9ac937e14670673a5c68db83a64b"
+    },
+    {
+      "path": "sources/cldrn/.vimrc",
+      "sha256": "7043cc23542c3ba12b68fc62b330636634c8e5c3ff004caa75c49ae1e27a741e"
+    },
+    {
+      "path": "sources/cldrn/README.md",
+      "sha256": "bcfacd450664faafeed2cb1edb8fe28ddbf0129407c01ae1222f65904bfda45c"
+    },
+    {
+      "path": "sources/cldrn/UPDATES",
+      "sha256": "7a0d0b5c0ead8826ddb4f17fa86c5f974bd7ed27ee4f33c31d4fc9983ef1a176"
+    },
+    {
+      "path": "sources/cldrn/count_targets.sh",
+      "sha256": "b105d19b56d64b1b5d41034780f9c1d6f13eacaf2bf27e56a378636c71c671d7"
+    },
+    {
+      "path": "sources/cldrn/data/http-default-accounts-fingerprints.lua",
+      "sha256": "f988c036e3c739c5e66c29b4740aaaca8c8173b2de759e8a832d40d54aa6e520"
+    },
+    {
+      "path": "sources/cldrn/data/http-fingerprints.lua",
+      "sha256": "037fbf039bb5d087ef3fa706b0e01f47d80cb39bae9cebb2f6a99ce52b1f179d"
+    },
+    {
+      "path": "sources/cldrn/data/huawei-udp-info.bin",
+      "sha256": "3ff508274b4b9a50d6a0c32fe3adbbf76d8d7f675647995f1148ecf518ef3f05"
+    },
+    {
+      "path": "sources/cldrn/nmap-mon.sh",
+      "sha256": "fa9364a84b3ae657e288caa570d4019b0874071f5a9c41bd59059cd450b36488"
+    },
+    {
+      "path": "sources/cldrn/nmap-nse-linter.sh",
+      "sha256": "978c2ae4d4aef79f97cbfff8e080a2d5ba3e891e3de558d289ea999fcba0c1ee"
+    },
+    {
+      "path": "sources/cldrn/nse-script-template.nse",
+      "sha256": "b629b3fecab5d1217c8e72adf735489a4aac711370b70c81b82c2268b5d851d4"
+    },
+    {
+      "path": "sources/cldrn/nsedoc.tar.gz",
+      "sha256": "fcd4443aacb55ede87a69003affe00aff053f50318d1ad5a44aa1312a9e4bf4f"
+    },
+    {
+      "path": "sources/cldrn/nselib/brute.lua",
+      "sha256": "70869ebf9d03b6fac32ad6baf5e05ca78dfb16b325931877485e31045790f5a5"
+    },
+    {
+      "path": "sources/cldrn/nselib/data/http-fingerprints.lua",
+      "sha256": "1e7aa4fd15797bb5e61021ca0e5b41782e54e431e8aca37cda3f00d9a8885e9c"
+    },
+    {
+      "path": "sources/cldrn/nselib/dicom.lua",
+      "sha256": "d19373ca36653bae4b7ea99b79bda7705af2468b56e54906df920c815f7aec1b"
+    },
+    {
+      "path": "sources/cldrn/nselib/http.lua",
+      "sha256": "4b69135a7b969b1a50eeb72efd3d7c7993c14faf8733d6e1c7e9dcb613242210"
+    },
+    {
+      "path": "sources/cldrn/nselib/httpspider.lua",
+      "sha256": "4211063a9bf7e764c458ddbce878dbc423b464918d8fc980cbda1e0cb843cb13"
+    },
+    {
+      "path": "sources/cldrn/nselib/smb.lua",
+      "sha256": "20f74622c4d7d6c7c1a21fb20008ac87a38b4b289817e856b9bc7331963fba2f"
+    },
+    {
+      "path": "sources/cldrn/nselib/stdnse.lua",
+      "sha256": "a9c12c75ee8b1374b2091ba6804ece741d0bdf2b7ec23a562cb7f034578eac55"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/hostmap.nse",
+      "sha256": "1e7746da012c5d279e0061e3fb66c20ffb56b1b6848a64d9126c29019944ca86"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-awstatstotals-exec.nse",
+      "sha256": "a0133dde552c9cab61c4f5a0519ac32ebebe27ff14d408335f2fe7d602379d49"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-axis2-dir-traversal.nse",
+      "sha256": "fa910a2f3f1a447c61a8c64934a25364023aa0f534dbfeabe13121e043df105c"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-brute.nse",
+      "sha256": "8efe11254c2465d1371ad33528b39e8c4454f56926059dab0657d6e91bb66d1c"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-cakephp-version.nse",
+      "sha256": "472a82b118bcb57c2624d03a797cb8c9c7e7083c4492d7fd9ff5723abd16a387"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-default-accounts.nse",
+      "sha256": "fba8696353829d5cd1c18157ae36177d5c01dad4117b1b2c7a01cbe6ae6841db"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-email-harvest.nse",
+      "sha256": "940f8d398227864635f9a739a5fa78a036de05b1ec42d8ae2ec73992a0ee4c35"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-form-brute.nse",
+      "sha256": "fddcd0feb81ad3b90bcc48d615dba1027505bb5419e8eec65d7cc6c745a14ced"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-google-malware.nse",
+      "sha256": "029768b6f782b5e3f57b11b9e1cf713dce2913cafebfabdff98e0cbab10c4f6e"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-huawei-hg5xx-vuln.nse",
+      "sha256": "af83f92a3cbcc5602487d48c4adb4e05a0eb004b81f5f583358a658ed160c8bd"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-joomla-brute.nse",
+      "sha256": "f5783ff2b15fdec24713094e82cfb377255be26350fa7cb1882d19eba16eb32e"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-litespeed-sourcecode-download.nse",
+      "sha256": "febbe99dd5cafa2ce0fca24034c8ab22b5f6fc7b025db23b1e06962cc2379442"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-majordomo2-dir-traversal.nse",
+      "sha256": "fa4026ce63f210069595b84846a595c019cf0d5301a3778d30242a1f9fc0c1db"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-phpself-xss.nse",
+      "sha256": "b9bc73a984e7105da5f617db759dd80b30bc263cd4e5eca4fdbc8c2820549fce"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-phpselfxss-scan.nse",
+      "sha256": "09cba3853e3adc20508a0d4740ca9c6d03fdb2ef3971a15060ef918760034a46"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-sitemap-dump.nse",
+      "sha256": "d60d5bb46490f5f2386b9a0d0753a9768e19c21380f7cecb715b43ef5e6f5408"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-sitemap.nse",
+      "sha256": "e17b0e4c7b39914d62845aae548e8156824a19942e893f9553923585273cf5ef"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-tomcat-brute.nse",
+      "sha256": "61f86a0f6204e9a989a099a5d1924a2597921e250b27fb16c36d27a8241ad09f"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-trace.nse",
+      "sha256": "49173ad4f57cd964c3b691bfaeba5a0e2e96a801bd48fba8a78943daf877417b"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-vuln-cve2012-1823.nse",
+      "sha256": "15d33a8ef327dc0c212656046c7b12e2686c6cace4948ec0a6de1a297bb73f11"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-waf-detect.nse",
+      "sha256": "c5aa35fea849443aeb843f11a695a025c19280638350782b74e9bd2e82c65ddd"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-wordpress-brute.nse",
+      "sha256": "9a703006d9a6d181bfc64ae76117c0c9e0310656f785cb74c113fec378c028ec"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/http-wp-enum.nse",
+      "sha256": "15d9c06c725f9414571390c2d9b24da8147a144ca2d2276c0e17ab8b7e2536da"
+    },
+    {
+      "path": "sources/cldrn/old-scripts/huawei5xx-udp-info.nse",
+      "sha256": "bbae5f747a71d03fa8177c57dc2f3d6d234a658060c0bc63b477aeb54a748a47"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-brute.nse",
+      "sha256": "7b4bbb07265e7e35af700f164f62aff56e675c9d6f24e70ca974f912104b326c"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-cfind-ls.nse",
+      "sha256": "95051e77ba50e9f86190152d8d4958ea8c19b381266b8051340fc5201be0b98b"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-cmove.nse",
+      "sha256": "80c326eb29f7577fa99969c0bcd0c4258356ff161ce0aef65d6278bae5275d6e"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-get.nse",
+      "sha256": "a94721cb7f2b9e69955d4ca523942113c3a70dd95b15c3bc543ea8be138ac4f1"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-info.nse",
+      "sha256": "ef761df0e8c1ff052abfda0b7c727d8baec12778178f50952408e4b5a2a77779"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-ping.nse",
+      "sha256": "6d0dfe26f49e16f7b5a64c075f3ed6473f29b789b23480df207e080fbc4458ed"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom-store-fuzzer.nse",
+      "sha256": "7b8b33e13b22b2a50d9aaee9ca96b989cf0b0b9bb4f4f7259424878990d9fecb"
+    },
+    {
+      "path": "sources/cldrn/scripts/dicom.lua",
+      "sha256": "5826d6eee7c6d5bcd0ebb32bf3348b8fe08d79eac5622918396910bbc2e5386a"
+    },
+    {
+      "path": "sources/cldrn/scripts/dns-cname-dangling.nse",
+      "sha256": "93f7a57b543eca0f8a9b64bf241ef6c3b54ef727603b15c9101d03230b5bf5a6"
+    },
+    {
+      "path": "sources/cldrn/scripts/dns-openresolvers-check.nse",
+      "sha256": "14bdce53cf367f23f1327f8f15a3a577bf0ea56641db95dad3e008b8b7ee7b56"
+    },
+    {
+      "path": "sources/cldrn/scripts/google-people-enum.nse",
+      "sha256": "07c376efe0f2e7450711eb122b148a82c35e54f1dcf2cb40527f5ab87631612a"
+    },
+    {
+      "path": "sources/cldrn/scripts/hostmap-crtsh.nse",
+      "sha256": "35a9003d3d4bb370a20144ec94e44519091646e66c652374bd18a61d04819b8b"
+    },
+    {
+      "path": "sources/cldrn/scripts/hostmap-ip2hosts.nse",
+      "sha256": "72c2ee6780384311020118d274fe38898178c1fa694d5257005698980376e2dc"
+    },
+    {
+      "path": "sources/cldrn/scripts/hostmap.nse",
+      "sha256": "6df44a385b7043d3994a1ad6bb28a74967745138abf55d0c338638b90077be84"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-adobe-coldfusion-apsa1301.nse",
+      "sha256": "fe1e6a5f38dd3899c493ed6b02bc60784ebb61293f876bc0f9ef113eaa033def"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-awstatstotals-exec.nse",
+      "sha256": "a0cb84ac3240f8b4a5fab2feac3a317fafe4f4ee1f0833e6638a6caf03bfeb81"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-axis2-dir-traversal.nse",
+      "sha256": "2be37fc69a4ae500de07fd592057c166493c7da2660454033dcb3be8c9e4bcdc"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-brute.nse",
+      "sha256": "fc2eeab8dc1eef4502b95c9cc81cde946e6aa171046d0a814dd92a93cd0ef182"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-cakephp-version.nse",
+      "sha256": "0e45b0ed0fff78f2be880f4e67139ef9ce47bb1a6a54e4b1bc0421a925818130"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-coldfusion-subzero.nse",
+      "sha256": "208cc088314df95d61821606086798faf6a4b552cbb0d75dd8b9460040cc5744"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-default-accounts.nse",
+      "sha256": "86847f07e1d497a20c6739d0ca9db07fd3edbac688b09d98e5a5e1357e7cf6c8"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-email-harvest.nse",
+      "sha256": "c396478cc93f3dc978354e2c6fb1f7a44d8475adc21429cd2397708a50f14ce6"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-form-brute.nse",
+      "sha256": "ba610abd0deb279ee3a64258e0116b897a9f4bbd1fe8a7ba678f3a781cb045a5"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-google-malware.nse",
+      "sha256": "60e52ed701ac8ba18c079e1255a20c716d12622e6e70f13e1c4ec22b74cdc970"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-httpoxy.nse",
+      "sha256": "27013fe5b6d2ce35f3c91deaf803f9bca6bc0ae65201659e3f0eac443a0c73f5"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-huawei-hg5xx-vuln.nse",
+      "sha256": "2b97ccb9fd477e5d9f63527c29e52ef3ba53b8655e18acf27b4051b1e25440bd"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-iis-short-name-brute.nse",
+      "sha256": "ec042af258eb958ffadd02e785e8dc09b9ac4f0cfe13516c779ccf06e57ed3e3"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-iis-shortname-dos.nse",
+      "sha256": "18a6be6bc68e3628ccec0e6a9be573bac2d28440f3145ee939b6e2bd7f20f2bc"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-joomla-brute.nse",
+      "sha256": "6444acd3d1d131b92c7f25c56b9375cad2b2cea2820f01b281ffa17ce948db1c"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-litespeed-sourcecode-download.nse",
+      "sha256": "ccd4b0c50cb4721b903a346ee83fd5c3cf4aba36608d7e60e41ae802a95a0597"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-majordomo2-dir-traversal.nse",
+      "sha256": "e5dd7b6e8fbeac46b17fd274b0a3a44327c798e5e756e8edada24bd910391fc0"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-method-tamper.nse",
+      "sha256": "e6d561c5c130f46331da65433dff58228aadaf9d947963b1fab309d7c02c8c5c"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-phpself-xss.nse",
+      "sha256": "87290ccb35bf156ed58e7161c52e3b42c0b4d9484a4f64a44b0c14580614a61e"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-shellshock-spider.nse",
+      "sha256": "395b2751a554b3fb2c68198fc56a47263b7e1a4db47c612a01857e6349ff2e02"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-tplink-dir-traversal.nse",
+      "sha256": "78969c8b4b21b629990d6c2b37309cd59ddbb9dd7e42b32d870449435cb7ce73"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-trace.nse",
+      "sha256": "889ebbb75985613bfc973f01597c5358546fab33effcb455fea1c8c2ffa24188"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-trendnet-tvip110w.nse",
+      "sha256": "b343255010ec8946e7d5b6b816883182d5a539e155c6d7cfe09df3ca33b69904"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-vuln-cve2012-1823.nse",
+      "sha256": "549f546f1b608aa92a924ec211021ce0f59553ddadadd3d31df32058c28cf7fe"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-vuln-cve2013-0156.nse",
+      "sha256": "5ab7c15157ff038ef234a42e281f223bb59e60b6703d1b94a744f53341a0752f"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-vuln-cve2015-1635.nse",
+      "sha256": "1da4145413b04d99143ac0f5007aeb7d7d655e907a8ea1ad1936b1ab883b8147"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-waf-detect.nse",
+      "sha256": "7864951d9b01b61ae7c18364666dbcf852a5afac01a3ad0acff247b42230d222"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-wordpress-brute.nse",
+      "sha256": "bb5b68888be4d25e70054151da70ed370053581f6b43ce5e5c6fc162c3cc8132"
+    },
+    {
+      "path": "sources/cldrn/scripts/http-wordpress-enum.nse",
+      "sha256": "437bf96aa8cf7910c94e083d04ab8a90e50eefe22c24eb029a57fd505700afb8"
+    },
+    {
+      "path": "sources/cldrn/scripts/huawei5xx-udp-info.nse",
+      "sha256": "b74e086f1adec03e7daf1fd5dbb3c5139ce3043eeec8b5890fad98b863f81499"
+    },
+    {
+      "path": "sources/cldrn/scripts/mikrotik-routeros-brute.nse",
+      "sha256": "baaff8339f13448843eeadbe26a95d1e94c613cf2806d4f910fa1ee6fea20256"
+    },
+    {
+      "path": "sources/cldrn/scripts/mysql-vuln-cve2012-2122.nse",
+      "sha256": "bee3dd5a817bad3e6a9bc02b687284c1a28c42b5cb64fc4a8e7010784ae381fc"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-conficker.nse",
+      "sha256": "50e1da36dc70c74bb5f8bb941908ea306c971e7e57a4c5086f707b983e141ba2"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-cve2009-3103.nse",
+      "sha256": "edd28bfeac0988136080d79dcdd8c40f74c66e7e29e4361f5f851be4e97cd14c"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-ms06-025.nse",
+      "sha256": "7066b7c185734f3325b04622a6db9e3c18e17e196f5c597efb1b49d149a9a7a0"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-ms07-029.nse",
+      "sha256": "34fb004a3402e12ead61e3d0e2b46ca40d1952931a0c8f79a543676fd30644f3"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-ms08-067.nse",
+      "sha256": "abad8f773837f33a821dab3f51aeee8d12ff533c5c112522d5526b70b316238f"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-ms17-010.nse",
+      "sha256": "4bdf61788d079282d1eadc5402b33735333055517af26126136694a51cad0f04"
+    },
+    {
+      "path": "sources/cldrn/scripts/smb-vuln-regsvc-dos.nse",
+      "sha256": "28f75e8939ec44ad8fc43bfc824d9a68ce994a4ffa7274bb2c9eee745b55ab58"
+    },
+    {
+      "path": "sources/cldrn/scripts/smtp-dovecot-exim-exec.nse",
+      "sha256": "e3a2b7214f39c3eb3924f65082af973def5ae9ac2ab0c465a47ef74643e1e121"
+    },
+    {
+      "path": "sources/cldrn/scripts/vulscan.nse",
+      "sha256": "3f393b150b9f92c50001b1fac3704acd78852a8e6d85819d3fca7d3bbb46971d"
+    },
+    {
+      "path": "sources/cldrn/workshops/command-cheatsheet.md",
+      "sha256": "a8b2f110c04ce0d5974048664d9e5d5afbf35865a18ec5ce32432cd3581addff"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/dotvimrc.txt",
+      "sha256": "7043cc23542c3ba12b68fc62b330636634c8e5c3ff004caa75c49ae1e27a741e"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/fakewebapp/login.php",
+      "sha256": "aa292851c2ab950c1deaf38d244b0596a64a8845a158e8c8546d75c7975502c8"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/http-shellshock-spider.nse",
+      "sha256": "395b2751a554b3fb2c68198fc56a47263b7e1a4db47c612a01857e6349ff2e02"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/nmap-check.sh",
+      "sha256": "1952ecb57ad8c47ebf5dde9656efd679fa0a981a30c6ec7f4b7fff5f7171b815"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/nmap.jpg",
+      "sha256": "28a4e446ad31c006f18bdc125b839feb0ae9ddc7c41613fdcb78894049426403"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/nse-script-template.nse",
+      "sha256": "b629b3fecab5d1217c8e72adf735489a4aac711370b70c81b82c2268b5d851d4"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/sample-scan/scanme.gnmap",
+      "sha256": "7b2d1e6cc77514a9c30b76cd68cf8a805853fa5a10477add50209e20d5f96d4d"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/sample-scan/scanme.nmap",
+      "sha256": "2b676e10fc82358b02f070fcb816c76048365982e3be26b8930812ec6c28113f"
+    },
+    {
+      "path": "sources/cldrn/workshops/dc24/sample-scan/scanme.xml",
+      "sha256": "43bc5eb8b436eb39a4bd7dba55de4d12923ec0593fe33c325e4d2d25c609277e"
+    },
+    {
+      "path": "sources/cldrn/workshops/nmap-nse.odp",
+      "sha256": "d03418481bb04cb7ae43dc563e419d2e7b3ebeac79338a59fd10c1a527084e24"
+    },
+    {
+      "path": "sources/hackertarget/LICENSE",
+      "sha256": "e518f2e10cf977a0baa04b74d919c8d67c7c723a8beaf69e4227af98f8a51f6c"
+    },
+    {
+      "path": "sources/hackertarget/README.md",
+      "sha256": "cfb10cc9e64c54c0920d807d2382e720cc000f6191853f29b34dc3759c3d7d66"
+    },
+    {
+      "path": "sources/hackertarget/hostmap-hackertarget.nse",
+      "sha256": "b416ab9d63cd6b5d5b6083597b3c90e165fc8e22b2075a0c7791ef419150978d"
+    },
+    {
+      "path": "sources/hackertarget/http-wordpress-info.nse",
+      "sha256": "9bac1c40d86b9c38a399b32bb9a5633762c3c7fcc73b65d5cea4a6283cc1b514"
+    },
+    {
+      "path": "sources/hackertarget/http-wordpress-plugins.nse",
+      "sha256": "b56b8dc084c2fa147582105f775038f6335265e221ec57c10ed586ee93cf9f52"
+    },
+    {
+      "path": "sources/hackertarget/http-wordpress-themes.nse",
+      "sha256": "0dd917743c6a2bdb34a80250a581e5ae1c0759e6aeeac678b9504b28c9118ece"
+    },
+    {
+      "path": "sources/hackertarget/wp-plugins.lst",
+      "sha256": "78b468168f7100afe6079429728add90a28fa6311cf0f106377b4c3502fa9335"
+    },
+    {
+      "path": "sources/hackertarget/wp-themes.lst",
+      "sha256": "3a22b2e1eb1bab7679dea608671cbd555472d622a9d9aff4c7ac79c228b65f18"
+    },
+    {
+      "path": "sources/personal/exploit-xunlei-rce.nse",
+      "sha256": "1781924f39aa242833801e44db82effcdd2c8daa047a90f3f8cd90d2946f325b"
+    },
+    {
+      "path": "sources/personal/my-dokuwiki-audit.nse",
+      "sha256": "7955e00423460229f8cf3aaef6ac9fe981c9a25b8e44c4bffd5502fda74556c8"
+    },
+    {
+      "path": "sources/psc4re/CVE-2021-21972.nse",
+      "sha256": "b2fe3c24d4b0e1eea8af47b7b37f5abc238b09a86f4e5b127f755b5348c729f3"
+    },
+    {
+      "path": "sources/psc4re/README.md",
+      "sha256": "83f90e8ad5cd024bb98bc5947ebc541cfd4e8250f6330299c668dc819ae1a70a"
+    },
+    {
+      "path": "sources/psc4re/cve-2020-0796.nse",
+      "sha256": "ac9aa58ed92c603ba782eb9a487695f9cee89cb633b0495a61723e6a96214e74"
+    },
+    {
+      "path": "sources/psc4re/cve-2020-1350.nse",
+      "sha256": "44be9876a4327c311545437d95289be242521e0c88a4bd27e03dfc6beab1f496"
+    },
+    {
+      "path": "sources/psc4re/http-custom-title.nse",
+      "sha256": "f3f5dae71327077899ff9836ef047cad2a091557fe0b308424ddb1665da62f53"
+    },
+    {
+      "path": "sources/psc4re/proxyshell.nse",
+      "sha256": "e68ab39ab861c15334af257ca113da27e56a9ac937e14670673a5c68db83a64b"
+    },
+    {
+      "path": "sources/vulners/.editorconfig",
+      "sha256": "ea4910bea0a687e2e14f4e41a9dff350f5d08e3581d600b7a179e3f615520329"
+    },
+    {
+      "path": "sources/vulners/.gitattributes",
+      "sha256": "7953468a7715b24505bd2fa82fd57c90faa082310989e43d9a5e9862b40e9e2c"
+    },
+    {
+      "path": "sources/vulners/.github/actions/apt/action.yml",
+      "sha256": "a711ace3cd13aef418339731bcb5f823c3626072376a030f57de36ad5bde36b4"
+    },
+    {
+      "path": "sources/vulners/.github/workflows/catalog-refresh.yml",
+      "sha256": "d397d6ebf9934ed8eff0008c52e3a67506b0948308611f5dd415e237edc469d0"
+    },
+    {
+      "path": "sources/vulners/.github/workflows/catalog.yml",
+      "sha256": "90c495a58bf2abd387b4aaa91607438617fdde60dc9d6f436a72855227f3ca8b"
+    },
+    {
+      "path": "sources/vulners/.github/workflows/ci.yml",
+      "sha256": "8fd26b87e4d5075df00091c502607f2c971592f42912d113183c230ac556a2f8"
+    },
+    {
+      "path": "sources/vulners/.github/workflows/release.yml",
+      "sha256": "85c5f0bd20d2e906366fc14b9a0ce91851676f150943fc47da8e4bbfe81e4dc6"
+    },
+    {
+      "path": "sources/vulners/.gitignore",
+      "sha256": "ea6ba33d5b9f59ffe3b4fc1eb6e316f0c5ff5fe3d134948948c4700da2c9f1c0"
+    },
+    {
+      "path": "sources/vulners/CONTRIBUTING.md",
+      "sha256": "40bbf1aece328a47762061408eb0e9e45a9f7f63d5a7ed2e17eeebe6af69d758"
+    },
+    {
+      "path": "sources/vulners/LICENSE",
+      "sha256": "9d9a9a763c0e6145172cfe7d8483e23b38ce60b6c79a82e4894242917bdae6d3"
+    },
+    {
+      "path": "sources/vulners/README.md",
+      "sha256": "0239349734dc0d7764857ffff4247a2364cb9fa0a0b84df747d2cf71e318627d"
+    },
+    {
+      "path": "sources/vulners/catalog/fingerprints.json",
+      "sha256": "38d20282eff477dfcd1f048e248000244657db5dccd7353e032f34b7e62e193f"
+    },
+    {
+      "path": "sources/vulners/catalog/index.json",
+      "sha256": "c3373272eb4bdd6cf3cc898ad8358b2086ce2fc710a0c1f58a5664ec4cbbacc1"
+    },
+    {
+      "path": "sources/vulners/catalog/paths.json",
+      "sha256": "1478cc6c7721d9b7df15918943294bb4300985a2ec45a9c4d1df1ad5b3fdbef8"
+    },
+    {
+      "path": "sources/vulners/catalog/probes.json",
+      "sha256": "3a5769a5387291c647fa26f9dc1f0290fcdb8234533cb34d118059ecd8863fb3"
+    },
+    {
+      "path": "sources/vulners/docs/demo.gif",
+      "sha256": "0a17fe209e2ad4d8bbd8bf49c72243a8c8b3f0fb9e603317b21c8a2cd6982b0f"
+    },
+    {
+      "path": "sources/vulners/install.ps1",
+      "sha256": "ad1c1254a34f76849801a346b300d6d085bd5eb665ecfe37c0dd29458b6d5bcf"
+    },
+    {
+      "path": "sources/vulners/install.sh",
+      "sha256": "ea4546b862ed8a953a4d330e572a4a2b63e9cf3fa98ed326507eb368a1099351"
+    },
+    {
+      "path": "sources/vulners/tools/catalog.py",
+      "sha256": "f69eb74ad82ce356fb80537cc1f14124a934a1456e5a713a7dd8eaea19be8620"
+    },
+    {
+      "path": "sources/vulners/tools/catalog_diff.py",
+      "sha256": "3295be187de993107a1d6af79d859dd92389b5ee6a5df6708db031b9f66bd560"
+    },
+    {
+      "path": "sources/vulners/tools/check.py",
+      "sha256": "0b6f4f635d8446d8653d73522a27f6a2b91f1791f07af4678d9910fe5d8fcc38"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/alias-bulletins.json",
+      "sha256": "683a73f69d030f37f627c5b2e2f5fdb872c51bd1eccc3e4a060d43c5117eaaa3"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/build.py",
+      "sha256": "11e4536cbd834d3eee8be9dff4360560da568568e50701d4745538ccc22d2dc1"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/luaeval.py",
+      "sha256": "66997b82da0f02a81072c580bbb9f163b504c3449639d2e364195dc46cef78de"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/normalize.py",
+      "sha256": "00d49f8e48b38b287fb93310781682a2b21c2e4d77683a4ebbbb1043b839640d"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/paths.py",
+      "sha256": "1a50a2656c7a4dec4cac386b7102bb670c8fb44ea1bcc1592f7c33ca1437e125"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/pcre2lua.py",
+      "sha256": "5f94f0d85a5d37edd633938fd1e21e0a739a7ca0a2562ff38d8544447f6a964f"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/probes.py",
+      "sha256": "3b983fcccbec0c00fc28acc6df321c542d59cc7a7f20f61fac9b9f4e6c5b78fc"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sample.py",
+      "sha256": "e0f9e84e0b06e2e61084b54c20f296035d2efcd7b908af8b33966ada26a58ebe"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/selftest.py",
+      "sha256": "8c9f2d007a5bc72bd0f7cabdec649da7efc3faf25a7454bb8afd1d197654627b"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sources/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sources/legacy.py",
+      "sha256": "efc431349622c7add6dd21b274f6cbd93b6f2c10779ac832eb6acf314b062056"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sources/nuclei.py",
+      "sha256": "34e36c623cd44a221315d45d8acfd80a3f1806a186ad927d1c9636594be041da"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sources/recog.py",
+      "sha256": "63e5f61fa11bf34c486d888a9275074f4af1885126d2f239f2663b3b0fff0460"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/sources/wappalyzer.py",
+      "sha256": "2240292495fade47bbe42ee393f280b5307c4d4750825fc75a883d0a11b8e482"
+    },
+    {
+      "path": "sources/vulners/tools/fingerprints/validate.py",
+      "sha256": "e3a9435e408dd45ddcb870b1f18794b9f88b0a66d93458c1286a07074b695f35"
+    },
+    {
+      "path": "sources/vulners/tools/nmap_style.py",
+      "sha256": "bb16ee0ae38c9385a6aba4a793f62ffd6930f5964a86332183a0fbe8c4b69b3d"
+    },
+    {
+      "path": "sources/vulners/tools/xml_contract.py",
+      "sha256": "5d3e7ca4b492be921215abe615a69bc36472202e8ed24d3aa040d99f972698c8"
+    },
+    {
+      "path": "sources/vulners/vulners.nse",
+      "sha256": "96ab184c1c2da56a184f2a6e156614c9daf9e7d35142ee6c210bd54a1b312cd4"
+    },
+    {
+      "path": "LICENSES/hackertarget-LICENSE",
+      "sha256": "e518f2e10cf977a0baa04b74d919c8d67c7c723a8beaf69e4227af98f8a51f6c"
+    },
+    {
+      "path": "LICENSES/nmap-NPSL.txt",
+      "sha256": "6b4c5fc00bb401ba72dd25bc4a8075365057d40eff5d0273477c609cdf2984cc"
+    },
+    {
+      "path": "LICENSES/vulners-LICENSE",
+      "sha256": "9d9a9a763c0e6145172cfe7d8483e23b38ce60b6c79a82e4894242917bdae6d3"
+    },
+    {
+      "path": "script.db",
+      "sha256": "28127d580b35346871a4a5aa18abf86b8f142df8db57d0399112f7bce511faf8"
+    }
+  ],
+  "catalog_sha256": "69f6feccdffb42284d0d4eae62182492582ca829a1a90c5d2da593e6a4cf87ce"
+}

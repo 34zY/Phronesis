@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" version="7.95">
+  <host>
+    <status state="up" />
+    <address addr="192.0.2.10" addrtype="ipv4" />
+    <ports>
+      <port protocol="tcp" portid="8081">
+        <state state="open" />
+        <service name="http" product="nginx" version="1.26.3" conf="10" />
+        <script id="http-title"><output>My WordPress Site</output></script>
+        <script id="http-generator"><output>WordPress 6.5</output></script>
+      </port>
+    </ports>
+  </host>
+</nmaprun>

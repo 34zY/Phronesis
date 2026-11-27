@@ -1,0 +1,178 @@
+<div align="center">
+
+<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+
+# Phronesis
+
+**次に実行すべき Nmap NSE スクリプトを選ぶ**
+
+![ライセンス Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-E8C46A)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-00E08A)
+![オフラインで判断](https://img.shields.io/badge/decision-offline-8E1C5B)
+![対応プラットフォーム](https://img.shields.io/badge/CPU-Windows%20%7C%20Linux%20%7C%20macOS-4A0E5C)
+
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · **日本語**
+
+[Hugging Face のモデルカード](https://huggingface.co/34zY/Phronesis) · [ユーザードキュメント](docs/index.ja.md)
+
+<img src="docs/assets/phronesis-suggest.gif" alt="ポートごとに NSE スクリプトを順位付けする Phronesis" width="720">
+
+</div>
+
+**Phronesis は、スキャンですでに分かっている情報をもとに、次に実行すべき NSE スクリプトを提案します。どのスクリプトも、発生するノイズに見合わなくなったら `STOP` を返します。**
+
+スキャンの状態（開いているポート、検出されたサービス、これまでに得られた結果）と、候補となるスクリプトの一覧を渡すと、スクリプト ID を 1 つ、または `STOP` を返します。そのあとラッパーが対応する Nmap コマンドを表示します。コマンドが勝手に実行されることはありません。
+
+## プロジェクトを応援する
+
+スターやいいね、使ってみた感想をいただけるだけでも大きな励みになります。
+
+- ⭐ GitHub でスター：[github.com/34zY/Phronesis](https://github.com/34zY/Phronesis)
+- ❤️ モデルカードにいいね：[34zY/Phronesis](https://huggingface.co/34zY/Phronesis)
+- 💖 GitHub Sponsors：[github.com/sponsors/34zY](https://github.com/sponsors/34zY)
+- ☕ コーヒーを一杯おごる：[buymeacoffee.com/34zy](https://buymeacoffee.com/34zy)
+
+## 動作環境
+
+| リソース | 最小 | 推奨 |
+|---|---|---|
+| Python | 3.10 | 3.11 |
+| CPU | 64 ビット、4 コア | 8 コア以上 |
+| メモリ | 6 GB（GGUF なら 2 GB） | 8 GB |
+| ディスク | 3 GB | GGUF も使うなら 4 GB |
+| GPU | 不要 | 任意 |
+
+8 コア CPU での実測値は、モデル読み込み後のメモリ使用量が 2.6 GB、ピーク時 3.6 GB、1 ポートあたりの処理時間は中央値で 0.37 秒でした。詳しくは[インストール](docs/installation.ja.md#最小構成)を参照してください。
+
+## クイックスタート
+
+```powershell
+git clone https://github.com/34zY/Phronesis.git
+cd Phronesis
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install torch
+python -m pip install -r requirements.txt
+python -m pip install -e .
+hf download 34zY/Phronesis --local-dir ship/hf
+phronesis --xml examples/quickstart-scan.xml --top 8
+```
+
+Linux や macOS では、代わりに `source .venv/bin/activate` で環境を有効にしてください。
+
+最後のコマンドはデモ用の XML を読み込むだけで、ネットワーク通信は一切発生しません。選ばれたスクリプトと、実行すべき Nmap コマンドが表示されます。
+
+モデルの重みは Git リポジトリには含まれていません。`hf download` を実行すると、Phronesis が標準で参照する `ship/hf` に保存されます。別の場所に置く場合は `--model-dir` で指定します。
+
+## Nmap からそのままパイプする
+
+```bash
+nmap -Pn -sV -oX - 10.10.10.5 | phronesis
+```
+
+`-oX -` を付けると、Nmap は XML を標準出力に書き出します。結果はポートごとに 1 行ずつ表示されます。`--format jsonl` を付けると判断ごとに JSON オブジェクトを 1 つ、`--commands` を付けると Nmap コマンドだけを出力します。
+
+## 同梱の NSE ライブラリ
+
+`nse-library/` には 649 本のスクリプトと、それらが使う `nselib` が入っています。内訳は Nmap 7.992 の公式スクリプト 619 本と、ドキュメントの付いたコミュニティ製スクリプトです。Phronesis は標準でこのライブラリだけを使い、ほかの場所からスクリプトを探しにいくことはありません。
+
+自動プールに含まれるのは、カテゴリーが `safe`、`default`、`discovery`、`version`、`vuln`、`auth`、`info` の公式スクリプトです。ただし、リスクのあるカテゴリー（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）や `external` にも属するものは除きます。リスクのある公式スクリプトには `--allow-risky`、コミュニティ製スクリプトには `--all-scripts`、`external` のスクリプトには `--allow-external` が必要です。ドキュメント化された安全な個人スクリプトは、`--personal-dir` でそのフォルダーを指定すると自動で含まれます。`--scripts` を使えば、指定した任意の ID を強制できます。詳しくは [NSE ライブラリ](docs/guide/bibliotheque-nse.ja.md)を参照してください。
+
+## できること
+
+- 既存の Nmap XML を読み込み、ポートごとにスクリプトを 1 つ、または `STOP` を選びます。
+- 標準入力から XML を受け取れるので、`nmap ... -oX - ターゲット | phronesis` がそのまま使えます。
+- 許可を得たターゲットに対して自分で `-sV` スキャンを実行し、そのうえでスクリプトを提案できます。
+- `--run` を付けたときだけスクリプトを実行します。
+- `phronesis --catalog` でライブラリ全体を一覧表示できます。
+- ローカルの CPU だけで動きます。モデルのサイズは Safetensors で約 988 MB、Q8_0 GGUF で約 531 MB です。
+
+## 評価結果
+
+171 件のラボ環境のコンテキストで評価しました。どの手法も同じプロンプト、同じ設定を使っています。
+
+| 手法 | 最適アクションとの一致率 | STOP 以外での一致率 | 平均リグレット | STOP | 無効な出力 |
+|---|---:|---:|---:|---:|---:|
+| 常に STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
+| 単純なルール | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
+| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
+| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
+| Phronesis GGUF Q8_0、JSON スキーマあり | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| オラクル（上限） | 100 % | 100 % | 0 | 66.7 % | 0 % |
+
+Safetensors 版は、`STOP` が正解となる 114 件すべてで正しく止まり、残り 57 件のうち 35 件で最適なスクリプトをぴたりと当てました。スキーマなしの GGUF の行は寛容なパーサーで集計しています。厳密な JSON として解釈すると、回答の 54.4 % は使えません。
+
+ただし、この数字は割り引いて見てください。これらのコンテキストは学習時にモデルが見たものです。一度も見たことのない 124 件では top-1 が 0.81 % まで下がり、`STOP` を返すことも一度もありませんでした。つまり、現時点では未知の環境にはうまく汎化できません。詳しい数値は[ベンチマーク](docs/benchmark.ja.md)にまとめています。
+
+## 使い方
+
+手元にある XML を解析する：
+
+```bash
+phronesis --xml path/to/scan.xml --top 8
+```
+
+許可を得ているターゲットをスキャンする：
+
+```bash
+phronesis 10.10.10.5 -p 80,443
+```
+
+Windows では、`PATH` 上の Nmap を優先して使い、見つからなければ WSL を使います。提案されたスクリプトを本当に実行したいときだけ `--run` を付けてください。すべてのオプションと出力形式は[使い方ガイド](docs/guide/utilisation.ja.md)にあります。
+
+## 順位付きの提案
+
+`phronesis suggest` は、ポートごとに複数のスクリプトを順位付けし、それぞれに確率を表示します。個人スクリプトも対象です。
+
+```bash
+phronesis suggest --xml scan.xml --all-scripts --top-k 5
+phronesis suggest --xml scan.xml --templates templates --format jsonl
+phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
+```
+
+この確率が意味を持つのは、学習に使ったラボ環境に近い状態のときだけで、キャリブレーションもされていません。候補の数やプロンプトの長さが学習時の範囲を超えるポートでは、`suggest` が警告を出します。YAML テンプレートを使えば、サービス、製品、ポート、検出結果に応じてスクリプトを優先したり、除外したり、追加したりできます。詳しくは[提案とテンプレート](docs/guide/suggestions.ja.md)を参照してください。
+
+## 個人スクリプトとライブラリの更新
+
+```bash
+phronesis index --personal ./my-scripts --output ./my-scripts/catalog.jsonl
+phronesis suggest --xml scan.xml --personal-dir ./my-scripts
+phronesis update-db --check
+phronesis update-db --source-dir ./nse-scripts
+phronesis update-db --registry nseft-sources.json --source nmap-official-tarball --online --dry-run
+```
+
+ドキュメントがあり安全と判断された個人スクリプトは、専用フォルダから自動で読み込まれます。`update-db` は別の作業領域でライブラリを作り直し、すべてのハッシュを検証してから旧バージョンをバックアップし、必要ならロールバックもできます。
+
+## モデルの形式
+
+- Safetensors：約 988 MB。`phronesis` と `nmap_select.py` が使います。
+- Q8_0 GGUF：約 531 MB。`llama.cpp` で `--jinja` を付けて使います。
+
+GGUF は回答を Markdown のコードブロックで囲むことがあるので、寛容なパーサーを用意し、自分のデータで挙動を確かめてください。`action` を候補 ID と `STOP` に限定する `json_schema` を使うと、テストでの無効な出力は 0 % になりますが、判断そのものが良くなるわけではありません。
+
+## ドキュメント
+
+- [ホーム](docs/index.ja.md)
+- [インストール](docs/installation.ja.md)
+- [クイックスタート](docs/quickstart.ja.md)
+- [モデルについて](docs/modele.ja.md)
+- [ベンチマーク](docs/benchmark.ja.md)
+- [NSE ライブラリ](docs/guide/bibliotheque-nse.ja.md)
+- [提案とテンプレート](docs/guide/suggestions.ja.md)
+- [使い方](docs/guide/utilisation.ja.md)
+- [仕組み](docs/guide/architecture.ja.md)
+- [セキュリティ](docs/guide/securite.ja.md)
+- [デプロイ](docs/guide/deploiement.ja.md)
+- [ライセンスとリンク](docs/guide/references.ja.md)
+
+## 制限事項
+
+- 提案が出たからといって、ターゲットや作業範囲が許可されているわけではありません。
+- ベンチマークは管理されたラボ環境での結果で、実際の診断案件で得たものではありません。
+- `--run` を付けると、提案されたスクリプトが実際に実行されます。事前にコマンド、スクリプト、ターゲットを確認してください。
+- 個人の NSE スクリプトは、あなた自身が用意した実行可能なコードです。
+
+## ライセンス
+
+本プロジェクトとモデルは Apache 2.0 ライセンスで公開しています。詳しくは `LICENSE` を参照してください。

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" version="7.95">
+  <host>
+    <status state="up" />
+    <address addr="192.0.2.10" addrtype="ipv4" />
+    <ports>
+      <port protocol="tcp" portid="21"><state state="open" /><service name="ftp" product="vsftpd" version="3.0.5" conf="10" /></port>
+      <port protocol="tcp" portid="22"><state state="open" /><service name="ssh" product="OpenSSH" version="10.3" conf="10" /></port>
+      <port protocol="tcp" portid="25"><state state="open" /><service name="smtp" product="Postfix smtpd" version="3.7.11" conf="10" /></port>
+      <port protocol="tcp" portid="53"><state state="open" /><service name="domain" product="ISC BIND" version="9.18" conf="10" /></port>
+      <port protocol="tcp" portid="80"><state state="open" /><service name="http" product="nginx" version="1.26.3" conf="10" /></port>
+      <port protocol="tcp" portid="443">
+        <state state="open" /><service name="https" product="nginx" version="1.26.3" conf="10" />
+        <script id="http-robots.txt"><output>User-agent: * Disallow: /private</output></script>
+      </port>
+      <port protocol="tcp" portid="8000"><state state="open" /><service name="http" product="nginx" version="1.26.3" conf="10" /></port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" /><service name="http" product="nginx" version="1.26.3" conf="10" />
+        <script id="http-title"><output>Example Domain</output></script>
+        <script id="http-robots.txt"><output>User-agent: * Disallow: /admin</output></script>
+      </port>
+      <port protocol="tcp" portid="8443">
+        <state state="open" /><service name="https" product="nginx" version="1.26.3" conf="10" />
+        <script id="ssl-cert"><output>Subject: commonName=example.test</output></script>
+      </port>
+      <port protocol="tcp" portid="3306"><state state="open" /><service name="mysql" product="MySQL" version="8.0.39" conf="10" /></port>
+      <port protocol="tcp" portid="5432"><state state="open" /><service name="postgresql" product="PostgreSQL" version="16.4" conf="10" /></port>
+      <port protocol="tcp" portid="6379">
+        <state state="open" /><service name="redis" product="Redis key-value store" version="6.2.24" conf="10" />
+        <script id="redis-info"><output>redis_version:6.2.24</output></script>
+      </port>
+      <port protocol="tcp" portid="11211"><state state="open" /><service name="memcached" product="memcached" version="1.6.21" conf="10" /></port>
+      <port protocol="tcp" portid="27017"><state state="open" /><service name="mongodb" product="MongoDB" version="7.0" conf="10" /></port>
+      <port protocol="tcp" portid="445"><state state="open" /><service name="microsoft-ds" product="Samba" version="4.19" conf="10" /></port>
+      <port protocol="tcp" portid="161"><state state="open" /><service name="snmp" product="net-snmp" version="5.9" conf="10" /></port>
+    </ports>
+  </host>
+</nmaprun>

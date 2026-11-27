@@ -1,0 +1,178 @@
+<div align="center">
+
+<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+
+# Phronesis
+
+**告诉你下一个值得跑的 Nmap NSE 脚本**
+
+![许可证 Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-E8C46A)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-00E08A)
+![离线决策](https://img.shields.io/badge/decision-offline-8E1C5B)
+![平台](https://img.shields.io/badge/CPU-Windows%20%7C%20Linux%20%7C%20macOS-4A0E5C)
+
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **简体中文** · [日本語](README.ja.md)
+
+[Hugging Face 模型卡片](https://huggingface.co/34zY/Phronesis) · [用户文档](docs/index.zh.md)
+
+<img src="docs/assets/phronesis-suggest.gif" alt="Phronesis 为每个端口给 NSE 脚本排序" width="720">
+
+</div>
+
+**Phronesis 根据扫描已经发现的信息，告诉你接下来该跑哪个 NSE 脚本；如果再跑任何脚本都不值得它带来的流量噪声，就直接回答 `STOP`。**
+
+你把扫描状态（开放端口、识别出的服务、已收集到的结果）和一份候选脚本列表交给它，它会返回一个脚本 ID，或者 `STOP`。随后包装器会打印出对应的 Nmap 命令，但不会替你执行。
+
+## 支持这个项目
+
+点个 Star、点个赞，或者说说你是怎么用的，都是很大的支持。
+
+- ⭐ 在 GitHub 上点 Star：[github.com/34zY/Phronesis](https://github.com/34zY/Phronesis)
+- ❤️ 给模型卡片点赞：[34zY/Phronesis](https://huggingface.co/34zY/Phronesis)
+- 💖 GitHub Sponsors：[github.com/sponsors/34zY](https://github.com/sponsors/34zY)
+- ☕ 请我喝杯咖啡：[buymeacoffee.com/34zy](https://buymeacoffee.com/34zy)
+
+## 配置要求
+
+| 资源 | 最低 | 推荐 |
+|---|---|---|
+| Python | 3.10 | 3.11 |
+| CPU | 64 位，4 核 | 8 核及以上 |
+| 内存 | 6 GB（使用 GGUF 时 2 GB） | 8 GB |
+| 磁盘 | 3 GB | 使用 GGUF 时 4 GB |
+| GPU | 不需要 | 可选 |
+
+在一台 8 核 CPU 上实测：模型加载后占用 2.6 GB 内存，峰值 3.6 GB，每个端口耗时中位数为 0.37 秒。详见[安装说明](docs/installation.zh.md#最低配置)。
+
+## 快速上手
+
+```powershell
+git clone https://github.com/34zY/Phronesis.git
+cd Phronesis
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install torch
+python -m pip install -r requirements.txt
+python -m pip install -e .
+hf download 34zY/Phronesis --local-dir ship/hf
+phronesis --xml examples/quickstart-scan.xml --top 8
+```
+
+在 Linux 或 macOS 上，改用 `source .venv/bin/activate` 激活环境。
+
+最后一条命令读取一个演示用的 XML 文件，不会发出任何网络流量。它会显示选中的脚本，以及你接下来要执行的 Nmap 命令。
+
+模型权重没有放进 Git 仓库。`hf download` 会把它们下载到 `ship/hf`，这正是 Phronesis 默认查找的位置。如果放在别处，用 `--model-dir` 指定即可。
+
+## 直接接在 Nmap 后面
+
+```bash
+nmap -Pn -sV -oX - 10.10.10.5 | phronesis
+```
+
+`-oX -` 让 Nmap 把 XML 写到标准输出。每个端口输出一行。加上 `--format jsonl` 会为每个决策输出一个 JSON 对象，`--commands` 则只输出 Nmap 命令。
+
+## 内置 NSE 脚本库
+
+`nse-library/` 自带 649 个脚本以及它们依赖的 `nselib`：其中 619 个是 Nmap 7.992 的官方脚本，其余是有文档说明的社区脚本。Phronesis 默认只用这个脚本库，不会去别处找脚本。
+
+自动候选池包含 `safe`、`default`、`discovery`、`version`、`vuln`、`auth` 和 `info` 类的官方脚本，但同时属于高风险类别（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）或 `external` 类的脚本除外。高风险官方脚本需要 `--allow-risky`，社区脚本需要 `--all-scripts`，`external` 类脚本需要 `--allow-external`。只要 `--personal-dir` 指向其所在文件夹，有文档且安全的个人脚本就会被自动加入；`--scripts` 可以强制指定列表中的任意脚本 ID。详见 [NSE 脚本库](docs/guide/bibliotheque-nse.zh.md)。
+
+## 它能做什么
+
+- 读取已有的 Nmap XML 文件，为每个端口选一个脚本，或者给出 `STOP`。
+- 支持从标准输入读取 XML，`nmap ... -oX - 目标 | phronesis` 可以直接用。
+- 可以自己对已授权的目标跑一次 `-sV` 扫描，然后推荐脚本。
+- 只有加上 `--run` 才会真正执行脚本。
+- 用 `phronesis --catalog` 列出整个脚本库。
+- 在本地 CPU 上运行。模型的 Safetensors 版本约 988 MB，Q8_0 GGUF 版本约 531 MB。
+
+## 测试结果
+
+在 171 个实验室场景上测试，每种方法使用相同的提示词和相同的参数：
+
+| 方法 | 最优动作一致率 | 非 STOP 一致率 | 平均遗憾值 | STOP | 无效输出 |
+|---|---:|---:|---:|---:|---:|
+| 始终 STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
+| 简单规则 | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
+| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
+| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
+| Phronesis GGUF Q8_0，JSON schema | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| Oracle（上限） | 100 % | 100 % | 0 | 66.7 % | 0 % |
+
+在 `STOP` 是正确答案的 114 个场景里，Safetensors 模型全部停了下来；在其余 57 个场景中，有 35 个准确选中了最优脚本。不带 schema 的 GGUF 那一行用的是宽松解析：如果按严格 JSON 解析，有 54.4 % 的回答无法使用。
+
+看这些数字时要留个心眼：这些场景模型在训练时见过。换成 124 个它从没见过的场景，top-1 准确率跌到 0.81 %，而且一次 `STOP` 都没有回答过。也就是说，它目前还不能泛化到新的环境。完整数据见[基准测试](docs/benchmark.zh.md)。
+
+## 使用方法
+
+分析一个已有的 XML 文件：
+
+```bash
+phronesis --xml path/to/scan.xml --top 8
+```
+
+扫描一个你已获得授权的目标：
+
+```bash
+phronesis 10.10.10.5 -p 80,443
+```
+
+在 Windows 上，Phronesis 会优先使用 `PATH` 里的 Nmap，找不到时再退回 WSL。只有在你确实想执行推荐的脚本时，才加上 `--run`。所有选项和输出格式见[使用指南](docs/guide/utilisation.zh.md)。
+
+## 排序推荐
+
+`phronesis suggest` 会为每个端口排出多个脚本，并给每个脚本标上一个概率，个人脚本也包括在内。
+
+```bash
+phronesis suggest --xml scan.xml --all-scripts --top-k 5
+phronesis suggest --xml scan.xml --templates templates --format jsonl
+phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
+```
+
+这些概率只在接近训练实验室的状态下才有参考价值，而且没有经过校准。如果某个端口的候选脚本数量或提示词长度超出了训练时的范围，`suggest` 会给出警告。YAML 模板可以根据服务、产品、端口或已有发现来提升、排除或追加脚本。详见[推荐与模板](docs/guide/suggestions.zh.md)。
+
+## 个人脚本与脚本库更新
+
+```bash
+phronesis index --personal ./my-scripts --output ./my-scripts/catalog.jsonl
+phronesis suggest --xml scan.xml --personal-dir ./my-scripts
+phronesis update-db --check
+phronesis update-db --source-dir ./nse-scripts
+phronesis update-db --registry nseft-sources.json --source nmap-official-tarball --online --dry-run
+```
+
+有文档且安全的个人脚本会从专用目录中自动加载。`update-db` 会先在单独的暂存区重建脚本库，逐一校验哈希，备份旧版本，并且支持回滚。
+
+## 模型格式
+
+- Safetensors，约 988 MB，供 `phronesis` 和 `nmap_select.py` 使用。
+- Q8_0 GGUF，约 531 MB，配合 `llama.cpp` 并加上 `--jinja` 使用。
+
+GGUF 有时会把回答包在 Markdown 代码块里，所以解析时要宽松一些，并用你自己的数据验证它的表现。用 `json_schema` 把 `action` 限定为候选 ID 和 `STOP` 后，测试集上的无效输出降到 0 %，但决策质量并没有因此提高。
+
+## 文档
+
+- [首页](docs/index.zh.md)
+- [安装](docs/installation.zh.md)
+- [快速上手](docs/quickstart.zh.md)
+- [模型说明](docs/modele.zh.md)
+- [基准测试](docs/benchmark.zh.md)
+- [NSE 脚本库](docs/guide/bibliotheque-nse.zh.md)
+- [推荐与模板](docs/guide/suggestions.zh.md)
+- [使用指南](docs/guide/utilisation.zh.md)
+- [工作原理](docs/guide/architecture.zh.md)
+- [安全](docs/guide/securite.zh.md)
+- [部署](docs/guide/deploiement.zh.md)
+- [许可证与链接](docs/guide/references.zh.md)
+
+## 局限性
+
+- 推荐结果不代表目标或测试范围已获授权。
+- 基准测试来自受控的实验室环境，而不是真实的渗透测试项目。
+- `--run` 会真的执行推荐的脚本。执行前请先确认命令、脚本和目标。
+- 个人 NSE 脚本是你自己提供的可执行代码。
+
+## 许可证
+
+本项目及模型均以 Apache 2.0 许可证发布。详见 `LICENSE`。

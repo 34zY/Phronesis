@@ -1,0 +1,212 @@
+site_name: Phronesis
+site_description: Sélection assistée de scripts NSE pour Nmap, conditionnée à l'état du scan
+site_author: 34zY
+
+docs_dir: docs
+site_dir: site
+
+repo_name: 34zY/Phronesis
+repo_url: https://github.com/34zY/Phronesis
+
+theme:
+  name: material
+  language: fr
+  icon:
+    logo: material/target
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/moon-waning-crescent
+        name: Passer au thème sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/white-balance-sunny
+        name: Passer au thème clair
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_style: dracula
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: fr
+          default: true
+          name: Français
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: Nmap NSE script selection conditioned on scan state
+          nav_translations:
+            Accueil: Home
+            Démarrer: Get started
+            Démarrage rapide: Quickstart
+            Utilisation: Usage
+            Suggestions et templates: Suggestions and templates
+            Bibliothèque NSE: NSE library
+            Comment ça marche: How it works
+            Le modèle: The model
+            Sécurité: Security
+            Déploiement: Deployment
+            Démonstrations: Demos
+            Licence et liens: License and links
+        - locale: es
+          name: Español
+          build: true
+          site_description: Selección de scripts NSE de Nmap según el estado del escaneo
+          nav_translations:
+            Accueil: Inicio
+            Démarrer: Empezar
+            Installation: Instalación
+            Démarrage rapide: Primeros pasos
+            Guide: Guía
+            Utilisation: Uso
+            Suggestions et templates: Sugerencias y plantillas
+            Bibliothèque NSE: Biblioteca NSE
+            Comment ça marche: Cómo funciona
+            Le modèle: El modelo
+            Sécurité: Seguridad
+            Déploiement: Despliegue
+            Démonstrations: Demostraciones
+            Licence et liens: Licencia y enlaces
+        - locale: de
+          name: Deutsch
+          build: true
+          site_description: Auswahl von Nmap-NSE-Skripten anhand des Scan-Zustands
+          nav_translations:
+            Accueil: Startseite
+            Démarrer: Erste Schritte
+            Démarrage rapide: Schnellstart
+            Guide: Handbuch
+            Utilisation: Verwendung
+            Suggestions et templates: Vorschläge und Templates
+            Bibliothèque NSE: NSE-Bibliothek
+            Comment ça marche: Funktionsweise
+            Le modèle: Das Modell
+            Sécurité: Sicherheit
+            Déploiement: Bereitstellung
+            Démonstrations: Demos
+            Licence et liens: Lizenz und Links
+        - locale: zh
+          name: 简体中文
+          build: true
+          site_description: 根据扫描状态挑选 Nmap NSE 脚本
+          nav_translations:
+            Accueil: 首页
+            Démarrer: 入门
+            Installation: 安装
+            Démarrage rapide: 快速上手
+            Guide: 指南
+            Utilisation: 使用方法
+            Suggestions et templates: 推荐与模板
+            Bibliothèque NSE: NSE 脚本库
+            Comment ça marche: 工作原理
+            Le modèle: 模型说明
+            Benchmark: 基准测试
+            Sécurité: 安全
+            Déploiement: 部署
+            Démonstrations: 演示
+            Licence et liens: 许可证与链接
+        - locale: ja
+          name: 日本語
+          build: true
+          site_description: スキャンの状況に応じて Nmap NSE スクリプトを選ぶ
+          nav_translations:
+            Accueil: ホーム
+            Démarrer: はじめに
+            Installation: インストール
+            Démarrage rapide: クイックスタート
+            Guide: ガイド
+            Utilisation: 使い方
+            Suggestions et templates: 提案とテンプレート
+            Bibliothèque NSE: NSE ライブラリ
+            Comment ça marche: 仕組み
+            Le modèle: モデルについて
+            Benchmark: ベンチマーク
+            Sécurité: セキュリティ
+            Déploiement: デプロイ
+            Démonstrations: デモ
+            Licence et liens: ライセンスとリンク
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/34zY/Phronesis
+      name: Dépôt GitHub Phronesis
+    - icon: material/robot-happy-outline
+      link: https://huggingface.co/34zY/Phronesis
+      name: Fiche Hugging Face
+    - icon: fontawesome/solid/heart
+      link: https://github.com/sponsors/34zY
+      name: GitHub Sponsors
+    - icon: fontawesome/solid/mug-hot
+      link: https://buymeacoffee.com/34zy
+      name: Offrir un café
+
+extra_css:
+  - assets/theme.css
+
+nav:
+  - Accueil: index.md
+  - Démarrer:
+      - Installation: installation.md
+      - Démarrage rapide: quickstart.md
+  - Guide:
+      - Utilisation: guide/utilisation.md
+      - Suggestions et templates: guide/suggestions.md
+      - Bibliothèque NSE: guide/bibliotheque-nse.md
+      - Comment ça marche: guide/architecture.md
+  - Le modèle: modele.md
+  - Benchmark: benchmark.md
+  - Sécurité: guide/securite.md
+  - Déploiement: guide/deploiement.md
+  - Démonstrations: guide/showcase.md
+  - Licence et liens: guide/references.md
