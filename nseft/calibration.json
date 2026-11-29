@@ -7,7 +7,8 @@
   "target_format": "json_space+eos",
   "limitations": [
     "No temperature has been fitted on fresh held-out contexts.",
-    "The shipped model was distilled from all RLVR splits, so validation and test are in-sample.",
+    "The 171 test contexts are in-sample for the teacher and for the shipped student.",
+    "The 124 fresh contexts were consulted while diagnosing and choosing the shipped model, so they are no longer a clean held-out set.",
     "Scores are conditional on the supplied candidate list and are ranking scores, not validated probabilities."
   ]
 }

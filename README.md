@@ -85,24 +85,22 @@ The automatic pool includes official scripts in the `safe`, `default`, `discover
 - Can run a `-sV` scan itself on a target you are allowed to test, then suggest a script.
 - Runs a script only when you add `--run`.
 - Lists the whole library with `phronesis --catalog`.
-- Runs locally on CPU. The model weighs about 988 MB in Safetensors, or 531 MB as a Q8_0 GGUF.
+- Runs locally on CPU. The model weighs about 988 MB in Safetensors, or 506 MB as a Q8_0 GGUF.
 
 ## Results
 
-171 lab contexts, same prompt and same settings for every method:
+171 lab contexts that the teacher saw in training (in-sample), same prompt and same settings for every row:
 
 | Method | Matches the best action | Matches, excluding STOP | Mean regret | STOP | Invalid outputs |
 |---|---:|---:|---:|---:|---:|
 | Always STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
 | Simple rule | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
-| Phronesis GGUF Q8_0, JSON schema | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| **Phronesis Safetensors, ranking (top 1)** | **87.1 %** | not measured | **0.000081** | 66.7 % | 0 % |
+| Phronesis GGUF Q8_0, strict JSON | 86.6 % | 59.7 % | 0.1096 | 66.7 % | 8.2 % |
+| Phronesis GGUF Q8_0, JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle (upper bound) | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-The Safetensors model stops on all 114 contexts where `STOP` is the right call, and finds the exact best script in 35 of the 57 others. The plain GGUF row uses a lenient parser: with strict JSON, 54.4 % of its answers are unusable.
-
-Be careful with these numbers: the model saw these contexts during training. On 124 contexts it had never seen, top-1 drops to 0.81 % and it never answers `STOP`. In other words, it does not generalize to new environments yet. Full details in the [benchmark](docs/benchmark.en.md).
+The JSON schema setting is the one to use with the GGUF: it removes invalid outputs. On 124 contexts that the model never trained on, the ranking gets the strict top-1 right 13.7 % of the time, and a useful script (reward above 0.01 of the maximum) in the top 3 for 76 % of the 80 contexts that have one. `STOP` is correct on 7 of 44 contexts where nothing is worth running, so the stop decision is the weak point. Those 124 contexts were also used to choose this release, so treat them as a check, not a validation. Full details in the [benchmark](docs/benchmark.en.md).
 
 ## Usage
 
@@ -147,9 +145,9 @@ Personal scripts that are documented and safe get picked up from their own folde
 ## Model formats
 
 - Safetensors, about 988 MB, used by `phronesis` and `nmap_select.py`.
-- Q8_0 GGUF, about 531 MB, for `llama.cpp` with `--jinja`.
+- Q8_0 GGUF, about 506 MB, for `llama.cpp` with `--jinja`.
 
-The GGUF sometimes wraps its answer in Markdown fences, so parse it leniently and check its behavior on your own data. A `json_schema` that limits `action` to the candidate ids and `STOP` brings invalid outputs down to 0 % on the test set, without making its decisions any better.
+Without a grammar, the GGUF sometimes writes an invalid answer (8.2 % of the test contexts). A `json_schema` that limits `action` to the candidate ids and `STOP` brings invalid outputs down to 0 % and agreement with the best action to 94.2 % on the test set. Use it.
 
 ## Documentation
 
@@ -170,6 +168,7 @@ The GGUF sometimes wraps its answer in Markdown fences, so parse it leniently an
 
 - A suggestion does not mean the target or the scope is authorized.
 - The benchmark comes from a controlled lab, not from real engagements.
+- `STOP` is weak on new environments: it is right on 7 of 44 fresh contexts that need no script.
 - `--run` really runs the suggested scripts. Check the command, the script and the target first.
 - Personal NSE scripts are executable code that you provide.
 

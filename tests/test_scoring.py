@@ -40,6 +40,6 @@ def test_calibration_rejects_a_nonpositive_temperature(tmp_path):
         load_calibration(path)
 
 def test_training_range_flags_wide_or_long_prompts():
-    assert in_training_range(5, 677)
-    assert not in_training_range(6, 400)
-    assert not in_training_range(3, 678)
+    assert in_training_range(14, 1572)
+    assert not in_training_range(15, 400)
+    assert not in_training_range(3, 1573)

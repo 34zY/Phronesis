@@ -85,24 +85,22 @@ Le pool automatique contient les scripts officiels des catégories `safe`, `defa
 - Peut lancer lui-même une reconnaissance `-sV` sur une cible autorisée, puis proposer un script.
 - N'exécute un script que si vous ajoutez `--run`.
 - Liste toute la bibliothèque avec `phronesis --catalog`.
-- Tourne en local, sur CPU. Le modèle pèse environ 988 Mo en Safetensors, 531 Mo en GGUF Q8_0.
+- Tourne en local, sur CPU. Le modèle pèse environ 988 Mo en Safetensors, 506 Mo en GGUF Q8_0.
 
 ## Résultats
 
-171 contextes de laboratoire, même prompt et mêmes réglages pour chaque méthode :
+171 contextes de laboratoire que le teacher a vus à l'entraînement (in-sample), même prompt et mêmes réglages pour chaque ligne :
 
 | Méthode | Accord avec la meilleure action | Accord hors STOP | Regret moyen | STOP | Sorties invalides |
 |---|---:|---:|---:|---:|---:|
 | Toujours STOP | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Règle simple | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, schéma JSON | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, classement (top 1)** | **87,1 %** | non mesuré | **0,000081** | 66,7 % | 0 % |
+| Phronesis GGUF Q8_0, JSON strict | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, schéma JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oracle (plafond) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-Le modèle Safetensors s'arrête sur les 114 contextes où `STOP` est le bon choix et trouve exactement le meilleur script dans 35 des 57 autres. La ligne GGUF simple passe par un parseur tolérant : en JSON strict, 54,4 % de ses réponses sont inexploitables.
-
-Prudence avec ces chiffres : le modèle a vu ces contextes à l'entraînement. Sur 124 contextes qu'il n'a jamais vus, le top-1 tombe à 0,81 % et il ne répond plus jamais `STOP`. Autrement dit, il ne généralise pas encore à de nouveaux environnements. Tout le détail est dans le [benchmark](docs/benchmark.md).
+Le réglage à schéma JSON est celui à utiliser avec le GGUF : il supprime les sorties invalides. Sur 124 contextes que le modèle n'a jamais vus pour l'entraînement, le classement place le script strictement optimal en tête dans 13,7 % des cas, et un script utile (récompense au-dessus de 0,01 du maximum) dans le top 3 pour 76 % des 80 contextes qui en ont un. `STOP` est juste sur 7 contextes sur 44 où rien ne vaut d'être lancé : c'est le point faible. Ces 124 contextes ont aussi servi à choisir cette version, donc il faut y voir un contrôle, pas une validation. Tout le détail est dans le [benchmark](docs/benchmark.md).
 
 ## Utilisation
 
@@ -147,9 +145,9 @@ Les scripts personnels documentés et sûrs sont repris automatiquement depuis l
 ## Formats du modèle
 
 - Safetensors, environ 988 Mo, utilisé par `phronesis` et `nmap_select.py`.
-- GGUF Q8_0, environ 531 Mo, pour `llama.cpp` avec `--jinja`.
+- GGUF Q8_0, environ 506 Mo, pour `llama.cpp` avec `--jinja`.
 
-Le GGUF enveloppe parfois sa réponse dans des balises Markdown : prévoyez un parseur tolérant et vérifiez son comportement sur vos propres données. Un `json_schema` qui limite `action` aux candidats et à `STOP` ramène les sorties invalides à 0 % sur le test, sans rendre ses décisions meilleures pour autant.
+Sans grammaire, le GGUF écrit parfois une réponse invalide (8,2 % des contextes de test). Un `json_schema` qui limite `action` aux candidats et à `STOP` ramène les sorties invalides à 0 % et l'accord à 94,2 % sur le test. Utilisez-le.
 
 ## Documentation
 
@@ -170,6 +168,7 @@ Le GGUF enveloppe parfois sa réponse dans des balises Markdown : prévoyez un p
 
 - Une suggestion ne vaut pas autorisation : la cible et le périmètre restent votre responsabilité.
 - Le benchmark vient d'un laboratoire contrôlé, pas de missions réelles.
+- `STOP` est faible sur les environnements nouveaux : juste sur 7 contextes frais sur 44 qui n'exigent aucun script.
 - `--run` lance vraiment les scripts proposés. Vérifiez la commande, le script et la cible avant.
 - Un script NSE personnel est du code exécutable que vous fournissez vous-même.
 

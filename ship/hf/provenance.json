@@ -1,0 +1,11 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "method": "supervised distillation of the RLVR teacher (runs/edge-rlvr-full2/best) onto a candidate list: KL to the teacher's softmax over candidates and STOP, plus a cross-entropy term on the teacher's best action so free generation stays valid. Two passes: list-only (v2), then v3 = v2 adapter trained one epoch on 3000 augmented contexts with ce=1.0, lr=1e-4.",
+  "target_format": "json_space+eos",
+  "files": {
+    "model.safetensors": "main weights, bfloat16 (v3)",
+    "phronesis-q8_0.gguf": "Q8_0 quantization of the same weights, 506 MB"
+  },
+  "calibration": "calibration.json is the shipped file: calibrated false, calibration_scope none. calibration-legacy.json belongs to an older pipeline and is kept for history only.",
+  "measurement": "Test split (171 contexts, in-sample): Safetensors top-1 87.1 %; GGUF with JSON schema agreement with the oracle 94.2 %, 0 % invalid output. Fresh (124 contexts, consulted during diagnosis): top-1 on the ranking path 13.7 %; useful-script hit@1 65 %, hit@3 76 %, hit@5 92.5 % on the 80 contexts that have a useful script; STOP correct on 7 of 44 contexts with no useful script. The model does not generalize beyond its training lab."
+}

@@ -12,7 +12,7 @@
 ## Modelo y espacio en disco
 
 - Safetensors: unos 988 MB, lo usa el wrapper.
-- GGUF Q8_0: unos 531 MB, para llama.cpp.
+- GGUF Q8_0: unos 506 MB, para llama.cpp.
 - Biblioteca NSE: unos 25 MB, en `nse-library/`.
 - Reserva espacio para el modelo, el catálogo NSE y los resultados de los escaneos.
 

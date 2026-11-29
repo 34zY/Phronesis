@@ -12,7 +12,7 @@
 ## モデルとディスク容量
 
 - Safetensors：約 988 MB。ラッパーが使用します。
-- GGUF Q8_0：約 531 MB。llama.cpp 用です。
+- GGUF Q8_0：約 506 MB。llama.cpp 用です。
 - NSE ライブラリ：約 25 MB。`nse-library/` にあります。
 - モデル、NSE カタログ、スキャン結果を置く容量を確保してください。
 

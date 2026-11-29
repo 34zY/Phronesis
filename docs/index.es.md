@@ -51,15 +51,15 @@ Sobre 171 contextos de laboratorio. Los dos métodos basados en el modelo usan e
 |---|---:|---:|---:|---:|---:|
 | STOP siempre | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Regla simple | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, esquema JSON | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, ranking (top 1)** | **87,1 %** | no medido | **0,000081** | **66,7 %** | **0 %** |
+| Phronesis GGUF Q8_0, JSON estricto | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, esquema JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oráculo (techo) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-El modelo Safetensors se detiene en los 114 contextos en los que `STOP` es óptimo y encuentra la acción exactamente óptima 35 veces de los 57 contextos accionables. La fila GGUF usa un parser tolerante; con JSON estricto, el 54,4 % de sus salidas no son válidas.
+El GGUF con esquema JSON acierta la acción óptima en el 94,2 % de los 171 contextos; sin esquema, el 8,2 % de sus respuestas no son válidas. La fila Safetensors es el modo de ranking (`suggest`), medido sin pasar por la generación.
 
 !!! warning "Resultado in-sample, y fallo fuera del entrenamiento"
-    Estos 171 contextos se usaron para entrenar el modelo. Sobre 124 contextos fuera del corpus, el top-1 cae al 0,81 % y el modelo nunca responde `STOP`. Por tanto, la tabla describe situaciones ya vistas, no una generalización. Los detalles y los límites están en el [benchmark](benchmark.md).
+    Estos 171 contextos se usaron para entrenar el teacher. Sobre 124 contextos fuera del corpus, el top-1 estricto cae al 13,7 %, `STOP` acierta en 7 de los 44 contextos que no necesitan ningún script, y esos 124 contextos también ayudaron a elegir esta versión. Por tanto, la tabla describe sobre todo situaciones ya vistas. Los detalles y los límites están en el [benchmark](benchmark.md).
 
 ## Límites que debes conocer
 

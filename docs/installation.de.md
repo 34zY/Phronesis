@@ -10,7 +10,7 @@ Phronesis läuft lokal auf der CPU. Es erzeugt von sich aus keinen Netzwerkverke
 | Live-Scan starten | Alles oben Genannte, installiertes Nmap, ausdrückliche Autorisierung für das Ziel |
 | Live-Scan unter Windows | Natives Nmap im PATH, oder WSL mit Nmap in der verwendeten Distribution |
 
-Das Safetensors-Modell ist etwa 988 MB groß, das GGUF Q8_0 etwa 531 MB. Für die Analyse von XML brauchst du keine GPU. Der RAM muss für das Modell und den übergebenen Kontext reichen.
+Das Safetensors-Modell ist etwa 988 MB groß, das GGUF Q8_0 etwa 506 MB. Für die Analyse von XML brauchst du keine GPU. Der RAM muss für das Modell und den übergebenen Kontext reichen.
 
 ## Mindestkonfiguration
 

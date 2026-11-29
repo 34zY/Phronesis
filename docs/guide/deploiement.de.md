@@ -12,7 +12,7 @@
 ## Modell und Speicherplatz
 
 - Safetensors: etwa 988 MB, wird vom Wrapper genutzt.
-- GGUF Q8_0: etwa 531 MB, für llama.cpp.
+- GGUF Q8_0: etwa 506 MB, für llama.cpp.
 - NSE-Bibliothek: etwa 25 MB, in `nse-library/`.
 - Plane Platz für das Modell, den NSE-Katalog und die Scan-Ergebnisse ein.
 

@@ -51,15 +51,15 @@ Auf 171 Laborkontexten. Die beiden modellbasierten Methoden nutzen denselben Pro
 |---|---:|---:|---:|---:|---:|
 | Immer STOP | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Einfache Regel | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, JSON-Schema | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, Ranking (Top 1)** | **87,1 %** | nicht gemessen | **0,000081** | **66,7 %** | **0 %** |
+| Phronesis GGUF Q8_0, striktes JSON | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, JSON-Schema | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Orakel (Obergrenze) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-Das Safetensors-Modell stoppt bei allen 114 Kontexten, in denen `STOP` optimal ist, und trifft in 35 von 57 handlungsrelevanten Kontexten genau die optimale Aktion. Die GGUF-Zeile nutzt einen toleranten Parser; bei striktem JSON sind 54,4 % seiner Ausgaben ungültig.
+Das GGUF mit JSON-Schema trifft die optimale Aktion in 94,2 % der 171 Kontexte; ohne Schema sind 8,2 % seiner Antworten ungültig. Die Safetensors-Zeile ist der Ranking-Pfad (`suggest`), gemessen ohne Generierung.
 
 !!! warning "In-Sample-Ergebnis – und Versagen außerhalb des Trainings"
-    Diese 171 Kontexte wurden zum Training des Modells verwendet. Auf 124 Kontexten außerhalb des Korpus fällt top-1 auf 0,81 %, und das Modell antwortet nie `STOP`. Die Tabelle beschreibt also bereits gesehene Situationen, keine Generalisierung. Details und Grenzen findest du im [Benchmark](benchmark.md).
+    Diese 171 Kontexte wurden zum Training des Teachers verwendet. Auf 124 Kontexten außerhalb des Korpus liegt der strikte Top-1-Wert bei 13,7 %, `STOP` trifft bei 7 von 44 Kontexten, die kein Skript brauchen, und diese 124 Kontexte dienten auch zur Auswahl dieser Version. Die Tabelle beschreibt also vor allem bereits gesehene Situationen. Details und Grenzen findest du im [Benchmark](benchmark.md).
 
 ## Bekannte Grenzen
 

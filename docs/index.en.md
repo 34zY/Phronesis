@@ -51,15 +51,15 @@ On 171 lab contexts. Both model-based methods use the same prompt and parameters
 |---|---:|---:|---:|---:|---:|
 | Always STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
 | Simple rule | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
-| Phronesis GGUF Q8_0, JSON schema | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| **Phronesis Safetensors, ranking (top 1)** | **87.1 %** | not measured | **0.000081** | **66.7 %** | **0 %** |
+| Phronesis GGUF Q8_0, strict JSON | 86.6 % | 59.7 % | 0.1096 | 66.7 % | 8.2 % |
+| Phronesis GGUF Q8_0, JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle (ceiling) | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-The Safetensors model stops on all 114 contexts where `STOP` is optimal and selects the exact optimal action in 35 of the 57 actionable contexts. The GGUF row uses a lenient parser; under strict JSON, 54.4 % of its outputs are invalid.
+The GGUF with a JSON schema agrees with the optimal action on 94.2 % of the 171 contexts; without a schema, 8.2 % of its answers are invalid. The Safetensors row is the ranking path (`suggest`), measured without generation.
 
 !!! warning "In-sample result, and failure outside the training data"
-    These 171 contexts were used to train the model. On 124 out-of-corpus contexts, top-1 drops to 0.81 % and the model never answers `STOP`. So the table describes situations the model has already seen, not generalization. Details and limits are in the [benchmark](benchmark.md).
+    These 171 contexts were used to train the teacher. On 124 out-of-corpus contexts, the strict top-1 drops to 13.7 %, `STOP` is right on 7 of the 44 contexts that need no script, and those 124 contexts also helped choose this release. The table therefore mostly describes situations the model has already seen. Details and limits are in the [benchmark](benchmark.md).
 
 ## Known limits
 

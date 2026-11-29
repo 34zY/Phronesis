@@ -10,7 +10,7 @@ Phronesis funciona en local, en CPU. No envía tráfico de red por sí mismo y p
 | Lanzar un escaneo en directo | Todo lo anterior, Nmap instalado, autorización explícita para el objetivo |
 | Escaneo en directo en Windows | Nmap nativo en el PATH, o WSL con Nmap en la distribución que uses |
 
-El modelo Safetensors ocupa unos 988 MB y el GGUF Q8_0 unos 531 MB. No hace falta GPU para analizar un XML. La RAM tiene que cubrir el modelo y el contexto que le envías.
+El modelo Safetensors ocupa unos 988 MB y el GGUF Q8_0 unos 506 MB. No hace falta GPU para analizar un XML. La RAM tiene que cubrir el modelo y el contexto que le envías.
 
 ## Configuración mínima
 

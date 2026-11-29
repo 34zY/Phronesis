@@ -2,12 +2,12 @@
 
 ## Ce qui a été comparé
 
-Cinq lignes de comparaison, sur les mêmes 171 contextes. Les deux premières ne passent pas par le modèle, les deux suivantes utilisent le même prompt et les mêmes paramètres :
+Cinq lignes de comparaison, sur les mêmes 171 contextes. Les deux premières ne passent pas par le modèle, les suivantes utilisent le même prompt et les mêmes paramètres :
 
 - **STOP systématique** : ne lance jamais de script.
 - **Règle simple** : priorité fixe parmi les candidats, `STOP` si aucun ne correspond.
-- **Phronesis Safetensors** : le modèle utilisé par `nmap_select.py`.
-- **Phronesis GGUF Q8_0** : le format portable pour llama.cpp.
+- **Phronesis Safetensors** : le modèle utilisé par `nmap_select.py` et le chemin `suggest`.
+- **Phronesis GGUF Q8_0** : le format portable pour llama.cpp, en JSON strict ou avec `json_schema`.
 - **Oracle** : la meilleure action observée pour chaque contexte. C'est un plafond théorique, pas une méthode exécutable.
 
 Le jeu contient 171 contextes de laboratoire, répartis en 57 familles et 3 états par famille. Pour 114 contextes, la meilleure décision est `STOP`. Pour 57, une action apporte un gain. Le décodage est glouton, avec 32 tokens et une graine fixe.
@@ -16,34 +16,35 @@ Le **regret** est la différence entre la récompense de la meilleure action et 
 
 ## Résultats
 
+Version actuelle, mesurée en ligne de sortie (in-sample, les contextes ont servi à l'entraînement) :
+
 | Méthode | Accord avec l'action optimale | Accord hors STOP | Regret moyen | STOP | Sorties invalides |
 |---|---:|---:|---:|---:|---:|
 | STOP systématique | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Règle simple | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, schéma JSON | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, classement (top 1)** | **87,1 %** | non mesuré | **0,000081** | 66,7 % | 0 % |
+| Phronesis Safetensors, génération libre | 94,3 % des réponses valides | non mesuré | non mesuré | non mesuré | 8,2 % |
+| Phronesis GGUF Q8_0, JSON strict | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, schéma JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oracle (plafond, non exécutable) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-La latence est mesurée par décision, sans échauffement, sur un CPU 16 threads avec 64 Go de RAM. Le Safetensors prend une médiane de 7,4 s et un p95 de 8,5 s. Le GGUF prend une médiane de 1,8 s et un p95 de 2,3 s.
+La latence de la version précédente est mesurée sur CPU 16 threads avec 64 Go de RAM : médiane 7,4 s et p95 8,5 s pour le Safetensors, médiane 1,8 s et p95 2,3 s pour le GGUF. La version actuelle n'a pas été remesurée sur CPU. Sur GPU (RTX 4070 Ti SUPER), la médiane de notation par contexte est de 0,56 s sur le test.
 
 ## Lecture
 
-Le modèle Safetensors s'arrête sur les 114 contextes où `STOP` est optimal et ne s'arrête jamais sur les 57 contextes actionnables. Sur ces 57, il choisit l'action exactement optimale 35 fois. Les autres choix restent proches de l'optimum, d'où un regret moyen de 0,000056.
+Avec `json_schema`, le GGUF choisit l'action optimale sur 94,2 % des contextes et ne produit aucune sortie invalide. Sans schéma, 8,2 % de ses réponses ne sont pas utilisables, à cause des fences Markdown ou d'un identifiant inventé. Le chemin `suggest` et la génération libre donnent la même décision sur chaque réponse valide du test.
 
 Le STOP systématique obtient 66,7 % d'accord uniquement parce que 114 contextes sur 171 ont `STOP` comme bonne réponse. Il ne trouve aucune des 57 actions utiles. La règle simple ne s'arrête jamais et trouve rarement la bonne action, mais son regret reste meilleur que celui du STOP systématique.
-
-Le GGUF Q8_0 n'est pas un équivalent décisionnel du Safetensors. La ligne du tableau utilise un parseur tolérant, qui retire les fences Markdown. En JSON strict, 54,4 % de ses sorties ne sont pas parsables. Même avec le parseur tolérant, il s'arrête rarement et son regret reste 0,0325.
 
 Le taux de `STOP` de 66,7 % reflète la composition du jeu. Il ne signifie pas qu'un tiers des scans peut être évité en pratique.
 
 ## Limites
 
-- **Ce n'est pas un test de généralisation.** Les 171 contextes ont servi à l'entraînement du modèle. Le benchmark mesure des situations déjà vues.
+- **Ce n'est pas un test de généralisation.** Les 171 contextes ont servi à l'entraînement. Le benchmark mesure des situations déjà vues.
 - Le laboratoire est contrôlé : services et versions connus, pas d'engagements clients.
 - Run unique, avec une seule graine et un décodage glouton.
 - Les latences dépendent de la machine et de sa charge.
-- Les deux formats partagent les mêmes poids, mais la quantification Q8_0 change les décisions.
+- Les deux formats partagent les mêmes poids, mais la quantification Q8_0 change les décisions tant que la grammaire n'est pas imposée.
 - Le benchmark mesure le modèle sur des jeux de candidats fixés. La bibliothèque livrée peut proposer d'autres candidats en usage réel.
 
 ## Vérification rapide
@@ -59,53 +60,54 @@ Cette commande vérifie que le modèle se charge et choisit un script sur le XML
 
 ## Suggestions classées
 
-Le chemin `phronesis suggest` note chaque candidat de la liste avec le même modèle, puis normalise les scores. Les commandes qui le mesurent hors ligne, sans trafic réseau, sont regroupées plus bas, dans la section « Hors entraînement ».
+Le chemin `phronesis suggest` note chaque candidat de la liste avec le même modèle, puis normalise les scores.
 
-Mesures obtenues, température 1,0 (valeur livrée). Les deux splits viennent du corpus de distillation : ces chiffres sont **in-sample**.
+Mesures obtenues, température 1,0 (valeur livrée). Le split de test vient du corpus de distillation : ces chiffres sont **in-sample**.
 
-| Split | Contextes | Top-1 | MRR | NDCG@5 | NLL | Brier | ECE | STOP | Regret | Médiane |
+| Split | Contextes | Top-1 | MRR | NDCG@5 | NLL | Brier | ECE | STOP | Regret | Médiane (GPU) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| test | 171 | 87,13 % (82,5 à 91,2) | 0,936 | 0,9999 | 0,587 | 0,233 | 0,120 | 66,7 % | 0,000056 | 12,7 s |
-| validation | 147 | 86,39 % (81,6 à 91,2) | 0,932 | 0,9999 | 0,565 | 0,237 | 0,123 | 66,7 % | 0,000039 | 16,1 s |
+| test | 171 | 87,13 % (82,5 à 91,2) | 0,921 | 0,9997 | 0,286 | 0,150 | 0,063 | 66,7 % | 0,000081 | 0,56 s |
 
-Ces médianes datent du calcul en bfloat16. Sur CPU, le modèle tourne désormais en float32. Sur les 171 contextes du test, le top-1, le MRR, le STOP et le regret ne bougent pas, le NLL passe de 0,587 à 0,589, et la médiane descend à 0,37 s par contexte (`reports/suggestions-test-fp32-test.json`).
-
-Sur le test, l'accord top-1 entre le classement par séquence et la génération est de 100 % sur 171 contextes, sans sortie invalide : le classement reproduit exactement la décision du mode une action. Le NDCG reste proche de 1 parce que les récompenses des candidats sont très resserrées, l'écart utile se lit dans le top-1, le MRR et le regret. Le meilleur NLL tombe à une température de 3,0 alors que la valeur livrée est 1,0 : c'est la calibration qui doit trancher, pas ce tableau.
+Sur le test, l'accord top-1 entre le classement par séquence et la génération est de 100 % sur les réponses valides : le classement reproduit la décision du mode une action. Le NDCG reste proche de 1 parce que les récompenses des candidats sont très resserrées ; l'écart utile se lit dans le top-1, le MRR et le regret.
 
 ## Hors entraînement
 
-Les 171 contextes du benchmark sont dans le corpus de distillation. Pour mesurer autre chose, 124 contextes ont été pris dans `rlvr-53`, `rlvr-real` et `rlvr-synth`, absents de `data/distill.jsonl`. La preuve de non-recouvrement est exacte : zéro identité commune avec les lignes distillées. Dix-neuf contextes restent proches après masquage de l'hôte, du port et du service.
+Les 171 contextes du test sont dans le corpus de distillation. Pour mesurer autre chose, 124 contextes ont été pris dans `rlvr-53`, `rlvr-real` et `rlvr-synth`, absents des lignes de distillation. La preuve de non-recouvrement est exacte : zéro identité commune avec les lignes distillées. Dix-neuf contextes restent proches après masquage de l'hôte, du port et du service.
+
+Ces 124 contextes ont servi à diagnostiquer la version précédente, puis à choisir la version actuelle. Ce ne sont donc plus un jeu de validation propre : ils servent de contrôle.
 
 | Jeu | Contextes | Top-1 | MRR | NDCG@5 | NLL | ECE | STOP | Regret |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| test, in-sample | 171 | 87,13 % | 0,936 | 0,9999 | 0,587 | 0,120 | 66,7 % | 0,000056 |
-| frais, hors entraînement | 124 | **0,81 %** | 0,135 | 0,153 | 6,522 | 0,657 | 0 % | 0,227 |
+| test, in-sample | 171 | 87,13 % | 0,921 | 0,9997 | 0,286 | 0,063 | 66,7 % | 0,000081 |
+| frais, contrôle | 124 | **13,7 %** | 0,368 | 0,596 | 2,625 | 0,216 | 9,7 % | 0,127 |
 
-Le modèle ne généralise pas à ces contextes. Il ne répond jamais `STOP`, alors que 44 des 124 contextes ont `STOP` comme action optimale. Les états frais sont aussi plus larges : 14 candidats et environ 1 220 jetons de prompt, contre 3 à 5 candidats et 340 à 590 jetons dans le corpus d'entraînement.
+Sur ces 124 contextes, 80 ont au moins un script utile (récompense au-dessus de 0,01 du maximum) et 44 n'en ont aucun. Mesurés sur les 124, en prenant le script utile le mieux classé :
 
-Deux vérifications écartent une erreur de mesure. Le classement ne dépend pas du nombre de candidats : en limitant chaque ligne à 3 candidats, le top-1 frais reste à 6,0 %. Et un ajustement de température sur ce jeu frais, avec 86 contextes d'ajustement et 38 de validation, donne une température de 10,0, borne haute de la grille, avec un top-1 de 2,6 % sur la validation. Le modèle est donc à la fois faux et trop confiant sur ces états.
+| Métrique | Valeur |
+|---|---:|
+| Script utile en top 1 | 65,0 % |
+| Script utile en top 3 | 76,3 % |
+| Script utile en top 5 | 92,5 % |
+| `STOP` choisi là où rien n'est utile | 7 sur 44 |
+| `STOP` choisi là où un script est utile | 2 sur 80 |
 
-Le fichier livré `nseft/calibration.json` reste volontairement inchangé : `calibration_scope: none`, température 1.0, `calibrated: false`. Le rapport complet est dans `reports/calibration-fresh.json`.
+Le top-1 strict est bas parce que le script exact optimal n'est qu'un choix parmi plusieurs raisonnables sur ces états. Le classement tient mieux que le top-1 strict. La décision d'arrêt reste la faiblesse : le modèle propose des scripts là où un humain s'arrêterait.
+
+Le fichier livré `nseft/calibration.json` reste à `calibration_scope: none`, température 1.0, `calibrated: false`. Sur le contrôle, la température qui minimise la NLL est 3,0 ; elle ramène l'ECE de 0,216 à 0,043 sans changer le top-1. Elle n'est pas livrée, car ces contextes ont déjà servi à choisir le modèle.
 
 Conséquence pratique : les probabilités affichées n'ont de sens que sur des états proches du laboratoire du corpus d'entraînement. Sur une cible ou un environnement inconnu, la recommandation n'est pas fiable.
 
 !!! warning "Garde-fou"
-    `phronesis suggest` signale chaque port dont l'état sort de la plage du corpus d'entraînement, soit plus de 5 candidats ou plus de 677 jetons de prompt. La sortie JSONL porte alors `"in_training_range": false` et un avertissement résume le nombre de ports concernés.
+    `phronesis suggest` signale chaque port dont l'état sort de la plage du corpus d'entraînement, soit plus de 14 candidats ou plus de 1 572 jetons de prompt. La sortie JSONL porte alors `"in_training_range": false` et un avertissement résume le nombre de ports concernés.
 
 ```powershell
-python scripts\benchmark_suggestions.py --split test --generation
-python scripts\measure_agreement.py
+python scripts\benchmark_suggestions.py --split-dir data\rlvr-full\prepared --split test --generation
+python scripts\benchmark_phronesis.py --split test --model-dir ship\hf --gguf ship\hf\phronesis-q8_0.gguf --json-schema
 
-python scripts\build_fresh_contexts.py
-python scripts\benchmark_suggestions.py --contexts data\fresh-contexts.jsonl --tag fresh
-python scripts\calibrate_probabilities.py --rows reports\fresh-test.rows.jsonl --fresh --allow-calibrated --output reports\calibration-fresh.json
+python scripts\benchmark_suggestions.py --contexts data\fresh-contexts.jsonl --generation --tag fresh
 ```
 
 !!! warning "La calibration écrit `nseft/calibration.json` par défaut"
     `calibrate_probabilities.py` remplace le fichier livré si `--output` n'est pas précisé. Le fichier livré indique `calibration_scope: none` et une température de 1.0. Un ajustement in-sample change les probabilités affichées : gardez `--output` vers un fichier séparé tant que le jeu frais n'est pas validé.
 
-Le jeu frais contient 124 contextes, 118 entrées uniques. Dix-neuf sont `near` : leur état devient identique à un état distillé après masquage de l'hôte, du port et du service. `--exclude-near` de `calibrate_probabilities.py` les retire pour un ajustement plus strict.
-
-`benchmark_suggestions.py` écrit `reports/suggestions-<split>.json`, `.md`, `.csv` et les scores par contexte. `measure_agreement.py` compare le top-1 de la séquence au top-1 de la génération sur les mêmes prompts. `calibrate_probabilities.py` ajuste la température sur la validation et écrit `nseft/calibration.json`.
-
-Les mesures sur les splits de `data/rlvr-full/prepared` restent **in-sample** : `rlvr-full2`, qui a servi à la distillation, porte ces mêmes contextes. Les contextes `rlvr-53`, `rlvr-real` et `rlvr-synth` sont absents de `data/distill.jsonl` et servent de jeu frais. `calibrated: true` exige une validation séparée sur ce jeu frais, pas un ajustement sur les mêmes lignes.
+`benchmark_suggestions.py` écrit `reports/<tag>-<split>.json`, `.md`, `.csv` et les scores par contexte. `benchmark_phronesis.py` mesure le GGUF via `llama-server`, avec ou sans `--json-schema`. `calibrate_probabilities.py` ajuste la température sur la validation et écrit `nseft/calibration.json` si on le lui demande.

@@ -11,9 +11,9 @@ from pathlib import Path
 from .phronesis import SYSTEM_PROMPT
 
 CALIBRATION = Path(__file__).with_name("calibration.json")
-# Largest prompts seen in data/distill.jsonl (1011 rows); beyond them top-1 fell to 0.81 %.
-TRAINED_MAX_CANDIDATES = 5
-TRAINED_MAX_PROMPT_TOKENS = 677
+# Largest prompts seen by distill_listwise.py (3000 augmented contexts, 214 to 1572 tokens).
+TRAINED_MAX_CANDIDATES = 14
+TRAINED_MAX_PROMPT_TOKENS = 1572
 
 
 def report_path(path):

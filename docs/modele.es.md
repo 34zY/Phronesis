@@ -11,7 +11,7 @@ Phronesis elige **una acción NSE útil entre los candidatos que recibe**, o `ST
 
 - Modelo base: `Qwen/Qwen2.5-0.5B-Instruct`.
 - Safetensors: unos 988 MB, lo usa `nmap_select.py`.
-- GGUF Q8_0: unos 531 MB, para `llama.cpp`.
+- GGUF Q8_0: unos 506 MB, para `llama.cpp`.
 - Entrada: estado del escaneo, lista de candidatos NSE, acción especial `STOP`.
 - Salida: objeto JSON estricto, por ejemplo `{"action":"ssl-cert"}`.
 
@@ -42,28 +42,28 @@ La entrada del usuario transmite `state`, `candidates` y `stop`. Ejemplo:
 
 Respuesta esperada: `{"action":"ssl-cert"}`.
 
-El GGUF Q8_0 puede envolver su respuesta en fences de Markdown. Usa un parser tolerante y valida su comportamiento por separado del Safetensors.
+Sin gramática, el GGUF Q8_0 a veces escribe una respuesta no válida (fences de Markdown, una acción inventada). Con un `json_schema` que limite `action` a los candidatos y a `STOP`, las salidas no válidas bajan al 0 %. Valida su comportamiento por separado del Safetensors.
 
 ## Resultados medidos
 
-Benchmark sin conexión sobre 171 contextos de laboratorio (57 familias, 3 estados por familia). Los dos formatos del modelo reciben el mismo estado, el mismo prompt y los mismos parámetros; STOP siempre y la regla simple sirven de referencia. Decodificación greedy, 32 tokens, semilla 42.
+Benchmark sin conexión sobre 171 contextos de laboratorio (57 familias, 3 estados por familia), todos vistos en el entrenamiento: las cifras son in-sample. Los formatos del modelo reciben el mismo estado, el mismo prompt y los mismos parámetros; STOP siempre y la regla simple sirven de referencia. Decodificación greedy, 32 tokens, semilla 42.
 
 | Método | Acuerdo con la acción óptima | Acuerdo sin STOP | Regret medio | STOP | Salidas no válidas |
 |---|---:|---:|---:|---:|---:|
 | STOP siempre | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Regla simple | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, esquema JSON | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, ranking (top 1)** | **87,1 %** | no medido | **0,000081** | 66,7 % | 0 % |
+| Phronesis GGUF Q8_0, JSON estricto | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, esquema JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oráculo (techo, no ejecutable) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-De los 171 contextos, 114 tienen `STOP` como acción óptima y 57 una acción útil. El modelo Safetensors se detiene en los 114 y nunca en los 57. En los 57 contextos accionables, elige la acción exactamente óptima 35 veces.
+De los 171 contextos, 114 tienen `STOP` como acción óptima y 57 una acción útil. En las respuestas válidas, la generación libre y el ranking nombran el mismo script en cada contexto de test.
 
-Latencia en una CPU de 16 hilos con 64 GB de RAM: mediana de 7,4 s y p95 de 8,5 s para el Safetensors; mediana de 1,8 s y p95 de 2,3 s para el GGUF. La carga tarda unos 1,7 s con el Safetensors y 1,5 s con el GGUF. Estos valores dependen de la máquina y de su carga.
+Latencia medida con la versión anterior, en una CPU de 16 hilos con 64 GB de RAM: mediana de 7,4 s y p95 de 8,5 s para el Safetensors; mediana de 1,8 s y p95 de 2,3 s para el GGUF. La versión actual tiene la misma arquitectura, pero su latencia no se ha vuelto a medir. Estos valores dependen de la máquina y de su carga.
 
-La fila GGUF usa un parser tolerante. Con JSON estricto, el 54,4 % de sus salidas no se pueden parsear, sobre todo por las fences de Markdown. El GGUF Q8_0 no equivale al Safetensors en sus decisiones.
+Sin esquema, el GGUF devuelve JSON no válido en el 8,2 % de los contextos de test. Con el esquema JSON no devuelve ninguno, y su acuerdo sube del 86,6 % al 94,2 %.
 
-**Estas cifras no miden la generalización.** Los 171 contextos se usaron para entrenar el modelo. Sobre 124 contextos tomados fuera del corpus, el top-1 cae al 0,81 %, el modelo nunca responde `STOP` y la temperatura ajustada satura la rejilla. Así que el modelo describe situaciones parecidas a su laboratorio de entrenamiento, no entornos nuevos. El protocolo completo está en el [benchmark](benchmark.md).
+**Estas cifras no miden la generalización.** Los 171 contextos se usaron para entrenar el teacher. En 124 contextos tomados fuera del corpus, el top-1 del modo de ranking es del 13,7 %, `STOP` acierta en 7 de los 44 contextos que no necesitan ningún script, y esos 124 contextos también ayudaron a elegir esta versión. Así que el modelo describe sobre todo situaciones parecidas a su laboratorio de entrenamiento. El protocolo completo está en el [benchmark](benchmark.md).
 
 ## Lo que el modelo no hace
 

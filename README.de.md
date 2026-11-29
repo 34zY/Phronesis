@@ -85,24 +85,22 @@ Der automatische Pool umfasst offizielle Skripte aus den Kategorien `safe`, `def
 - Kann selbst einen `-sV`-Scan gegen ein freigegebenes Ziel starten und danach ein Skript vorschlagen.
 - Führt ein Skript nur aus, wenn du `--run` angibst.
 - Listet die gesamte Bibliothek mit `phronesis --catalog`.
-- Läuft lokal auf der CPU. Das Modell ist rund 988 MB groß als Safetensors oder 531 MB als Q8_0-GGUF.
+- Läuft lokal auf der CPU. Das Modell ist rund 988 MB groß als Safetensors oder 506 MB als Q8_0-GGUF.
 
 ## Ergebnisse
 
-171 Laborkontexte, für jede Methode derselbe Prompt und dieselben Einstellungen:
+171 Laborkontexte, die der Teacher im Training gesehen hat (in-sample), für jede Zeile derselbe Prompt und dieselben Einstellungen:
 
 | Methode | Trifft die beste Aktion | Treffer ohne STOP | Mittlerer Regret | STOP | Ungültige Ausgaben |
 |---|---:|---:|---:|---:|---:|
 | Immer STOP | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Einfache Regel | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, JSON-Schema | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, Ranking (Top 1)** | **87,1 %** | nicht gemessen | **0,000081** | 66,7 % | 0 % |
+| Phronesis GGUF Q8_0, striktes JSON | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, JSON-Schema | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Orakel (Obergrenze) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-Das Safetensors-Modell hört bei allen 114 Kontexten auf, in denen `STOP` richtig ist, und findet in 35 der übrigen 57 genau das beste Skript. Die GGUF-Zeile ohne Schema nutzt einen toleranten Parser: Bei striktem JSON sind 54,4 % der Antworten unbrauchbar.
-
-Vorsicht bei diesen Zahlen: Das Modell kannte diese Kontexte aus dem Training. Bei 124 Kontexten, die es nie gesehen hat, fällt der Top-1-Wert auf 0,81 %, und `STOP` kommt kein einziges Mal. Auf neue Umgebungen überträgt es sein Wissen also noch nicht. Alle Details stehen im [Benchmark](docs/benchmark.de.md).
+Für das GGUF ist das JSON-Schema die richtige Einstellung: Es beseitigt die ungültigen Ausgaben. Bei 124 Kontexten, die das Modell im Training nie gesehen hat, setzt das Ranking das streng optimale Skript in 13,7 % der Fälle auf Platz 1, und ein nützliches Skript (Belohnung über 0,01 des Maximums) liegt bei 76 % der 80 Kontexte mit einem solchen Skript unter den ersten drei. `STOP` trifft in 7 von 44 Kontexten, in denen sich nichts lohnt: Genau das ist die Schwachstelle. Diese 124 Kontexte dienten auch zur Auswahl dieser Version, also sind sie eine Kontrolle, keine Validierung. Alle Details stehen im [Benchmark](docs/benchmark.de.md).
 
 ## Verwendung
 
@@ -147,9 +145,9 @@ Dokumentierte und sichere eigene Skripte werden automatisch aus ihrem Ordner üb
 ## Modellformate
 
 - Safetensors, rund 988 MB, genutzt von `phronesis` und `nmap_select.py`.
-- Q8_0-GGUF, rund 531 MB, für `llama.cpp` mit `--jinja`.
+- Q8_0-GGUF, rund 506 MB, für `llama.cpp` mit `--jinja`.
 
-Das GGUF packt seine Antwort manchmal in Markdown-Codeblöcke. Plane also einen toleranten Parser ein und prüfe das Verhalten mit deinen eigenen Daten. Ein `json_schema`, das `action` auf die Kandidaten-IDs und `STOP` beschränkt, senkt die ungültigen Ausgaben im Test auf 0 %, macht die Entscheidungen aber nicht besser.
+Ohne Grammatik schreibt das GGUF manchmal eine ungültige Antwort (8,2 % der Testkontexte). Ein `json_schema`, das `action` auf die Kandidaten-IDs und `STOP` beschränkt, senkt die ungültigen Ausgaben auf 0 % und hebt die Übereinstimmung im Test auf 94,2 %. Nutze es.
 
 ## Dokumentation
 
@@ -170,6 +168,7 @@ Das GGUF packt seine Antwort manchmal in Markdown-Codeblöcke. Plane also einen 
 
 - Ein Vorschlag bedeutet nicht, dass Ziel oder Umfang freigegeben sind.
 - Der Benchmark stammt aus einem kontrollierten Labor, nicht aus echten Kundenprojekten.
+- `STOP` ist in neuen Umgebungen schwach: Es trifft in 7 von 44 neuen Kontexten, die kein Skript brauchen.
 - `--run` führt die vorgeschlagenen Skripte tatsächlich aus. Prüfe vorher Befehl, Skript und Ziel.
 - Eigene NSE-Skripte sind ausführbarer Code, den du selbst mitbringst.
 

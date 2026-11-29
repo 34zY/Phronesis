@@ -11,7 +11,7 @@ Phronesis picks **one useful NSE action from the supplied candidates**, or `STOP
 
 - Base model: `Qwen/Qwen2.5-0.5B-Instruct`.
 - Safetensors: about 988 MB, used by `nmap_select.py`.
-- GGUF Q8_0: about 531 MB, for `llama.cpp`.
+- GGUF Q8_0: about 506 MB, for `llama.cpp`.
 - Input: scan state, list of NSE candidates, the special `STOP` action.
 - Output: a strict JSON object, for example `{"action":"ssl-cert"}`.
 
@@ -42,28 +42,28 @@ The user input carries `state`, `candidates` and `stop`. Example:
 
 Expected answer: `{"action":"ssl-cert"}`.
 
-The GGUF Q8_0 may wrap its answer in Markdown fences. Use a lenient parser and validate its behavior separately from the Safetensors model.
+Without a grammar, the GGUF Q8_0 sometimes writes an invalid answer (Markdown fences, an invented action). With a `json_schema` that limits `action` to the candidates and `STOP`, invalid outputs drop to 0 %. Validate its behavior separately from the Safetensors model.
 
 ## Measured results
 
-Offline benchmark on 171 lab contexts (57 families, 3 states per family). Both model formats receive the same state, the same prompt and the same parameters; always-STOP and the simple rule serve as reference points. Greedy decoding, 32 tokens, seed 42.
+Offline benchmark on 171 lab contexts (57 families, 3 states per family), all seen in training: the numbers are in-sample. Both model formats receive the same state, the same prompt and the same parameters; always-STOP and the simple rule serve as reference points. Greedy decoding, 32 tokens, seed 42.
 
 | Method | Agreement with optimal action | Agreement excluding STOP | Mean regret | STOP | Invalid outputs |
 |---|---:|---:|---:|---:|---:|
 | Always STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
 | Simple rule | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
-| Phronesis GGUF Q8_0, JSON schema | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| **Phronesis Safetensors, ranking (top 1)** | **87.1 %** | not measured | **0.000081** | 66.7 % | 0 % |
+| Phronesis GGUF Q8_0, strict JSON | 86.6 % | 59.7 % | 0.1096 | 66.7 % | 8.2 % |
+| Phronesis GGUF Q8_0, JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle (ceiling, not executable) | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-Of the 171 contexts, 114 have `STOP` as the optimal action and 57 have a useful action. The Safetensors model stops on all 114 and never on the 57. On the 57 actionable contexts, it picks the exactly optimal action 35 times.
+Of the 171 contexts, 114 have `STOP` as the optimal action and 57 have a useful action. On valid answers, free generation and the ranking path name the same script on every test context.
 
-Latency on a 16-thread CPU with 64 GB of RAM: median 7.4 s and p95 8.5 s for Safetensors; median 1.8 s and p95 2.3 s for GGUF. Loading takes about 1.7 s for Safetensors and 1.5 s for GGUF. These values depend on the machine and its load.
+Latency, measured on the previous release on a 16-thread CPU with 64 GB of RAM: median 7.4 s and p95 8.5 s for Safetensors; median 1.8 s and p95 2.3 s for GGUF. The current release has the same architecture, and its latency has not been measured again. These values depend on the machine and its load.
 
-The GGUF row uses a lenient parser. Under strict JSON, 54.4 % of its outputs can't be parsed, mostly because of Markdown fences. The GGUF Q8_0 is not a decision-level equivalent of the Safetensors model.
+Without a schema, the GGUF returns invalid JSON on 8.2 % of the test contexts. With the JSON schema it returns none, and its agreement rises from 86.6 % to 94.2 %.
 
-**These numbers are not a measure of generalization.** The 171 contexts were used to train the model. On 124 contexts taken from outside the corpus, top-1 drops to 0.81 %, the model never answers `STOP`, and the fitted temperature saturates the grid. So the model describes situations close to its training lab, not unseen environments. The full protocol is in the [benchmark](benchmark.md).
+**These numbers are not a measure of generalization.** The 171 contexts were used to train the teacher. On 124 contexts taken from outside the corpus, the ranking path's strict top-1 is 13.7 %, `STOP` is right on 7 of the 44 contexts that need no script, and those 124 contexts also helped choose this release. The model therefore describes situations close to its training lab. The full protocol is in the [benchmark](benchmark.md).
 
 ## What the model doesn't do
 

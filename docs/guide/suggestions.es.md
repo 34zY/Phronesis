@@ -96,7 +96,7 @@ phronesis update-db --rollback
 
 - Una probabilidad depende de la lista recibida; añadir un candidato cambia los valores.
 - La puntuación es una suma de log-probabilidades, sin normalizar por longitud: un identificador largo puede salir ligeramente penalizado.
-- En CPU, el modelo funciona en float32. Puntuar cuesta una mediana de 0,37 s por puerto en el split de test, con 3 a 5 candidatos, prompt incluido. El coste crece con el número de candidatos y la longitud del prompt.
-- Un puerto con más de 5 candidatos o más de 677 tokens de prompt se sale del rango de entrenamiento. `suggest` lo señala con un aviso y con `"in_training_range": false` en JSONL. En esos estados, la clasificación medida fuera del entrenamiento cae a un 0,81 % de top-1.
+- En CPU, el modelo funciona en float32. Puntuar cuesta una mediana de 0,37 s por puerto en el split de test, con 3 a 5 candidatos, prompt incluido (versión anterior, misma arquitectura). El coste crece con el número de candidatos y la longitud del prompt.
+- Un puerto con más de 14 candidatos o más de 1.572 tokens de prompt se sale del rango de entrenamiento. `suggest` lo señala con un aviso y con `"in_training_range": false` en JSONL. Fuera del entrenamiento, el top-1 estricto en el conjunto de comprobación es del 13,7 %.
 - Las plantillas no pueden saltarse los filtros de seguridad.
 - `update-db` verifica la integridad por hash y commit, no la autenticidad de una fuente comprometida.

@@ -51,15 +51,15 @@ Sur 171 contextes de laboratoire. Les deux méthodes à base de modèle utilisen
 |---|---:|---:|---:|---:|---:|
 | STOP systématique | 66,7 % | 0,0 % | 0,1141 | 100 % | 0 % |
 | Règle simple | 0,6 % | 1,8 % | 0,0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87,1 %** | **61,4 %** | **0,000056** | **66,7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25,7 % | 59,6 % | 0,0325 | 10,5 % | 1,2 % |
-| Phronesis GGUF Q8_0, schéma JSON | 24,6 % | 59,6 % | 0,0209 | 9,4 % | 0 % |
+| **Phronesis Safetensors, classement (top 1)** | **87,1 %** | non mesuré | **0,000081** | **66,7 %** | **0 %** |
+| Phronesis GGUF Q8_0, JSON strict | 86,6 % | 59,7 % | 0,1096 | 66,7 % | 8,2 % |
+| Phronesis GGUF Q8_0, schéma JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oracle (plafond) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-Le modèle Safetensors s'arrête sur les 114 contextes où `STOP` est optimal et trouve l'action exactement optimale 35 fois sur les 57 contextes actionnables. La ligne GGUF utilise un parseur tolérant ; en JSON strict, 54,4 % de ses sorties sont invalides.
+Le GGUF avec schéma JSON trouve l'action optimale dans 94,2 % des 171 contextes ; sans schéma, 8,2 % de ses réponses sont invalides. La ligne Safetensors est le chemin de classement (`suggest`), mesuré sans passer par la génération.
 
 !!! warning "Résultat in-sample, et échec hors entraînement"
-    Ces 171 contextes ont servi à l'entraînement du modèle. Sur 124 contextes hors corpus, le top-1 tombe à 0,81 % et le modèle ne répond jamais `STOP`. Le tableau décrit donc des situations déjà vues, pas une généralisation. Le détail et les limites sont dans le [benchmark](benchmark.md).
+    Ces 171 contextes ont servi à entraîner le teacher. Sur 124 contextes hors corpus, le top-1 strict tombe à 13,7 %, `STOP` est juste sur 7 contextes sur 44 qui n'exigent aucun script, et ces 124 contextes ont aussi servi à choisir cette version. Le tableau décrit donc surtout des situations déjà vues. Le détail et les limites sont dans le [benchmark](benchmark.md).
 
 ## Limites à connaître
 

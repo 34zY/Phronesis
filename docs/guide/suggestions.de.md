@@ -96,7 +96,7 @@ phronesis update-db --rollback
 
 - Eine Wahrscheinlichkeit hängt von der übergebenen Liste ab; ein zusätzlicher Kandidat verändert die Werte.
 - Der Score ist eine Summe von Log-Wahrscheinlichkeiten, ohne Längennormalisierung: Eine lange ID kann leicht benachteiligt werden.
-- Auf der CPU läuft das Modell in float32. Die Bewertung kostet auf dem Test-Split im Median 0,37 s pro Port bei 3 bis 5 Kandidaten, Prompt inklusive. Der Aufwand wächst mit der Zahl der Kandidaten und der Länge des Prompts.
-- Ein Port mit mehr als 5 Kandidaten oder mehr als 677 Prompt-Tokens liegt außerhalb des Trainingsbereichs. `suggest` meldet das mit einer Warnung und mit `"in_training_range": false` im JSONL. Auf solchen Zuständen fällt das außerhalb des Trainings gemessene Ranking auf 0,81 % top-1.
+- Auf der CPU läuft das Modell in float32. Die Bewertung kostet auf dem Test-Split im Median 0,37 s pro Port bei 3 bis 5 Kandidaten, Prompt inklusive (Vorgängerversion, gleiche Architektur). Der Aufwand wächst mit der Zahl der Kandidaten und der Länge des Prompts.
+- Ein Port mit mehr als 14 Kandidaten oder mehr als 1.572 Prompt-Tokens liegt außerhalb des Trainingsbereichs. `suggest` meldet das mit einer Warnung und mit `"in_training_range": false` im JSONL. Außerhalb des Trainings liegt der strikte Top-1-Wert auf dem Kontrollsatz bei 13,7 %.
 - Templates können die Sicherheitsfilter nicht umgehen.
 - `update-db` prüft die Integrität über Hash und Commit, nicht die Authentizität einer kompromittierten Quelle.

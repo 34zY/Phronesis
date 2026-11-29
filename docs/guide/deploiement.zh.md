@@ -12,7 +12,7 @@
 ## 模型和磁盘空间
 
 - Safetensors：约 988 MB，供包装器使用。
-- GGUF Q8_0：约 531 MB，供 llama.cpp 使用。
+- GGUF Q8_0：约 506 MB，供 llama.cpp 使用。
 - NSE 库：约 25 MB，位于 `nse-library/`。
 - 请为模型、NSE 目录和扫描结果预留空间。
 

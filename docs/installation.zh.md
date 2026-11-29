@@ -10,7 +10,7 @@ Phronesis 在本地 CPU 上运行。它自身不发送任何网络流量，可�
 | 实时扫描 | 以上全部，加上已安装的 Nmap，以及对目标的明确授权 |
 | 在 Windows 上实时扫描 | PATH 中有原生 Nmap，或者 WSL 发行版中装有 Nmap |
 
-Safetensors 模型约 988 MB，GGUF Q8_0 约 531 MB。分析 XML 不需要 GPU。内存需要容纳模型和发送的上下文。
+Safetensors 模型约 988 MB，GGUF Q8_0 约 506 MB。分析 XML 不需要 GPU。内存需要容纳模型和发送的上下文。
 
 ## 最低配置
 

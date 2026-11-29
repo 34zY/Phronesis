@@ -46,3 +46,6 @@ reports/*.log
 /requirements-grpo.txt
 /release-manifest.json
 /ship/linkedin-post.txt
+
+# previous release weights, local backup only
+ship/hf-v1/

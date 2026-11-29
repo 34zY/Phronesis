@@ -2,110 +2,112 @@
 
 ## 比较了什么
 
-在同样的 171 个上下文上做了五组比较。前两组不经过模型，后两组使用相同的提示词和参数：
+在同样的 171 个场景上比较五种方法。前两种不使用模型；其余几种使用相同的提示词和相同的参数：
 
 - **始终 STOP**：从不运行任何脚本。
-- **简单规则**：在候选中按固定优先级选择，没有匹配时返回 `STOP`。
-- **Phronesis Safetensors**：`nmap_select.py` 使用的模型。
-- **Phronesis GGUF Q8_0**：面向 llama.cpp 的便携格式。
-- **Oracle**：每个上下文中观测到的最佳动作。这是理论上限，不是可执行的方法。
+- **简单规则**：在候选中按固定优先级选择，没有匹配项时返回 `STOP`。
+- **Phronesis Safetensors**：`nmap_select.py` 和 `suggest` 路径所使用的模型。
+- **Phronesis GGUF Q8_0**：面向 llama.cpp 的可移植格式，分严格 JSON 和带 `json_schema` 两种情况。
+- **Oracle**：每个场景中观察到的最佳动作。这是理论上限，不是可执行的方法。
 
-数据集包含 171 个实验室上下文，分为 57 个族，每族 3 个状态。其中 114 个上下文的最佳决策是 `STOP`，57 个上下文中某个动作能带来收益。解码方式为贪心解码，32 个 token，固定随机种子。
+数据集包含 171 个实验室场景，分布在 57 个族中，每族 3 个状态。其中 114 个场景的最佳决策是 `STOP`，57 个场景存在能带来收益的动作。解码采用贪心策略，32 个 token，随机种子固定。
 
-**遗憾值（regret）**是最佳动作的回报与所选动作回报之差，越低越好。**非 STOP 一致率**一列只统计有动作值得执行的 57 个上下文。**无效输出**是指既不是所给标识符、也不是 `STOP` 的回答。
+**遗憾值**是最佳动作的奖励与所选动作的奖励之差，越小越好。**非 STOP 一致率**一列只统计存在有用动作的 57 个场景。**无效输出**是既不是给定标识符、也不是 `STOP` 的回答。
 
 ## 结果
+
+当前版本，训练集内（in-sample）数字，这些场景都参与过训练：
 
 | 方法 | 最优动作一致率 | 非 STOP 一致率 | 平均遗憾值 | STOP | 无效输出 |
 |---|---:|---:|---:|---:|---:|
 | 始终 STOP | 66.7 % | 0.0 % | 0.1141 | 100 % | 0 % |
 | 简单规则 | 0.6 % | 1.8 % | 0.0458 | 0 % | 0 % |
-| **Phronesis Safetensors** | **87.1 %** | **61.4 %** | **0.000056** | **66.7 %** | **0 %** |
-| Phronesis GGUF Q8_0 | 25.7 % | 59.6 % | 0.0325 | 10.5 % | 1.2 % |
-| Phronesis GGUF Q8_0，JSON schema | 24.6 % | 59.6 % | 0.0209 | 9.4 % | 0 % |
+| **Phronesis Safetensors，排序（top-1）** | **87.1 %** | 未测量 | **0.000081** | 66.7 % | 0 % |
+| Phronesis Safetensors，自由生成 | 有效回答的 94.3 % | 未测量 | 未测量 | 未测量 | 8.2 % |
+| Phronesis GGUF Q8_0，严格 JSON | 86.6 % | 59.7 % | 0.1096 | 66.7 % | 8.2 % |
+| Phronesis GGUF Q8_0，JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle（上限，不可执行） | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-延迟按每个决策测量，不预热，在 16 线程 CPU、64 GB 内存上进行。Safetensors 中位数 7.4 s，p95 8.5 s。GGUF 中位数 1.8 s，p95 2.3 s。
+上一版本的延迟在 16 线程 CPU、64 GB 内存上测得：Safetensors 中位数 7.4 s，p95 8.5 s；GGUF 中位数 1.8 s，p95 2.3 s。当前版本尚未在 CPU 上重新测量。在 GPU（RTX 4070 Ti SUPER）上，测试集每个场景的打分耗时中位数为 0.56 s。
 
 ## 解读
 
-在 `STOP` 为最优的 114 个上下文中，Safetensors 模型全部停止；在 57 个可操作的上下文中，它从不停止。在这 57 个上下文中，它有 35 次选中严格最优的动作。其余选择也接近最优，因此平均遗憾值只有 0.000056。
+使用 `json_schema` 时，GGUF 在 94.2 % 的场景中选出最优动作，并且没有任何无效输出。不带 schema 时，有 8.2 % 的回答不可用，原因是 Markdown 代码围栏或编造的标识符。`suggest` 路径与自由生成在每个有效测试回答上给出相同的决策。
 
-始终 STOP 能达到 66.7 % 的一致率，仅仅是因为 171 个上下文中有 114 个的正确答案是 `STOP`。它一个有用动作都找不到。简单规则从不停止，也很少选中正确动作，但它的遗憾值仍然优于始终 STOP。
+始终 STOP 能达到 66.7 % 的一致率，只是因为 171 个场景中有 114 个的正确答案就是 `STOP`。它一个有用动作都找不到。简单规则从不停止，也很少选中正确动作，但它的遗憾值仍优于始终 STOP。
 
-GGUF Q8_0 在决策上并不等同于 Safetensors。表中这一行使用了宽松解析器，会去掉 Markdown 代码围栏。按严格 JSON 解析，54.4 % 的输出无法解析。即使用宽松解析器，它也很少停止，遗憾值仍为 0.0325。
+66.7 % 的 STOP 比例反映的是数据集的构成，并不意味着实际中有三分之一的扫描可以避免。
 
-66.7 % 的 `STOP` 比例反映的是数据集的构成，并不意味着实际中可以省掉三分之一的扫描。
+## 局限性
 
-## 局限
+- **这不是泛化能力测试。** 这 171 个场景都用于训练，基准测的是模型已经见过的情形。
+- 实验室环境受控：服务与版本已知，没有客户项目。
+- 只跑了一次，一个随机种子，贪心解码。
+- 延迟取决于机器性能和负载。
+- 两种格式共享相同的权重，但除非强制使用语法约束，否则 Q8_0 量化会改变决策。
+- 基准测试是在固定的候选列表上评估模型。实际使用时，随附的脚本库可能会提出其他候选。
 
-- **这不是泛化测试。** 这 171 个上下文都用于训练模型，基准测试衡量的是见过的情形。
-- 实验室是受控的：服务和版本已知，没有客户项目。
-- 只运行一次，单一随机种子，贪心解码。
-- 延迟取决于机器及其负载。
-- 两种格式共享同一套权重，但 Q8_0 量化会改变决策。
-- 基准测试在固定的候选集上衡量模型。实际使用时，自带的库可能提供其他候选。
-
-## 快速验证
+## 快速检查
 
 ```powershell
 python nmap_select.py --xml examples/quickstart-scan.xml --top 8
 ```
 
-这条命令验证模型能够加载，并在演示用 XML 上选出一个脚本，不产生网络流量。它并不复现上表。
+该命令检查模型能否加载，并在演示 XML 上选出一个脚本，全程没有网络流量。它不是对上表的复现。
 
 !!! note "复现数据"
-    训练和评估上下文没有发布在仓库中。本页的测量命令记录了评测流程。原始结果在 `reports/` 中。
+    训练和评估场景没有发布在仓库中。本页的测量命令记录的是评测流程。原始结果位于 `reports/`。
 
-## 排序推荐
+## 排序建议
 
-`phronesis suggest` 排序模式用同一个模型为列表中的每个候选打分，然后对分数归一化。离线测量它的命令（不产生网络流量）集中在下文“训练集外”一节。
+`phronesis suggest` 路径用同一个模型为列表中的每个候选打分，然后归一化分数。
 
-实测结果，温度 1.0（发布值）。两个划分都来自蒸馏语料：这些数字是**训练集内**结果。
+以下是温度 1.0（发布值）下的测量结果。测试切分来自蒸馏语料，因此这些数字属于 **训练集内（in-sample）**。
 
-| 划分 | 上下文 | Top-1 | MRR | NDCG@5 | NLL | Brier | ECE | STOP | 遗憾值 | 中位数 |
+| 切分 | 场景数 | Top-1 | MRR | NDCG@5 | NLL | Brier | ECE | STOP | 遗憾值 | 中位数（GPU） |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| test | 171 | 87.13 %（82.5 至 91.2） | 0.936 | 0.9999 | 0.587 | 0.233 | 0.120 | 66.7 % | 0.000056 | 12.7 s |
-| validation | 147 | 86.39 %（81.6 至 91.2） | 0.932 | 0.9999 | 0.565 | 0.237 | 0.123 | 66.7 % | 0.000039 | 16.1 s |
+| test | 171 | 87.13 %（82.5 到 91.2） | 0.921 | 0.9997 | 0.286 | 0.150 | 0.063 | 66.7 % | 0.000081 | 0.56 s |
 
-这些中位数是在 bfloat16 下计算的。现在模型在 CPU 上以 float32 运行。在 test 的 171 个上下文上，top-1、MRR、STOP 和遗憾值都没有变化，NLL 从 0.587 变为 0.589，中位数降到每个上下文 0.37 s（`reports/suggestions-test-fp32-test.json`）。
+在测试集上，序列排序与生成在有效回答上的 top-1 一致率为 100 %：排序复现了单动作模式的决策。NDCG 接近 1，是因为各候选的奖励值非常接近；真正有区分度的是 top-1、MRR 和遗憾值。
 
-在 test 上，序列排序与生成之间的 top-1 一致率在 171 个上下文上为 100 %，没有无效输出：排序完全复现了单动作模式的决策。NDCG 接近 1，是因为候选的回报非常接近，真正的差距要看 top-1、MRR 和遗憾值。最佳 NLL 出现在温度 3.0，而发布值是 1.0：应当由校准来决定，而不是这张表。
+## 训练集之外
 
-## 训练集外
+测试集的 171 个场景都在蒸馏语料中。为了测量其他情况，我们从 `rlvr-53`、`rlvr-real` 和 `rlvr-synth` 中取了 124 个场景，它们不在蒸馏数据行中。非重叠证明是精确的：与蒸馏数据行的完全相同的输入为零。屏蔽主机、端口和服务后，仍有 19 个场景非常接近。
 
-基准测试的 171 个上下文都在蒸馏语料中。为了衡量别的东西，从 `rlvr-53`、`rlvr-real` 和 `rlvr-synth` 中取了 124 个上下文，它们不在 `data/distill.jsonl` 中。不重叠的证明是精确的：与蒸馏数据行没有任何相同条目。在屏蔽主机、端口和服务之后，有十九个上下文仍然相近。
+这 124 个场景先用于诊断上一版本，之后又用于选择当前版本。因此它们已经不是干净的验证集，应当把它们当作检查项。
 
-| 数据集 | 上下文 | Top-1 | MRR | NDCG@5 | NLL | ECE | STOP | 遗憾值 |
+| 数据集 | 场景数 | Top-1 | MRR | NDCG@5 | NLL | ECE | STOP | 遗憾值 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| test，训练集内 | 171 | 87.13 % | 0.936 | 0.9999 | 0.587 | 0.120 | 66.7 % | 0.000056 |
-| 新数据，训练集外 | 124 | **0.81 %** | 0.135 | 0.153 | 6.522 | 0.657 | 0 % | 0.227 |
+| test，训练集内 | 171 | 87.13 % | 0.921 | 0.9997 | 0.286 | 0.063 | 66.7 % | 0.000081 |
+| 新场景，检查 | 124 | **13.7 %** | 0.368 | 0.596 | 2.625 | 0.216 | 9.7 % | 0.127 |
 
-模型无法泛化到这些上下文。它从不回答 `STOP`，而 124 个上下文中有 44 个的最优动作是 `STOP`。新状态也更大：14 个候选，约 1220 个提示词 token；训练语料中是 3 到 5 个候选，340 到 590 个 token。
+在这 124 个场景中，80 个至少有一个有用脚本（奖励高于最大值的 0.01），44 个没有。以下是按最佳排名取有用脚本、在这 124 个场景上的测量结果：
 
-有两项检查排除了测量错误。排序不依赖候选数量：把每行限制为 3 个候选后，新数据上的 top-1 仍然只有 6.0 %。在这个新数据集上做温度拟合（86 个上下文用于拟合，38 个用于验证），得到的温度是 10.0，即网格上限，验证集上的 top-1 为 2.6 %。因此，模型在这些状态上既错误又过度自信。
+| 指标 | 数值 |
+|---|---:|
+| 有用脚本位于 top 1 | 65.0 % |
+| 有用脚本位于 top 3 | 76.3 % |
+| 有用脚本位于 top 5 | 92.5 % |
+| 无有用脚本时选了 `STOP` | 44 个中的 7 个 |
+| 存在有用脚本时选了 `STOP` | 80 个中的 2 个 |
 
-发布的 `nseft/calibration.json` 文件有意保持不变：`calibration_scope: none`，温度 1.0，`calibrated: false`。完整报告在 `reports/calibration-fresh.json` 中。
+严格的 top-1 偏低，是因为在这些状态下，最优脚本只是多个合理选项之一。排序表现比严格 top-1 更好。停止判断仍然是弱点：模型会在人会停下的地方推荐脚本。
 
-实际影响：显示的概率只在接近训练语料实验室的状态上才有意义。在未知的目标或环境上，推荐并不可靠。
+随附的 `nseft/calibration.json` 保持 `calibration_scope: none`、温度 1.0、`calibrated: false`。在检查集上，使 NLL 最小的温度是 3.0；它能把 ECE 从 0.216 降到 0.043，但不改变 top-1。由于这些场景已经用于选择模型，我们没有发布这个温度。
 
-!!! warning "防护措施"
-    `phronesis suggest` 会标记状态超出训练语料范围的每个端口，即超过 5 个候选或超过 677 个提示词 token。此时 JSONL 输出带有 `"in_training_range": false`，并有一条警告汇总受影响的端口数。
+实际上，显示的概率只在接近训练语料实验室的状态下才有意义。对于未知的目标或环境，推荐结果并不可靠。
+
+!!! warning "保护机制"
+    `phronesis suggest` 会标记状态超出训练语料范围的每个端口，即候选超过 14 个或提示词超过 1,572 个 token。此时 JSONL 输出带有 `"in_training_range": false`，警告中会汇总受影响的端口数。
 
 ```powershell
-python scripts\benchmark_suggestions.py --split test --generation
-python scripts\measure_agreement.py
+python scripts\benchmark_suggestions.py --split-dir data\rlvr-full\prepared --split test --generation
+python scripts\benchmark_phronesis.py --split test --model-dir ship\hf --gguf ship\hf\phronesis-q8_0.gguf --json-schema
 
-python scripts\build_fresh_contexts.py
-python scripts\benchmark_suggestions.py --contexts data\fresh-contexts.jsonl --tag fresh
-python scripts\calibrate_probabilities.py --rows reports\fresh-test.rows.jsonl --fresh --allow-calibrated --output reports\calibration-fresh.json
+python scripts\benchmark_suggestions.py --contexts data\fresh-contexts.jsonl --generation --tag fresh
 ```
 
-!!! warning "校准默认写入 `nseft/calibration.json`"
-    如果没有指定 `--output`，`calibrate_probabilities.py` 会覆盖发布的文件。发布的文件写的是 `calibration_scope: none`，温度 1.0。训练集内拟合会改变显示的概率：在新数据集验证通过之前，请让 `--output` 指向单独的文件。
+!!! warning "校准默认会写入 `nseft/calibration.json`"
+    如果不指定 `--output`，`calibrate_probabilities.py` 会覆盖随附文件。随附文件写明 `calibration_scope: none` 和温度 1.0。训练集内的拟合会改变显示的概率：在新数据集验证之前，请把 `--output` 指向另一个文件。
 
-新数据集包含 124 个上下文，118 个不同条目。其中十九个是 `near`：屏蔽主机、端口和服务后，它们的状态与某个蒸馏状态完全相同。`calibrate_probabilities.py` 的 `--exclude-near` 可以把它们去掉，做更严格的拟合。
-
-`benchmark_suggestions.py` 会写出 `reports/suggestions-<split>.json`、`.md`、`.csv` 以及每个上下文的分数。`measure_agreement.py` 在相同提示词上比较序列排序的 top-1 和生成的 top-1。`calibrate_probabilities.py` 在验证集上拟合温度并写入 `nseft/calibration.json`。
-
-在 `data/rlvr-full/prepared` 各划分上的测量仍然是**训练集内**的：用于蒸馏的 `rlvr-full2` 包含这些相同的上下文。`rlvr-53`、`rlvr-real` 和 `rlvr-synth` 的上下文不在 `data/distill.jsonl` 中，用作新数据集。`calibrated: true` 要求在这个新数据集上单独验证，而不是在相同的数据行上做拟合。
+`benchmark_suggestions.py` 会写出 `reports/<tag>-<split>.json`、`.md`、`.csv` 以及每个场景的分数。`benchmark_phronesis.py` 通过 `llama-server` 测量 GGUF，可以带或不带 `--json-schema`。`calibrate_probabilities.py` 在验证集上拟合温度，并在指定时写入 `nseft/calibration.json`。
