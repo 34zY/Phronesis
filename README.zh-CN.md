@@ -1,7 +1,9 @@
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
-<img src="docs/assets/explainer-en.svg" alt="Animation: how Phronesis picks NSE scripts" width="760">
+<br>
+
+<img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
 # Phronesis
 
