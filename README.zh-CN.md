@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="website/assets/phronesis-banner.webp" alt="Phronesis" width="760">
 <br>
 
-<img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
+<img src="website/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
 <p align="center">
   <a href="https://phronesis.34zy.red/"><img src="https://img.shields.io/badge/Documentation-phronesis.34zy.red-00E08A?style=for-the-badge&logo=mkdocs&logoColor=black" alt="Documentation"></a>
@@ -20,9 +20,9 @@
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **简体中文** · [日本語](README.ja.md)
 
-[Hugging Face 模型卡片](https://huggingface.co/34zY/Phronesis) · [用户文档](docs/index.zh.md)
+[Hugging Face 模型卡片](https://huggingface.co/34zY/Phronesis) · [用户文档](https://phronesis.34zy.red/zh/)
 
-<img src="docs/assets/phronesis-suggest.gif" alt="Phronesis 为每个端口给 NSE 脚本排序" width="720">
+<img src="website/assets/phronesis-suggest.gif" alt="Phronesis 为每个端口给 NSE 脚本排序" width="720">
 
 </div>
 
@@ -49,7 +49,7 @@
 | 磁盘 | 3 GB | 使用 GGUF 时 4 GB |
 | GPU | 不需要 | 可选 |
 
-在一台 8 核 CPU 上实测：模型加载后占用 2.3 GB 内存，峰值 3.2 GB，每个端口耗时中位数为 1.7 到 2.6 秒（3 到 5 个候选）。详见[安装说明](docs/installation.zh.md#最低配置)。
+在一台 8 核 CPU 上实测：模型加载后占用 2.3 GB 内存，峰值 3.2 GB，每个端口耗时中位数为 1.7 到 2.6 秒（3 到 5 个候选）。详见[安装说明](https://phronesis.34zy.red/zh/installation/#最低配置)。
 
 ## Quickstart
 
@@ -92,7 +92,7 @@ nmap -Pn -sV -oX - 10.10.10.5 | phronesis
 
 `nse-library/` 自带 649 个脚本以及它们依赖的 `nselib`：其中 619 个是 Nmap 7.992 的官方脚本，其余是有文档说明的社区脚本。Phronesis 默认只用这个脚本库，不会去别处找脚本。
 
-自动候选池包含 `safe`、`default`、`discovery`、`version`、`vuln`、`auth` 和 `info` 类的官方脚本，但同时属于高风险类别（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）或 `external` 类的脚本除外。高风险官方脚本需要 `--allow-risky`，社区脚本需要 `--all-scripts`，`external` 类脚本需要 `--allow-external`。只要 `--personal-dir` 指向其所在文件夹，有文档且安全的个人脚本就会被自动加入；`--scripts` 可以强制指定列表中的任意脚本 ID。详见 [NSE 脚本库](docs/guide/bibliotheque-nse.zh.md)。
+自动候选池包含 `safe`、`default`、`discovery`、`version`、`vuln`、`auth` 和 `info` 类的官方脚本，但同时属于高风险类别（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）或 `external` 类的脚本除外。高风险官方脚本需要 `--allow-risky`，社区脚本需要 `--all-scripts`，`external` 类脚本需要 `--allow-external`。只要 `--personal-dir` 指向其所在文件夹，有文档且安全的个人脚本就会被自动加入；`--scripts` 可以强制指定列表中的任意脚本 ID。详见 [NSE 脚本库](https://phronesis.34zy.red/zh/guide/bibliotheque-nse/)。
 
 ## 它能做什么
 
@@ -116,7 +116,7 @@ nmap -Pn -sV -oX - 10.10.10.5 | phronesis
 | Phronesis GGUF Q8_0，JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle（上限） | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-使用 GGUF 时请采用 JSON schema 设置，它能消除无效输出。在 124 个模型训练时从未见过的场景中，排序把严格最优的脚本放在第一位的比例为 13.7 %；在 80 个存在有用脚本的场景中，有 76 % 的有用脚本进入了前三。在 44 个没有任何值得运行脚本的场景里，`STOP` 只答对了 7 个，这正是它的弱点。这 124 个场景也参与了本版本的选择，因此应当把它们视为检查，而不是验证。完整数据见[基准测试](docs/benchmark.zh.md)。
+使用 GGUF 时请采用 JSON schema 设置，它能消除无效输出。在 124 个模型训练时从未见过的场景中，排序把严格最优的脚本放在第一位的比例为 13.7 %；在 80 个存在有用脚本的场景中，有 76 % 的有用脚本进入了前三。在 44 个没有任何值得运行脚本的场景里，`STOP` 只答对了 7 个，这正是它的弱点。这 124 个场景也参与了本版本的选择，因此应当把它们视为检查，而不是验证。完整数据见[基准测试](https://phronesis.34zy.red/zh/benchmark/)。
 
 ## 使用方法
 
@@ -132,7 +132,7 @@ phronesis --xml path/to/scan.xml --top 8
 phronesis 10.10.10.5 -p 80,443
 ```
 
-在 Windows 上，Phronesis 会优先使用 `PATH` 里的 Nmap，找不到时再退回 WSL。只有在你确实想执行推荐的脚本时，才加上 `--run`。所有选项和输出格式见[使用指南](docs/guide/utilisation.zh.md)。
+在 Windows 上，Phronesis 会优先使用 `PATH` 里的 Nmap，找不到时再退回 WSL。只有在你确实想执行推荐的脚本时，才加上 `--run`。所有选项和输出格式见[使用指南](https://phronesis.34zy.red/zh/guide/utilisation/)。
 
 ## 排序推荐
 
@@ -144,7 +144,7 @@ phronesis suggest --xml scan.xml --templates templates --format jsonl
 phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
 ```
 
-这些概率只在接近训练实验室的状态下才有参考价值，而且没有经过校准。如果某个端口的候选脚本数量或提示词长度超出了训练时的范围，`suggest` 会给出警告。YAML 模板可以根据服务、产品、端口或已有发现来提升、排除或追加脚本。详见[推荐与模板](docs/guide/suggestions.zh.md)。
+这些概率只在接近训练实验室的状态下才有参考价值，而且没有经过校准。如果某个端口的候选脚本数量或提示词长度超出了训练时的范围，`suggest` 会给出警告。YAML 模板可以根据服务、产品、端口或已有发现来提升、排除或追加脚本。详见[推荐与模板](https://phronesis.34zy.red/zh/guide/suggestions/)。
 
 ## 个人脚本与脚本库更新
 
@@ -167,22 +167,22 @@ phronesis update-db --registry nseft-sources.json --source nmap-official-tarball
 
 ## MCP 与 Claude 技能
 
-在 Claude 中使用 Phronesis，根据 Nmap XML 为 NSE 脚本排序，无需执行扫描。连接器和技能的设置见 [MCP 指南](docs/mcp.zh.md)。
+在 Claude 中使用 Phronesis，根据 Nmap XML 为 NSE 脚本排序，无需执行扫描。连接器和技能的设置见 [MCP 指南](https://phronesis.34zy.red/zh/mcp/)。
 
 ## 文档
 
-- [首页](docs/index.zh.md)
-- [安装](docs/installation.zh.md)
-- [快速上手](docs/quickstart.zh.md)
-- [模型说明](docs/modele.zh.md)
-- [基准测试](docs/benchmark.zh.md)
-- [NSE 脚本库](docs/guide/bibliotheque-nse.zh.md)
-- [推荐与模板](docs/guide/suggestions.zh.md)
-- [使用指南](docs/guide/utilisation.zh.md)
-- [工作原理](docs/guide/architecture.zh.md)
-- [安全](docs/guide/securite.zh.md)
-- [部署](docs/guide/deploiement.zh.md)
-- [许可证与链接](docs/guide/references.zh.md)
+- [首页](https://phronesis.34zy.red/zh/)
+- [安装](https://phronesis.34zy.red/zh/installation/)
+- [快速上手](https://phronesis.34zy.red/zh/quickstart/)
+- [模型说明](https://phronesis.34zy.red/zh/modele/)
+- [基准测试](https://phronesis.34zy.red/zh/benchmark/)
+- [NSE 脚本库](https://phronesis.34zy.red/zh/guide/bibliotheque-nse/)
+- [推荐与模板](https://phronesis.34zy.red/zh/guide/suggestions/)
+- [使用指南](https://phronesis.34zy.red/zh/guide/utilisation/)
+- [工作原理](https://phronesis.34zy.red/zh/guide/architecture/)
+- [安全](https://phronesis.34zy.red/zh/guide/securite/)
+- [部署](https://phronesis.34zy.red/zh/guide/deploiement/)
+- [许可证与链接](https://phronesis.34zy.red/zh/guide/references/)
 
 ## 局限性
 

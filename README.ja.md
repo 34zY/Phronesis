@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="website/assets/phronesis-banner.webp" alt="Phronesis" width="760">
 <br>
 
-<img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
+<img src="website/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
 <p align="center">
   <a href="https://phronesis.34zy.red/"><img src="https://img.shields.io/badge/Documentation-phronesis.34zy.red-00E08A?style=for-the-badge&logo=mkdocs&logoColor=black" alt="Documentation"></a>
@@ -20,9 +20,9 @@
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-[Hugging Face のモデルカード](https://huggingface.co/34zY/Phronesis) · [ユーザードキュメント](docs/index.ja.md)
+[Hugging Face のモデルカード](https://huggingface.co/34zY/Phronesis) · [ユーザードキュメント](https://phronesis.34zy.red/ja/)
 
-<img src="docs/assets/phronesis-suggest.gif" alt="ポートごとに NSE スクリプトを順位付けする Phronesis" width="720">
+<img src="website/assets/phronesis-suggest.gif" alt="ポートごとに NSE スクリプトを順位付けする Phronesis" width="720">
 
 </div>
 
@@ -49,7 +49,7 @@
 | ディスク | 3 GB | GGUF も使うなら 4 GB |
 | GPU | 不要 | 任意 |
 
-8 コア CPU での実測値は、モデル読み込み後のメモリ使用量が 2.3 GB、ピーク時 3.2 GB、1 ポートあたりの処理時間は中央値で 1.7〜2.6 秒でした（候補 3〜5 個）。詳しくは[インストール](docs/installation.ja.md#最小構成)を参照してください。
+8 コア CPU での実測値は、モデル読み込み後のメモリ使用量が 2.3 GB、ピーク時 3.2 GB、1 ポートあたりの処理時間は中央値で 1.7〜2.6 秒でした（候補 3〜5 個）。詳しくは[インストール](https://phronesis.34zy.red/ja/installation/#最小構成)を参照してください。
 
 ## Quickstart
 
@@ -92,7 +92,7 @@ nmap -Pn -sV -oX - 10.10.10.5 | phronesis
 
 `nse-library/` には 649 本のスクリプトと、それらが使う `nselib` が入っています。内訳は Nmap 7.992 の公式スクリプト 619 本と、ドキュメントの付いたコミュニティ製スクリプトです。Phronesis は標準でこのライブラリだけを使い、ほかの場所からスクリプトを探しにいくことはありません。
 
-自動プールに含まれるのは、カテゴリーが `safe`、`default`、`discovery`、`version`、`vuln`、`auth`、`info` の公式スクリプトです。ただし、リスクのあるカテゴリー（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）や `external` にも属するものは除きます。リスクのある公式スクリプトには `--allow-risky`、コミュニティ製スクリプトには `--all-scripts`、`external` のスクリプトには `--allow-external` が必要です。ドキュメント化された安全な個人スクリプトは、`--personal-dir` でそのフォルダーを指定すると自動で含まれます。`--scripts` を使えば、指定した任意の ID を強制できます。詳しくは [NSE ライブラリ](docs/guide/bibliotheque-nse.ja.md)を参照してください。
+自動プールに含まれるのは、カテゴリーが `safe`、`default`、`discovery`、`version`、`vuln`、`auth`、`info` の公式スクリプトです。ただし、リスクのあるカテゴリー（`intrusive`、`brute`、`dos`、`exploit`、`malware`、`fuzzer`）や `external` にも属するものは除きます。リスクのある公式スクリプトには `--allow-risky`、コミュニティ製スクリプトには `--all-scripts`、`external` のスクリプトには `--allow-external` が必要です。ドキュメント化された安全な個人スクリプトは、`--personal-dir` でそのフォルダーを指定すると自動で含まれます。`--scripts` を使えば、指定した任意の ID を強制できます。詳しくは [NSE ライブラリ](https://phronesis.34zy.red/ja/guide/bibliotheque-nse/)を参照してください。
 
 ## できること
 
@@ -116,7 +116,7 @@ nmap -Pn -sV -oX - 10.10.10.5 | phronesis
 | Phronesis GGUF Q8_0、JSON スキーマあり | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | オラクル（上限） | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-GGUF には JSON スキーマ付きの設定を使ってください。無効な出力がなくなります。学習に使っていない 124 件では、ランキングが厳密に最適なスクリプトを top 1 に置いたのは 13.7 % です。有用なスクリプト（報酬が最大値の 0.01 を超える）が top 3 に入ったのは、そうしたスクリプトがある 80 件の 76 % でした。何も実行する価値がない 44 件のうち、`STOP` が正しいのは 7 件です。ここが弱点です。この 124 件はこのバージョンの選択にも使ったので、検証ではなく確認用として読んでください。詳しい数値は[ベンチマーク](docs/benchmark.ja.md)にまとめています。
+GGUF には JSON スキーマ付きの設定を使ってください。無効な出力がなくなります。学習に使っていない 124 件では、ランキングが厳密に最適なスクリプトを top 1 に置いたのは 13.7 % です。有用なスクリプト（報酬が最大値の 0.01 を超える）が top 3 に入ったのは、そうしたスクリプトがある 80 件の 76 % でした。何も実行する価値がない 44 件のうち、`STOP` が正しいのは 7 件です。ここが弱点です。この 124 件はこのバージョンの選択にも使ったので、検証ではなく確認用として読んでください。詳しい数値は[ベンチマーク](https://phronesis.34zy.red/ja/benchmark/)にまとめています。
 
 ## 使い方
 
@@ -132,7 +132,7 @@ phronesis --xml path/to/scan.xml --top 8
 phronesis 10.10.10.5 -p 80,443
 ```
 
-Windows では、`PATH` 上の Nmap を優先して使い、見つからなければ WSL を使います。提案されたスクリプトを本当に実行したいときだけ `--run` を付けてください。すべてのオプションと出力形式は[使い方ガイド](docs/guide/utilisation.ja.md)にあります。
+Windows では、`PATH` 上の Nmap を優先して使い、見つからなければ WSL を使います。提案されたスクリプトを本当に実行したいときだけ `--run` を付けてください。すべてのオプションと出力形式は[使い方ガイド](https://phronesis.34zy.red/ja/guide/utilisation/)にあります。
 
 ## 順位付きの提案
 
@@ -144,7 +144,7 @@ phronesis suggest --xml scan.xml --templates templates --format jsonl
 phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
 ```
 
-この確率が意味を持つのは、学習に使ったラボ環境に近い状態のときだけで、キャリブレーションもされていません。候補の数やプロンプトの長さが学習時の範囲を超えるポートでは、`suggest` が警告を出します。YAML テンプレートを使えば、サービス、製品、ポート、検出結果に応じてスクリプトを優先したり、除外したり、追加したりできます。詳しくは[提案とテンプレート](docs/guide/suggestions.ja.md)を参照してください。
+この確率が意味を持つのは、学習に使ったラボ環境に近い状態のときだけで、キャリブレーションもされていません。候補の数やプロンプトの長さが学習時の範囲を超えるポートでは、`suggest` が警告を出します。YAML テンプレートを使えば、サービス、製品、ポート、検出結果に応じてスクリプトを優先したり、除外したり、追加したりできます。詳しくは[提案とテンプレート](https://phronesis.34zy.red/ja/guide/suggestions/)を参照してください。
 
 ## 個人スクリプトとライブラリの更新
 
@@ -167,22 +167,22 @@ phronesis update-db --registry nseft-sources.json --source nmap-official-tarball
 
 ## MCP と Claude スキル
 
-Claude から Phronesis を使い、スキャンを実行せずに Nmap XML の NSE スクリプトを順位付けできます。コネクターとスキルの設定は [MCP ガイド](docs/mcp.ja.md)を参照してください。
+Claude から Phronesis を使い、スキャンを実行せずに Nmap XML の NSE スクリプトを順位付けできます。コネクターとスキルの設定は [MCP ガイド](https://phronesis.34zy.red/ja/mcp/)を参照してください。
 
 ## ドキュメント
 
-- [ホーム](docs/index.ja.md)
-- [インストール](docs/installation.ja.md)
-- [クイックスタート](docs/quickstart.ja.md)
-- [モデルについて](docs/modele.ja.md)
-- [ベンチマーク](docs/benchmark.ja.md)
-- [NSE ライブラリ](docs/guide/bibliotheque-nse.ja.md)
-- [提案とテンプレート](docs/guide/suggestions.ja.md)
-- [使い方](docs/guide/utilisation.ja.md)
-- [仕組み](docs/guide/architecture.ja.md)
-- [セキュリティ](docs/guide/securite.ja.md)
-- [デプロイ](docs/guide/deploiement.ja.md)
-- [ライセンスとリンク](docs/guide/references.ja.md)
+- [ホーム](https://phronesis.34zy.red/ja/)
+- [インストール](https://phronesis.34zy.red/ja/installation/)
+- [クイックスタート](https://phronesis.34zy.red/ja/quickstart/)
+- [モデルについて](https://phronesis.34zy.red/ja/modele/)
+- [ベンチマーク](https://phronesis.34zy.red/ja/benchmark/)
+- [NSE ライブラリ](https://phronesis.34zy.red/ja/guide/bibliotheque-nse/)
+- [提案とテンプレート](https://phronesis.34zy.red/ja/guide/suggestions/)
+- [使い方](https://phronesis.34zy.red/ja/guide/utilisation/)
+- [仕組み](https://phronesis.34zy.red/ja/guide/architecture/)
+- [セキュリティ](https://phronesis.34zy.red/ja/guide/securite/)
+- [デプロイ](https://phronesis.34zy.red/ja/guide/deploiement/)
+- [ライセンスとリンク](https://phronesis.34zy.red/ja/guide/references/)
 
 ## 制限事項
 

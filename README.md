@@ -13,10 +13,10 @@
 
 <div align="center">
 
-<img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="website/assets/phronesis-banner.webp" alt="Phronesis" width="760">
 <br>
 
-<img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
+<img src="website/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
 <p align="center">
   <a href="https://phronesis.34zy.red/"><img src="https://img.shields.io/badge/Documentation-phronesis.34zy.red-00E08A?style=for-the-badge&logo=mkdocs&logoColor=black" alt="Documentation"></a>
@@ -33,9 +33,9 @@
 
 **English** · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[Model card on Hugging Face](https://huggingface.co/34zY/Phronesis) · [User documentation](docs/index.en.md)
+[Model card on Hugging Face](https://huggingface.co/34zY/Phronesis) · [User documentation](https://phronesis.34zy.red/en/)
 
-<img src="docs/assets/phronesis-suggest.gif" alt="Phronesis ranking NSE scripts for each port" width="720">
+<img src="website/assets/phronesis-suggest.gif" alt="Phronesis ranking NSE scripts for each port" width="720">
 
 </div>
 
@@ -62,7 +62,7 @@ A star, a like or a word about how you use it already goes a long way.
 | Disk | 3 GB | 4 GB with the GGUF |
 | GPU | none | optional |
 
-Measured on an 8-core CPU: 2.3 GB of RAM once the model is loaded, 3.2 GB at peak, 1.7 to 2.6 s per port (median, 3 to 5 candidates). More in [Installation](docs/installation.en.md#minimum-configuration).
+Measured on an 8-core CPU: 2.3 GB of RAM once the model is loaded, 3.2 GB at peak, 1.7 to 2.6 s per port (median, 3 to 5 candidates). More in [Installation](https://phronesis.34zy.red/en/installation/#minimum-configuration).
 
 ## Quickstart
 
@@ -105,7 +105,7 @@ nmap -Pn -sV -oX - 10.10.10.5 | phronesis
 
 `nse-library/` ships 649 scripts and the `nselib` they need: the 619 official scripts from Nmap 7.992, plus documented community additions. Phronesis uses this library by default and never goes looking for scripts elsewhere.
 
-The automatic pool includes official scripts in the `safe`, `default`, `discovery`, `version`, `vuln`, `auth` and `info` categories, except those that are also risky (`intrusive`, `brute`, `dos`, `exploit`, `malware`, `fuzzer`) or `external`. Risky official scripts require `--allow-risky`, community scripts `--all-scripts`, and `external` scripts `--allow-external`. Documented, safe personal scripts are included automatically once `--personal-dir` points to their folder; `--scripts` forces any listed id. See the [NSE library guide](docs/guide/bibliotheque-nse.en.md).
+The automatic pool includes official scripts in the `safe`, `default`, `discovery`, `version`, `vuln`, `auth` and `info` categories, except those that are also risky (`intrusive`, `brute`, `dos`, `exploit`, `malware`, `fuzzer`) or `external`. Risky official scripts require `--allow-risky`, community scripts `--all-scripts`, and `external` scripts `--allow-external`. Documented, safe personal scripts are included automatically once `--personal-dir` points to their folder; `--scripts` forces any listed id. See the [NSE library guide](https://phronesis.34zy.red/en/guide/bibliotheque-nse/).
 
 ## What it does
 
@@ -129,7 +129,7 @@ The automatic pool includes official scripts in the `safe`, `default`, `discover
 | Phronesis GGUF Q8_0, JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle (upper bound) | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-The JSON schema setting is the one to use with the GGUF: it removes invalid outputs. On 124 contexts that the model never trained on, the ranking gets the strict top-1 right 13.7 % of the time, and a useful script (reward above 0.01 of the maximum) in the top 3 for 76 % of the 80 contexts that have one. `STOP` is correct on 7 of 44 contexts where nothing is worth running, so the stop decision is the weak point. Those 124 contexts were also used to choose this release, so treat them as a check, not a validation. Full details in the [benchmark](docs/benchmark.en.md).
+The JSON schema setting is the one to use with the GGUF: it removes invalid outputs. On 124 contexts that the model never trained on, the ranking gets the strict top-1 right 13.7 % of the time, and a useful script (reward above 0.01 of the maximum) in the top 3 for 76 % of the 80 contexts that have one. `STOP` is correct on 7 of 44 contexts where nothing is worth running, so the stop decision is the weak point. Those 124 contexts were also used to choose this release, so treat them as a check, not a validation. Full details in the [benchmark](https://phronesis.34zy.red/en/benchmark/).
 
 ## Usage
 
@@ -145,7 +145,7 @@ Scan a target you are authorized to test:
 phronesis 10.10.10.5 -p 80,443
 ```
 
-On Windows, Phronesis uses the Nmap found in your `PATH` and falls back to WSL. Add `--run` only if you want the suggested script to actually run. The [usage guide](docs/guide/utilisation.en.md) covers every option and output format.
+On Windows, Phronesis uses the Nmap found in your `PATH` and falls back to WSL. Add `--run` only if you want the suggested script to actually run. The [usage guide](https://phronesis.34zy.red/en/guide/utilisation/) covers every option and output format.
 
 ## Ranked suggestions
 
@@ -157,7 +157,7 @@ phronesis suggest --xml scan.xml --templates templates --format jsonl
 phronesis suggest --xml scan.xml --profile templates/example-profile.yaml
 ```
 
-These probabilities only hold for states close to the training lab, and they are not calibrated. When a port has more candidates or a longer prompt than anything seen in training, `suggest` warns you. YAML templates let you boost, exclude or add scripts based on service, product, port or findings. See [Suggestions and templates](docs/guide/suggestions.en.md).
+These probabilities only hold for states close to the training lab, and they are not calibrated. When a port has more candidates or a longer prompt than anything seen in training, `suggest` warns you. YAML templates let you boost, exclude or add scripts based on service, product, port or findings. See [Suggestions and templates](https://phronesis.34zy.red/en/guide/suggestions/).
 
 ## Personal scripts and library updates
 
@@ -180,22 +180,22 @@ Without a grammar, the GGUF sometimes writes an invalid answer (8.2 % of the tes
 
 ## MCP and Claude skill
 
-Use Phronesis from Claude to rank NSE scripts from Nmap XML without executing a scan. The connector and skill setup are in the [MCP guide](docs/mcp.en.md).
+Use Phronesis from Claude to rank NSE scripts from Nmap XML without executing a scan. The connector and skill setup are in the [MCP guide](https://phronesis.34zy.red/en/mcp/).
 
 ## Documentation
 
-- [Home](docs/index.en.md)
-- [Installation](docs/installation.en.md)
-- [Quickstart](docs/quickstart.en.md)
-- [The model](docs/modele.en.md)
-- [Benchmark](docs/benchmark.en.md)
-- [NSE library](docs/guide/bibliotheque-nse.en.md)
-- [Suggestions and templates](docs/guide/suggestions.en.md)
-- [Usage](docs/guide/utilisation.en.md)
-- [How it works](docs/guide/architecture.en.md)
-- [Security](docs/guide/securite.en.md)
-- [Deployment](docs/guide/deploiement.en.md)
-- [License and links](docs/guide/references.en.md)
+- [Home](https://phronesis.34zy.red/en/)
+- [Installation](https://phronesis.34zy.red/en/installation/)
+- [Quickstart](https://phronesis.34zy.red/en/quickstart/)
+- [The model](https://phronesis.34zy.red/en/modele/)
+- [Benchmark](https://phronesis.34zy.red/en/benchmark/)
+- [NSE library](https://phronesis.34zy.red/en/guide/bibliotheque-nse/)
+- [Suggestions and templates](https://phronesis.34zy.red/en/guide/suggestions/)
+- [Usage](https://phronesis.34zy.red/en/guide/utilisation/)
+- [How it works](https://phronesis.34zy.red/en/guide/architecture/)
+- [Security](https://phronesis.34zy.red/en/guide/securite/)
+- [Deployment](https://phronesis.34zy.red/en/guide/deploiement/)
+- [License and links](https://phronesis.34zy.red/en/guide/references/)
 
 ## Limitations
 
