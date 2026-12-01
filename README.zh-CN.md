@@ -5,7 +5,9 @@
 
 <img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
-<p align="center"><a href="https://phronesis.34zy.red/"><b>Full documentation: https://phronesis.34zy.red/</b></a></p>
+<p align="center">
+  <a href="https://phronesis.34zy.red/"><img src="https://img.shields.io/badge/Documentation-phronesis.34zy.red-00E08A?style=for-the-badge&logo=mkdocs&logoColor=black" alt="Documentation"></a>
+</p>
 
 # Phronesis
 
