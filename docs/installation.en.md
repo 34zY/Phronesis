@@ -25,7 +25,7 @@ The Safetensors model is about 988 MB, the GGUF Q8_0 about 506 MB. You don't nee
 | GPU | none | optional, CUDA |
 | Nmap | only for live scans | |
 
-These figures come from a real measurement. On CPU, Phronesis loads the weights in float32: the process uses 2.6 GB of RAM after loading, peaking at 3.6 GB when scoring a port with 14 candidates. The GGUF `llama.cpp` server peaks at 650 MB. The test machine is an 8-core, 16-thread Intel Core running Windows 11, with Python 3.11 and PyTorch 2.6. Scoring takes a median of 1.7 to 2.6 s per port with 3 to 5 candidates, and about 6.8 s with 14 candidates. A slower CPU makes these times longer without changing the results.
+These figures come from a real measurement. On CPU, Phronesis loads the weights in float32: the process uses 2.3 GB of RAM after loading, peaking at 3.2 GB when scoring a port with 14 candidates. The GGUF `llama.cpp` server peaks at 650 MB. The test machine is an 8-core, 16-thread Intel Core running Windows 11, with Python 3.11 and PyTorch 2.6. Scoring takes a median of 1.7 to 2.6 s per port with 3 to 5 candidates, and about 6.8 s with 14 candidates. A slower CPU makes these times longer without changing the results.
 
 !!! note "PyTorch is installed separately"
     `requirements.txt` doesn't pin PyTorch, so it won't break an existing CUDA install. Install the right build for your machine from the [official PyTorch selector](https://pytorch.org/get-started/locally/), then the rest.

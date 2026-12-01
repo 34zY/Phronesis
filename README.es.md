@@ -42,7 +42,7 @@ Una estrella, un like o contarnos cómo lo usas ya ayuda muchísimo.
 | Disco | 3 GB | 4 GB con el GGUF |
 | GPU | ninguna | opcional |
 
-Medido en una CPU de 8 núcleos: 2,6 GB de RAM con el modelo cargado, 3,6 GB en el pico y una mediana de 1,7 a 2,6 s por puerto (3 a 5 candidatos). Más detalles en [Instalación](docs/installation.es.md#configuración-mínima).
+Medido en una CPU de 8 núcleos: 2,3 GB de RAM con el modelo cargado, 3,2 GB en el pico y una mediana de 1,7 a 2,6 s por puerto (3 a 5 candidatos). Más detalles en [Instalación](docs/installation.es.md#configuración-mínima).
 
 ## Primeros pasos
 
