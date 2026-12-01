@@ -1,3 +1,16 @@
+<p align="center">
+  <a href="https://www.linkedin.com/in/hamza-t-355765314/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>&nbsp;
+  <a href="https://github.com/34zY"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>&nbsp;
+  <a href="https://huggingface.co/34zY"><img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"></a>&nbsp;
+  <a href="https://34zy.red"><img src="https://img.shields.io/badge/Portfolio-FF4055?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Portfolio"></a>&nbsp;
+  <a href="mailto:ht@34zy.red"><img src="https://img.shields.io/badge/Email-30363D?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/34zY"><img src="https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>&nbsp;
+  <a href="https://buymeacoffee.com/34zy"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
+
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
@@ -49,23 +62,32 @@ Measured on an 8-core CPU: 2.3 GB of RAM once the model is loaded, 3.2 GB at pea
 
 ## Quickstart
 
-```powershell
-git clone https://github.com/34zY/Phronesis.git
-cd Phronesis
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install torch
-python -m pip install -r requirements.txt
-python -m pip install -e .
-hf download 34zY/Phronesis --local-dir ship/hf
-phronesis --xml examples/quickstart-scan.xml --top 8
+On Linux, install the CPU build of PyTorch first. The default Linux wheel pulls several GB of CUDA libraries:
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install phronesis-nse
 ```
 
-On Linux or macOS, activate the environment with `source .venv/bin/activate` instead.
+On Windows and macOS, `python -m pip install phronesis-nse` is enough.
 
-The last command reads a demo XML file and sends no traffic. It prints the chosen script and the Nmap command you would run.
+```bash
+phronesis doctor                      # checks Python, PyTorch, weights, Nmap and the NSE library
+phronesis --xml scan.xml --top 8      # any Nmap XML, e.g. from: nmap -oX scan.xml -sV <target>
+```
 
-The weights are not stored in Git. `hf download` puts them in `ship/hf`, which is where Phronesis looks by default. Use `--model-dir` to point somewhere else.
+The first run downloads the model weights (about 1 GB) from Hugging Face, checks their SHA-256 and keeps them in your user cache: `%LOCALAPPDATA%\phronesis\model` on Windows, `~/.cache/phronesis/model` elsewhere. Set `PHRONESIS_MODEL_DIR` to use a folder you already have. `phronesis doctor` never downloads anything.
+
+Once the weights are cached, Phronesis sends no traffic and runs nothing by itself. It prints the Nmap command for the script it picks. Nmap is only needed for live scans:
+
+| OS | Nmap |
+|---|---|
+| Windows | `winget install --id Insecure.Nmap --exact`, or Nmap inside WSL |
+| macOS | `brew install nmap` |
+| Debian, Ubuntu | `sudo apt install nmap` |
+| Fedora | `sudo dnf install nmap` |
+| Arch | `sudo pacman -S nmap` |
+| openSUSE | `sudo zypper install nmap` |
 
 ## Pipe it straight from Nmap
 

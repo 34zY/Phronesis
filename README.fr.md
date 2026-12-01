@@ -49,23 +49,32 @@ Mesuré sur un CPU 8 cœurs : 2,3 Go de RAM une fois le modèle chargé, 3,2 Go 
 
 ## Démarrage rapide
 
-```powershell
-git clone https://github.com/34zY/Phronesis.git
-cd Phronesis
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install torch
-python -m pip install -r requirements.txt
-python -m pip install -e .
-hf download 34zY/Phronesis --local-dir ship/hf
-phronesis --xml examples/quickstart-scan.xml --top 8
+Sous Linux, installez d'abord la version CPU de PyTorch : la version par défaut tire plusieurs Go de bibliothèques CUDA.
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install phronesis-nse
 ```
 
-Sous Linux ou macOS, activez l'environnement avec `source .venv/bin/activate`.
+Sous Windows et macOS, `python -m pip install phronesis-nse` suffit.
 
-La dernière commande lit un XML de démonstration, sans aucun trafic réseau. Elle affiche le script retenu et la commande Nmap à lancer.
+```bash
+phronesis doctor                      # vérifie Python, PyTorch, les poids, Nmap et la bibliothèque NSE
+phronesis --xml scan.xml --top 8      # n'importe quel XML Nmap, par ex. : nmap -oX scan.xml -sV <cible>
+```
 
-Les poids ne sont pas versionnés dans Git. `hf download` les dépose dans `ship/hf`, là où Phronesis les cherche par défaut. Pour un autre dossier, passez `--model-dir`.
+Le premier lancement télécharge les poids du modèle (environ 1 Go) depuis Hugging Face, vérifie leur SHA-256 et les garde dans le cache utilisateur : `%LOCALAPPDATA%\phronesis\model` sous Windows, `~/.cache/phronesis/model` ailleurs. Définissez `PHRONESIS_MODEL_DIR` pour utiliser un dossier déjà présent. `phronesis doctor` ne télécharge jamais rien.
+
+Une fois les poids en cache, Phronesis n'envoie aucun trafic et ne lance rien seul : il affiche la commande Nmap du script choisi. Nmap n'est nécessaire que pour les scans en direct :
+
+| OS | Nmap |
+|---|---|
+| Windows | `winget install --id Insecure.Nmap --exact`, ou Nmap dans WSL |
+| macOS | `brew install nmap` |
+| Debian, Ubuntu | `sudo apt install nmap` |
+| Fedora | `sudo dnf install nmap` |
+| Arch | `sudo pacman -S nmap` |
+| openSUSE | `sudo zypper install nmap` |
 
 ## Directement derrière Nmap
 

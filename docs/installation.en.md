@@ -33,50 +33,23 @@ These figures come from a real measurement. On CPU, Phronesis loads the weights 
 !!! tip "PyTorch without a GPU"
     On Linux, `pip install torch` downloads a large CUDA build by default. For CPU only: `pip install torch --index-url https://download.pytorch.org/whl/cpu`. On Windows, the default wheel works fine for CPU.
 
-## Get the code
+## Get the code and install
 
 ```bash
-git clone https://github.com/34zY/Phronesis.git
-cd Phronesis
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu   # Linux, CPU only
+python -m pip install phronesis-nse
+phronesis doctor
 ```
 
-The weights are not in the Git repository. Download them from Hugging Face into `ship/hf`, where Phronesis looks for them by default:
+On Windows and macOS, skip the PyTorch line: `pip install phronesis-nse` installs it. The first run downloads the weights from Hugging Face into the user cache (about 1 GB) and checks their SHA-256. `PHRONESIS_MODEL_DIR` points to a folder you already have. `phronesis doctor` reports what is missing and never downloads.
 
-```bash
-python -m pip install huggingface_hub
-hf download 34zY/Phronesis --local-dir ship/hf
-```
-
-## Install the package
-
-=== "Windows"
-
-    ```powershell
-    python -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    python -m pip install --upgrade pip
-    python -m pip install torch
-    python -m pip install -r requirements.txt
-    python -m pip install -e .
-    ```
-
-=== "Linux and macOS"
-
-    ```bash
-    python -m venv .venv
-    source .venv/bin/activate
-    python -m pip install --upgrade pip
-    python -m pip install torch
-    python -m pip install -r requirements.txt
-    python -m pip install -e .
-    ```
-
-Installing creates the `phronesis` command. You can also run the script directly with `python nmap_select.py`.
+Tested so far: Windows 11 with Python 3.11, and Kali Linux with Python 3.14. Not tested yet: macOS, Python 3.10 and 3.12.
 
 ## Where the files are
 
 | Item | Location |
 |---|---|
+| Downloaded weights (`pip install`) | `%LOCALAPPDATA%\phronesis\model` on Windows, `~/.cache/phronesis/model` elsewhere |
 | Safetensors weights, tokenizer and chat template | `ship/hf/` |
 | Alternative weights | `model/`, used if `ship/hf/` is missing |
 | Bundled NSE library | `nse-library/` |
