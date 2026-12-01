@@ -2,6 +2,8 @@
 
 ![Phronesis, sélecteur de scripts NSE pour Nmap](assets/phronesis-banner.webp)
 
+
+<img src="assets/explainer-fr.svg" alt="Animation pas à pas : un état de scan entre, Phronesis classe les scripts NSE pour chaque port" width="760">
 </div>
 
 <div class="ph-hero" markdown="1">

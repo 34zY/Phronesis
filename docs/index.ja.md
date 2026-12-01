@@ -2,6 +2,8 @@
 
 ![Phronesis、Nmap 用 NSE スクリプトセレクター](assets/phronesis-banner.webp)
 
+
+<img src="assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 </div>
 
 <div class="ph-hero" markdown="1">
