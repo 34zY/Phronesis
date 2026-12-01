@@ -42,7 +42,7 @@ Ein Stern, ein Like oder eine kurze Rückmeldung zu deinem Einsatz hilft schon s
 | Festplatte | 3 GB | 4 GB mit dem GGUF |
 | GPU | keine | optional |
 
-Gemessen auf einer CPU mit 8 Kernen: 2,6 GB RAM nach dem Laden des Modells, 3,6 GB in der Spitze, im Median 0,37 s pro Port. Mehr dazu unter [Installation](docs/installation.de.md#mindestkonfiguration).
+Gemessen auf einer CPU mit 8 Kernen: 2,6 GB RAM nach dem Laden des Modells, 3,6 GB in der Spitze, im Median 1,7 bis 2,6 s pro Port (3 bis 5 Kandidaten). Mehr dazu unter [Installation](docs/installation.de.md#mindestkonfiguration).
 
 ## Schnellstart
 

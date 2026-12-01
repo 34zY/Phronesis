@@ -25,7 +25,7 @@ Le modèle Safetensors pèse environ 988 Mo, le GGUF Q8_0 environ 506 Mo. Un GPU
 | GPU | aucun | facultatif, CUDA |
 | Nmap | seulement pour scanner en direct | |
 
-Ces chiffres viennent d'une mesure réelle. Sur CPU, Phronesis charge les poids en float32 : le processus occupe 2,6 Go de RAM après chargement, avec un pic de 3,6 Go en notant un port à 14 candidats. Le serveur `llama.cpp` du GGUF culmine à 650 Mo. La machine de test est un Intel Core à 8 cœurs et 16 threads, sous Windows 11, avec Python 3.11 et PyTorch 2.6. La notation y prend une médiane de 0,37 s par port à 3 à 5 candidats, et environ 9 s à 14 candidats. Un processeur plus lent allonge ces temps sans changer les résultats.
+Ces chiffres viennent d'une mesure réelle. Sur CPU, Phronesis charge les poids en float32 : le processus occupe 2,6 Go de RAM après chargement, avec un pic de 3,6 Go en notant un port à 14 candidats. Le serveur `llama.cpp` du GGUF culmine à 650 Mo. La machine de test est un Intel Core à 8 cœurs et 16 threads, sous Windows 11, avec Python 3.11 et PyTorch 2.6. La notation y prend une médiane de 1,7 à 2,6 s par port à 3 à 5 candidats, et environ 6,8 s à 14 candidats. Un processeur plus lent allonge ces temps sans changer les résultats.
 
 !!! note "PyTorch s'installe à part"
     `requirements.txt` ne fixe pas PyTorch, pour ne pas casser une installation CUDA existante. Installez la version adaptée à votre machine depuis le [sélecteur officiel PyTorch](https://pytorch.org/get-started/locally/), puis le reste.
@@ -91,7 +91,7 @@ L'installation crée la commande `phronesis`. Vous pouvez aussi lancer le script
 phronesis --xml examples/quickstart-scan.xml --top 8
 ```
 
-Le modèle se charge, choisit un script ou `STOP`, puis affiche la commande Nmap correspondante sans l'exécuter. Cette commande n'envoie aucun trafic. Après le chargement du modèle, la notation prend sur CPU une médiane de 0,37 s par port à 3 à 5 candidats, et environ 9 s à 14 candidats.
+Le modèle se charge, choisit un script ou `STOP`, puis affiche la commande Nmap correspondante sans l'exécuter. Cette commande n'envoie aucun trafic. Après le chargement du modèle, la notation prend sur CPU une médiane de 1,7 à 2,6 s par port à 3 à 5 candidats, et environ 6,8 s à 14 candidats.
 
 Pour vérifier la bibliothèque NSE et son état :
 

@@ -42,7 +42,7 @@ Une étoile, un like ou un retour sur votre usage, ça aide déjà beaucoup.
 | Disque | 3 Go | 4 Go avec le GGUF |
 | GPU | aucun | facultatif |
 
-Mesuré sur un CPU 8 cœurs : 2,6 Go de RAM une fois le modèle chargé, 3,6 Go en pic, 0,37 s par port en médiane. Le détail est dans [Installation](docs/installation.md#configuration-minimale).
+Mesuré sur un CPU 8 cœurs : 2,6 Go de RAM une fois le modèle chargé, 3,6 Go en pic, 1,7 à 2,6 s par port en médiane (3 à 5 candidats). Le détail est dans [Installation](docs/installation.md#configuration-minimale).
 
 ## Démarrage rapide
 

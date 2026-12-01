@@ -96,7 +96,7 @@ phronesis update-db --rollback
 
 - Une probabilité dépend de la liste fournie; ajouter un candidat change les valeurs.
 - Le score est une somme de log-probabilités, sans normalisation par la longueur : un identifiant long peut être légèrement pénalisé.
-- Sur CPU, le modèle tourne en float32. La notation coûte une médiane de 0,37 s par port sur le split test, avec 3 à 5 candidats, prompt compris (version précédente, même architecture). Le coût croît avec le nombre de candidats et la longueur du prompt.
+- Sur CPU, le modèle tourne en float32. La notation coûte une médiane de 1,7 à 2,6 s par port sur le split test, avec 3 à 5 candidats, prompt compris, et environ 6,8 s avec 14 candidats. Le coût croît avec le nombre de candidats et la longueur du prompt.
 - Un port avec plus de 14 candidats ou plus de 1 572 jetons de prompt sort de la plage d'entraînement. `suggest` le signale par un avertissement et par `"in_training_range": false` en JSONL. Hors entraînement, sur le jeu de contrôle, le top-1 strict tombe à 13,7 %.
 - Les templates ne peuvent pas contourner les filtres de sécurité.
 - `update-db` vérifie l'intégrité par hash et commit, pas l'authenticité d'une source compromise.

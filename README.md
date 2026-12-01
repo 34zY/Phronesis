@@ -42,7 +42,7 @@ A star, a like or a word about how you use it already goes a long way.
 | Disk | 3 GB | 4 GB with the GGUF |
 | GPU | none | optional |
 
-Measured on an 8-core CPU: 2.6 GB of RAM once the model is loaded, 3.6 GB at peak, 0.37 s per port (median). More in [Installation](docs/installation.en.md#minimum-configuration).
+Measured on an 8-core CPU: 2.6 GB of RAM once the model is loaded, 3.6 GB at peak, 1.7 to 2.6 s per port (median, 3 to 5 candidates). More in [Installation](docs/installation.en.md#minimum-configuration).
 
 ## Quickstart
 

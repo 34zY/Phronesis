@@ -25,7 +25,7 @@ El modelo Safetensors ocupa unos 988 MB y el GGUF Q8_0 unos 506 MB. No hace falt
 | GPU | ninguna | opcional, CUDA |
 | Nmap | solo para escanear en directo | |
 
-Estas cifras salen de una medición real. En CPU, Phronesis carga los pesos en float32: el proceso ocupa 2,6 GB de RAM tras la carga, con un pico de 3,6 GB al puntuar un puerto con 14 candidatos. El servidor `llama.cpp` del GGUF llega como máximo a 650 MB. La máquina de prueba es un Intel Core de 8 núcleos y 16 hilos, con Windows 11, Python 3.11 y PyTorch 2.6. La puntuación tarda una mediana de 0,37 s por puerto con 3 a 5 candidatos, y unos 9 s con 14 candidatos. Un procesador más lento alarga estos tiempos sin cambiar los resultados.
+Estas cifras salen de una medición real. En CPU, Phronesis carga los pesos en float32: el proceso ocupa 2,6 GB de RAM tras la carga, con un pico de 3,6 GB al puntuar un puerto con 14 candidatos. El servidor `llama.cpp` del GGUF llega como máximo a 650 MB. La máquina de prueba es un Intel Core de 8 núcleos y 16 hilos, con Windows 11, Python 3.11 y PyTorch 2.6. La puntuación tarda una mediana de 1,7 a 2,6 s por puerto con 3 a 5 candidatos, y unos 6,8 s con 14 candidatos. Un procesador más lento alarga estos tiempos sin cambiar los resultados.
 
 !!! note "PyTorch se instala aparte"
     `requirements.txt` no fija PyTorch, para no romper una instalación CUDA que ya tengas. Instala la versión adecuada para tu máquina desde el [selector oficial de PyTorch](https://pytorch.org/get-started/locally/) y después el resto.
@@ -91,7 +91,7 @@ La instalación crea el comando `phronesis`. También puedes lanzar el script di
 phronesis --xml examples/quickstart-scan.xml --top 8
 ```
 
-El modelo se carga, elige un script o `STOP` y muestra el comando de Nmap correspondiente sin ejecutarlo. Este comando no envía tráfico. Tras la carga del modelo, la puntuación en CPU tarda una mediana de 0,37 s por puerto con 3 a 5 candidatos, y unos 9 s con 14 candidatos.
+El modelo se carga, elige un script o `STOP` y muestra el comando de Nmap correspondiente sin ejecutarlo. Este comando no envía tráfico. Tras la carga del modelo, la puntuación en CPU tarda una mediana de 1,7 a 2,6 s por puerto con 3 a 5 candidatos, y unos 6,8 s con 14 candidatos.
 
 Para comprobar la biblioteca NSE y su estado:
 

@@ -25,7 +25,7 @@ Safetensors 模型约 988 MB，GGUF Q8_0 约 506 MB。分析 XML 不需要 GPU�
 | GPU | 不需要 | 可选，CUDA |
 | Nmap | 仅实时扫描需要 | |
 
-这些数字来自实际测量。在 CPU 上，Phronesis 以 float32 加载权重：加载后进程占用 2.6 GB 内存，为一个有 14 个候选的端口打分时峰值为 3.6 GB。GGUF 的 `llama.cpp` 服务器峰值为 650 MB。测试机器是 8 核 16 线程的 Intel Core，运行 Windows 11、Python 3.11 和 PyTorch 2.6。在这台机器上，每个端口 3 到 5 个候选时打分中位数为 0.37 s，14 个候选时约 9 s。处理器较慢只会延长耗时，不会改变结果。
+这些数字来自实际测量。在 CPU 上，Phronesis 以 float32 加载权重：加载后进程占用 2.6 GB 内存，为一个有 14 个候选的端口打分时峰值为 3.6 GB。GGUF 的 `llama.cpp` 服务器峰值为 650 MB。测试机器是 8 核 16 线程的 Intel Core，运行 Windows 11、Python 3.11 和 PyTorch 2.6。在这台机器上，每个端口 3 到 5 个候选时打分中位数为 1.7 到 2.6 s，14 个候选时约 6.8 s。处理器较慢只会延长耗时，不会改变结果。
 
 !!! note "PyTorch 需要单独安装"
     `requirements.txt` 没有固定 PyTorch，以免破坏已有的 CUDA 安装。请先从 [PyTorch 官方选择器](https://pytorch.org/get-started/locally/)安装适合你机器的版本，再安装其余依赖。
@@ -91,7 +91,7 @@ hf download 34zY/Phronesis --local-dir ship/hf
 phronesis --xml examples/quickstart-scan.xml --top 8
 ```
 
-模型加载后会选择一个脚本或 `STOP`，然后显示对应的 Nmap 命令，但不执行。这条命令不发送任何流量。模型加载完成后，在 CPU 上每个端口 3 到 5 个候选时打分中位数为 0.37 s，14 个候选时约 9 s。
+模型加载后会选择一个脚本或 `STOP`，然后显示对应的 Nmap 命令，但不执行。这条命令不发送任何流量。模型加载完成后，在 CPU 上每个端口 3 到 5 个候选时打分中位数为 1.7 到 2.6 s，14 个候选时约 6.8 s。
 
 检查 NSE 库及其状态：
 
