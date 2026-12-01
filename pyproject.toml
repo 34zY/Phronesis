@@ -11,9 +11,13 @@ dependencies = [
   "transformers==5.15.1",
   "safetensors==0.8.0",
   "PyYAML>=6,<7",
+  # PyPI fournit des wheels torch pour Windows, macOS et Linux. Sous Linux, la doc
+  # indique l'index CPU pour eviter le build CUDA (pas d'index personnalise ici).
+  "torch",
 ]
 
 [project.optional-dependencies]
+# Garde pour compatibilite avec `pip install phronesis-nse[torch]` ; torch est deja requis.
 torch = ["torch"]
 test = ["pytest>=8,<10"]
 
@@ -22,6 +26,14 @@ phronesis = "nmap_select:main"
 
 [tool.setuptools]
 py-modules = ["nmap_select"]
+# Le code lit ses ressources a cote de nmap_select.py (ROOT) : elles sont installees au meme
+# niveau dans site-packages. Liste explicite : tests, reports, runs, exports, research,
+# .venv-grpo, ship, models et internal-docs ne sont jamais embarques.
+packages = ["nseft", "nse-library", "data", "configs"]
+include-package-data = false
 
-[tool.setuptools.packages.find]
-include = ["nseft*"]
+[tool.setuptools.package-data]
+nseft = ["calibration.json"]
+"nse-library" = ["**/*"]
+data = ["**/*"]
+configs = ["edge.json"]

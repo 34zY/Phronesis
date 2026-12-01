@@ -30,6 +30,7 @@ from nseft.scoring import (TRAINED_MAX_CANDIDATES, TRAINED_MAX_PROMPT_TOKENS, in
                            load_calibration, rank_candidates, softmax)
 from nseft.services import infer_families
 from nseft.templates import apply_templates, load_templates
+from nseft.weights import WeightsError, resolve_model_dir
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -38,8 +39,7 @@ CAT = ROOT / "data/nse-catalog.jsonl"
 WINDOWS = os.name == "nt"
 SCRIPTS_DIR = legacy_scripts_dir()
 PERSONAL_DIR = Path(os.environ.get("NSE_PERSONAL", "D:/nse-scripts" if WINDOWS else "~/nse-scripts")).expanduser()
-MODEL_DIR = next((path for path in (ROOT / "ship/hf", ROOT / "model")
-                  if (path / "model.safetensors").is_file()), None)
+MODEL_DIR = resolve_model_dir(download=False, repo_root=ROOT)
 FAMILY = {
     "http": ("http-", "ssl-", "vhost-", "banner"), "https": ("http-", "ssl-", "banner"),
     "ssh": ("ssh", "ssh2-", "banner"), "ftp": ("ftp-", "banner"),
@@ -398,6 +398,9 @@ def index_main(argv):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "doctor":
+        from nseft.doctor import main as doctor_main
+        return doctor_main(argv[1:])
     suggest_mode = bool(argv and argv[0] == "suggest")
     if suggest_mode:
         argv = argv[1:]
@@ -556,6 +559,12 @@ def main(argv=None):
         return 1
     device = args.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
     model_dir = Path(args.model_dir).resolve() if args.model_dir else MODEL_DIR
+    if model_dir is None and not args.model_dir:
+        try:
+            model_dir = resolve_model_dir(download=True, repo_root=ROOT)
+        except WeightsError as exc:
+            logger.error(f"modèle Phronesis : {exc}")
+            return 1
     if model_dir is None or not (model_dir / "model.safetensors").is_file():
         logger.error("modèle Phronesis introuvable ; utiliser --model-dir")
         return 1
