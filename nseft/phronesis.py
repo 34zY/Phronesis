@@ -8,6 +8,10 @@ SYSTEM_PROMPT = (
 )
 
 
+class UnlistedAction(ValueError):
+    """Well-formed answer naming an action that is not a candidate."""
+
+
 def parse_action(text, candidates):
     try:
         result = json.loads(text)
@@ -17,7 +21,7 @@ def parse_action(text, candidates):
         raise ValueError("Phronesis response must contain a string action")
     allowed = {candidate["script_id"] for candidate in candidates} | {"STOP"}
     if result["action"] not in allowed:
-        raise ValueError("Phronesis selected an action outside the candidate list")
+        raise UnlistedAction("Phronesis selected an action outside the candidate list")
     return result["action"]
 
 

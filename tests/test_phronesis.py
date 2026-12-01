@@ -1,6 +1,6 @@
 import pytest
 
-from nseft.phronesis import parse_action
+from nseft.phronesis import UnlistedAction, parse_action
 
 
 @pytest.fixture
@@ -28,3 +28,11 @@ def test_phronesis_accepts_candidate_or_stop(answer, expected, candidates):
 def test_phronesis_rejects_invalid_or_unlisted_actions(answer, candidates):
     with pytest.raises(ValueError):
         parse_action(answer, candidates)
+
+
+def test_unlisted_action_is_distinguishable_from_malformed_output(candidates):
+    with pytest.raises(UnlistedAction):
+        parse_action('{"action":"http-server"}', candidates)
+    with pytest.raises(ValueError) as malformed:
+        parse_action("not json", candidates)
+    assert not isinstance(malformed.value, UnlistedAction)

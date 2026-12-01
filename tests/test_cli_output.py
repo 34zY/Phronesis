@@ -132,3 +132,26 @@ def test_profile_unknown_key_is_a_usage_error(tmp_path):
 def test_version(capsys):
     assert nmap_select.main(["--version"]) == 0
     assert "phronesis" in capsys.readouterr().out
+
+def test_unlisted_model_action_is_treated_as_stop(monkeypatch, tmp_path, capsys):
+    pytest.importorskip("torch")
+    import nseft.phronesis as phronesis
+
+    def unlisted(*args):
+        raise phronesis.UnlistedAction("outside the candidate list")
+
+    monkeypatch.setattr(phronesis, "load_model", lambda *args: (None, None))
+    monkeypatch.setattr(phronesis, "choose_action", unlisted)
+    (tmp_path / "model.safetensors").write_bytes(b"")
+    xml = tmp_path / "scan.xml"
+    xml.write_text(
+        '<nmaprun><host><status state="up"/><address addr="192.0.2.10" addrtype="ipv4"/>'
+        '<ports><port protocol="tcp" portid="80"><state state="open"/>'
+        '<service name="http"/></port></ports></host></nmaprun>',
+        encoding="utf-8")
+    code = nmap_select.main(["--xml", str(xml), "--model-dir", str(tmp_path),
+                             "--format", "lines", "--no-color"])
+    captured = capsys.readouterr()
+    assert code == 0
+    assert "STOP" in captured.out
+    assert "traité comme STOP" in captured.err

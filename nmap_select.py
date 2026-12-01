@@ -553,7 +553,7 @@ def main(argv=None):
 
     try:
         import torch
-        from nseft.phronesis import choose_action, load_model
+        from nseft.phronesis import UnlistedAction, choose_action, load_model
     except ImportError as exc:
         logger.error(f"environnement d'inférence incomplet ({exc})")
         return 1
@@ -710,6 +710,9 @@ def main(argv=None):
         else:
             try:
                 action = choose_action(model, tokenizer, state, cands)
+            except UnlistedAction as exc:
+                logger.warn(f"port {ps['port']}/{ps.get('protocol', 'tcp')} : {exc}, traité comme STOP")
+                action = "STOP"
             except ValueError as exc:
                 logger.error(f"port {ps['port']}/{ps.get('protocol', 'tcp')} : sortie Phronesis invalide ({exc})")
                 records.append({"host": host, "port": ps["port"],
