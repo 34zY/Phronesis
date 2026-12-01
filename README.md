@@ -16,6 +16,12 @@
 <img src="website/assets/phronesis-banner.webp" alt="Phronesis" width="760">
 <br>
 
+**Phronesis · 0.5B** · Nmap on steroids, AI-driven NSE script selection<br>
+Self-trained · SFT · RL distillation<br>
+94.2 % in-sample (171 lab contexts) · 92.5 % useful script in the top 5 (80 contexts, not a clean holdout)<br>
+GGUF · Safetensors
+<br>
+
 <img src="website/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
 <p align="center">
