@@ -107,6 +107,7 @@ phronesis --xml examples/quickstart-scan.xml --top 8
 | 页面 | 用途 |
 |---|---|
 | [使用方法](guide/utilisation.md) | 选项、输出格式、管道、退出码 |
+| [MCP 与 Claude 技能](mcp.md) | Claude 连接器、技能、限制与故障排查 |
 | [NSE 脚本库](guide/bibliotheque-nse.md) | 自带脚本、个人脚本、更新 |
 | [模型说明](modele.md) | 输入格式、预期输出、llama.cpp |
 | [基准测试](benchmark.md) | 数据、方法、局限 |

@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="docs/assets/explainer-en.svg" alt="Animation: how Phronesis picks NSE scripts" width="760">
 
 # Phronesis
 
@@ -148,6 +149,10 @@ Personal scripts that are documented and safe get picked up from their own folde
 - Q8_0 GGUF, about 506 MB, for `llama.cpp` with `--jinja`.
 
 Without a grammar, the GGUF sometimes writes an invalid answer (8.2 % of the test contexts). A `json_schema` that limits `action` to the candidate ids and `STOP` brings invalid outputs down to 0 % and agreement with the best action to 94.2 % on the test set. Use it.
+
+## MCP and Claude skill
+
+Use Phronesis from Claude to rank NSE scripts from Nmap XML without executing a scan. The connector and skill setup are in the [MCP guide](docs/mcp.en.md).
 
 ## Documentation
 

@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="docs/assets/explainer-en.svg" alt="Animation: how Phronesis picks NSE scripts" width="760">
 
 # Phronesis
 
@@ -148,6 +149,10 @@ phronesis update-db --registry nseft-sources.json --source nmap-official-tarball
 - Q8_0 GGUF：約 506 MB。`llama.cpp` で `--jinja` を付けて使います。
 
 文法の制約がないと、GGUF は無効な回答を書くことがあります（テストの 8.2 %）。`action` を候補 ID と `STOP` に限定する `json_schema` を使うと、無効な出力は 0 %、テストでの一致率は 94.2 % になります。こちらを使ってください。
+
+## MCP と Claude スキル
+
+Claude から Phronesis を使い、スキャンを実行せずに Nmap XML の NSE スクリプトを順位付けできます。コネクターとスキルの設定は [MCP ガイド](docs/mcp.ja.md)を参照してください。
 
 ## ドキュメント
 

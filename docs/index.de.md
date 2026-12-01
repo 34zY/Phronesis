@@ -107,6 +107,7 @@ Ranking der Kandidaten, bedingte Wahrscheinlichkeiten, Benchmarks und Grenzen.
 | Seite | Wofür |
 |---|---|
 | [Verwendung](guide/utilisation.md) | Optionen, Ausgabeformate, Pipes, Exit-Codes |
+| [MCP und Claude-Skill](mcp.md) | Claude-Connector, Skill, Grenzen und Fehlersuche |
 | [NSE-Bibliothek](guide/bibliotheque-nse.md) | Mitgelieferte Skripte, eigene Skripte, Updates |
 | [Das Modell](modele.md) | Eingabeformat, erwartete Ausgabe, llama.cpp |
 | [Benchmark](benchmark.md) | Zahlen, Protokoll, Grenzen |

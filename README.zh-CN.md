@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="docs/assets/explainer-en.svg" alt="Animation: how Phronesis picks NSE scripts" width="760">
 
 # Phronesis
 
@@ -148,6 +149,10 @@ phronesis update-db --registry nseft-sources.json --source nmap-official-tarball
 - Q8_0 GGUF，约 506 MB，配合 `llama.cpp` 并加上 `--jinja` 使用。
 
 没有语法约束时，GGUF 有时会写出无效的回答（测试场景的 8.2 %）。用 `json_schema` 把 `action` 限定为候选 ID 和 `STOP` 后，无效输出降到 0 %，测试集上的一致率提高到 94.2 %。请使用它。
+
+## MCP 与 Claude 技能
+
+在 Claude 中使用 Phronesis，根据 Nmap XML 为 NSE 脚本排序，无需执行扫描。连接器和技能的设置见 [MCP 指南](docs/mcp.zh.md)。
 
 ## 文档
 

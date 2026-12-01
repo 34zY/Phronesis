@@ -107,6 +107,7 @@ Clasificación de candidatos, probabilidades condicionales, benchmarks y límite
 | Página | Para qué |
 |---|---|
 | [Uso](guide/utilisation.md) | Opciones, formatos de salida, pipes, códigos de salida |
+| [MCP y skill de Claude](mcp.md) | Conector de Claude, skill, límites y resolución de problemas |
 | [Biblioteca NSE](guide/bibliotheque-nse.md) | Scripts incluidos, scripts propios, actualizaciones |
 | [El modelo](modele.md) | Formato de entrada, salida esperada, llama.cpp |
 | [Benchmark](benchmark.md) | Cifras, protocolo, límites |

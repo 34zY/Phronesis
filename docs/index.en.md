@@ -107,6 +107,7 @@ Candidate ranking, conditional probabilities, benchmarks and limits.
 | Page | What it covers |
 |---|---|
 | [Usage](guide/utilisation.md) | Options, output formats, pipes, exit codes |
+| [MCP and Claude skill](mcp.md) | Claude connector, skill, limits and troubleshooting |
 | [NSE library](guide/bibliotheque-nse.md) | Bundled scripts, custom scripts, updates |
 | [The model](modele.md) | Input format, expected output, llama.cpp |
 | [Benchmark](benchmark.md) | Numbers, protocol, limits |

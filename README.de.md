@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="docs/assets/phronesis-banner.webp" alt="Phronesis" width="760">
+<img src="docs/assets/explainer-en.svg" alt="Animation: how Phronesis picks NSE scripts" width="760">
 
 # Phronesis
 
@@ -148,6 +149,10 @@ Dokumentierte und sichere eigene Skripte werden automatisch aus ihrem Ordner üb
 - Q8_0-GGUF, rund 506 MB, für `llama.cpp` mit `--jinja`.
 
 Ohne Grammatik schreibt das GGUF manchmal eine ungültige Antwort (8,2 % der Testkontexte). Ein `json_schema`, das `action` auf die Kandidaten-IDs und `STOP` beschränkt, senkt die ungültigen Ausgaben auf 0 % und hebt die Übereinstimmung im Test auf 94,2 %. Nutze es.
+
+## MCP und Claude-Skill
+
+Phronesis kann in Claude NSE-Skripte aus Nmap-XML ordnen, ohne einen Scan auszuführen. Einrichtung von Connector und Skill: [MCP-Anleitung](docs/mcp.de.md).
 
 ## Dokumentation
 

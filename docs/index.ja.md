@@ -107,6 +107,7 @@ Python 3.10 以上と PyTorch を用意し、環境と依存パッケージを�
 | ページ | 内容 |
 |---|---|
 | [使い方](guide/utilisation.md) | オプション、出力形式、パイプ、終了コード |
+| [MCP と Claude スキル](mcp.md) | Claude コネクター、スキル、制限とトラブルシューティング |
 | [NSE ライブラリ](guide/bibliotheque-nse.md) | 同梱スクリプト、個人スクリプト、更新 |
 | [モデルについて](modele.md) | 入力形式、期待される出力、llama.cpp |
 | [ベンチマーク](benchmark.md) | 数値、手順、制限 |

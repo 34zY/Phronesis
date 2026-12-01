@@ -86,6 +86,7 @@ plugins:
           build: true
           site_description: Nmap NSE script selection conditioned on scan state
           nav_translations:
+            MCP et skill Claude: MCP and Claude skill
             Accueil: Home
             Démarrer: Get started
             Démarrage rapide: Quickstart
@@ -103,6 +104,7 @@ plugins:
           build: true
           site_description: Selección de scripts NSE de Nmap según el estado del escaneo
           nav_translations:
+            MCP et skill Claude: MCP y skill de Claude
             Accueil: Inicio
             Démarrer: Empezar
             Installation: Instalación
@@ -122,6 +124,7 @@ plugins:
           build: true
           site_description: Auswahl von Nmap-NSE-Skripten anhand des Scan-Zustands
           nav_translations:
+            MCP et skill Claude: MCP und Claude-Skill
             Accueil: Startseite
             Démarrer: Erste Schritte
             Démarrage rapide: Schnellstart
@@ -140,6 +143,7 @@ plugins:
           build: true
           site_description: 根据扫描状态挑选 Nmap NSE 脚本
           nav_translations:
+            MCP et skill Claude: MCP 与 Claude 技能
             Accueil: 首页
             Démarrer: 入门
             Installation: 安装
@@ -160,6 +164,7 @@ plugins:
           build: true
           site_description: スキャンの状況に応じて Nmap NSE スクリプトを選ぶ
           nav_translations:
+            MCP et skill Claude: MCP と Claude スキル
             Accueil: ホーム
             Démarrer: はじめに
             Installation: インストール
@@ -202,6 +207,7 @@ nav:
   - Guide:
       - Utilisation: guide/utilisation.md
       - Suggestions et templates: guide/suggestions.md
+      - MCP et skill Claude: mcp.md
       - Bibliothèque NSE: guide/bibliotheque-nse.md
       - Comment ça marche: guide/architecture.md
   - Le modèle: modele.md
