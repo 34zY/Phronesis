@@ -5,6 +5,8 @@
 
 <img src="docs/assets/explainer-fr.svg" alt="Animation pas à pas : un état de scan entre, Phronesis classe les scripts NSE pour chaque port" width="760">
 
+<p align="center"><a href="https://phronesis.34zy.red/"><b>Documentation complète: https://phronesis.34zy.red/</b></a></p>
+
 # Phronesis
 
 **Le prochain script Nmap NSE qui vaut le coup**

@@ -5,6 +5,8 @@
 
 <img src="docs/assets/explainer-en.svg" alt="Animated walkthrough: a scan state goes in, Phronesis ranks the NSE scripts for each port" width="760">
 
+<p align="center"><a href="https://phronesis.34zy.red/"><b>Full documentation: https://phronesis.34zy.red/</b></a></p>
+
 # Phronesis
 
 **次に実行すべき Nmap NSE スクリプトを選ぶ**
