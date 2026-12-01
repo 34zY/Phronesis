@@ -47,25 +47,34 @@
 
 在一台 8 核 CPU 上实测：模型加载后占用 2.3 GB 内存，峰值 3.2 GB，每个端口耗时中位数为 1.7 到 2.6 秒（3 到 5 个候选）。详见[安装说明](docs/installation.zh.md#最低配置)。
 
-## 快速上手
+## Quickstart
 
-```powershell
-git clone https://github.com/34zY/Phronesis.git
-cd Phronesis
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install torch
-python -m pip install -r requirements.txt
-python -m pip install -e .
-hf download 34zY/Phronesis --local-dir ship/hf
-phronesis --xml examples/quickstart-scan.xml --top 8
+On Linux, install the CPU build of PyTorch first. The default Linux wheel pulls several GB of CUDA libraries:
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install phronesis-nse
 ```
 
-在 Linux 或 macOS 上，改用 `source .venv/bin/activate` 激活环境。
+On Windows and macOS, `python -m pip install phronesis-nse` is enough.
 
-最后一条命令读取一个演示用的 XML 文件，不会发出任何网络流量。它会显示选中的脚本，以及你接下来要执行的 Nmap 命令。
+```bash
+phronesis doctor                      # checks Python, PyTorch, weights, Nmap and the NSE library
+phronesis --xml scan.xml --top 8      # any Nmap XML, e.g. from: nmap -oX scan.xml -sV <target>
+```
 
-模型权重没有放进 Git 仓库。`hf download` 会把它们下载到 `ship/hf`，这正是 Phronesis 默认查找的位置。如果放在别处，用 `--model-dir` 指定即可。
+The first run downloads the model weights (about 1 GB) from Hugging Face, checks their SHA-256 and keeps them in your user cache: `%LOCALAPPDATA%\phronesis\model` on Windows, `~/.cache/phronesis/model` elsewhere. Set `PHRONESIS_MODEL_DIR` to use a folder you already have. `phronesis doctor` never downloads anything.
+
+Once the weights are cached, Phronesis sends no traffic and runs nothing by itself. It prints the Nmap command for the script it picks. Nmap is only needed for live scans:
+
+| OS | Nmap |
+|---|---|
+| Windows | `winget install --id Insecure.Nmap --exact`, or Nmap inside WSL |
+| macOS | `brew install nmap` |
+| Debian, Ubuntu | `sudo apt install nmap` |
+| Fedora | `sudo dnf install nmap` |
+| Arch | `sudo pacman -S nmap` |
+| openSUSE | `sudo zypper install nmap` |
 
 ## 直接接在 Nmap 后面
 

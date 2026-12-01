@@ -47,25 +47,34 @@ Una estrella, un like o contarnos cómo lo usas ya ayuda muchísimo.
 
 Medido en una CPU de 8 núcleos: 2,3 GB de RAM con el modelo cargado, 3,2 GB en el pico y una mediana de 1,7 a 2,6 s por puerto (3 a 5 candidatos). Más detalles en [Instalación](docs/installation.es.md#configuración-mínima).
 
-## Primeros pasos
+## Quickstart
 
-```powershell
-git clone https://github.com/34zY/Phronesis.git
-cd Phronesis
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install torch
-python -m pip install -r requirements.txt
-python -m pip install -e .
-hf download 34zY/Phronesis --local-dir ship/hf
-phronesis --xml examples/quickstart-scan.xml --top 8
+On Linux, install the CPU build of PyTorch first. The default Linux wheel pulls several GB of CUDA libraries:
+
+```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install phronesis-nse
 ```
 
-En Linux o macOS, activa el entorno con `source .venv/bin/activate`.
+On Windows and macOS, `python -m pip install phronesis-nse` is enough.
 
-El último comando lee un XML de demostración y no envía ningún paquete a la red. Muestra el script elegido y el comando Nmap que habría que lanzar.
+```bash
+phronesis doctor                      # checks Python, PyTorch, weights, Nmap and the NSE library
+phronesis --xml scan.xml --top 8      # any Nmap XML, e.g. from: nmap -oX scan.xml -sV <target>
+```
 
-Los pesos no están en Git. `hf download` los deja en `ship/hf`, que es donde Phronesis los busca por defecto. Si los tienes en otra carpeta, usa `--model-dir`.
+The first run downloads the model weights (about 1 GB) from Hugging Face, checks their SHA-256 and keeps them in your user cache: `%LOCALAPPDATA%\phronesis\model` on Windows, `~/.cache/phronesis/model` elsewhere. Set `PHRONESIS_MODEL_DIR` to use a folder you already have. `phronesis doctor` never downloads anything.
+
+Once the weights are cached, Phronesis sends no traffic and runs nothing by itself. It prints the Nmap command for the script it picks. Nmap is only needed for live scans:
+
+| OS | Nmap |
+|---|---|
+| Windows | `winget install --id Insecure.Nmap --exact`, or Nmap inside WSL |
+| macOS | `brew install nmap` |
+| Debian, Ubuntu | `sudo apt install nmap` |
+| Fedora | `sudo dnf install nmap` |
+| Arch | `sudo pacman -S nmap` |
+| openSUSE | `sudo zypper install nmap` |
 
 ## Directamente desde Nmap
 
