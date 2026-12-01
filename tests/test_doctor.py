@@ -167,7 +167,7 @@ def test_incomplete_library_reports_local_wheel(healthy, capsys):
     assert doctor.main([]) == 1
     out = capsys.readouterr().out
     assert "KO nse-library" in out
-    assert '"CHEMIN_VERS_WHEEL.whl"' in out
+    assert "--force-reinstall phronesis-nse" in out
 
 
 def test_weights_hash_failure_is_reported(healthy, monkeypatch, capsys):

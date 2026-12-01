@@ -106,7 +106,7 @@ def main(argv=None):
                      and any((library / "scripts").glob("*.nse")))
         report(bool(available), "nse-library",
                "présente (scripts et nselib)" if available else
-               f'absente ou incomplète ; {python} -m pip install --force-reinstall "CHEMIN_VERS_WHEEL.whl" (wheel local du lot A)')
+               f"absente ou incomplète ; réinstaller le paquet : {python} -m pip install --force-reinstall phronesis-nse")
     except OSError as exc:
         report(False, "nse-library", exc)
     return 0 if all(checks) else 1
