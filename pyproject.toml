@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "phronesis-nse"
 version = "0.3.0"
 description = "Choisit un script Nmap NSE utile à partir d'un état de scan"
+readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 keywords = ["nmap", "nse", "nmap-scripts", "pentesting", "recon", "network-security", "llm", "qwen", "fine-tuning"]
 dependencies = [
