@@ -28,7 +28,7 @@ Version actuelle, mesurée en ligne de sortie (in-sample, les contextes ont serv
 | Phronesis GGUF Q8_0, schéma JSON | **94,2 %** | 82,5 % | 0,0000 | 66,7 % | 0 % |
 | Oracle (plafond, non exécutable) | 100 % | 100 % | 0 | 66,7 % | 0 % |
 
-La latence de la version précédente est mesurée sur CPU 16 threads avec 64 Go de RAM : médiane 7,4 s et p95 8,5 s pour le Safetensors, médiane 1,8 s et p95 2,3 s pour le GGUF. La version actuelle n'a pas été remesurée sur CPU. Sur GPU (RTX 4070 Ti SUPER), la médiane de notation par contexte est de 0,56 s sur le test.
+Latence sur CPU (16 threads, 64 Go de RAM), version actuelle : médiane 2,5 s pour le Safetensors (153 contextes de test), médiane 1,7 s et p95 1,9 s pour le GGUF (171 contextes). La version précédente donnait 7,4 s en médiane pour le Safetensors et 1,8 s pour le GGUF, sur un CPU de 16 threads et 64 Go de RAM. Sur GPU (RTX 4070 Ti SUPER), la médiane de notation par contexte est de 0,56 s sur le test.
 
 ## Lecture
 

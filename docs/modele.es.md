@@ -59,7 +59,7 @@ Benchmark sin conexión sobre 171 contextos de laboratorio (57 familias, 3 estad
 
 De los 171 contextos, 114 tienen `STOP` como acción óptima y 57 una acción útil. En las respuestas válidas, la generación libre y el ranking nombran el mismo script en cada contexto de test.
 
-Latencia medida con la versión anterior, en una CPU de 16 hilos con 64 GB de RAM: mediana de 7,4 s y p95 de 8,5 s para el Safetensors; mediana de 1,8 s y p95 de 2,3 s para el GGUF. La versión actual tiene la misma arquitectura, pero su latencia no se ha vuelto a medir. Estos valores dependen de la máquina y de su carga.
+Latencia en CPU (16 hilos, 64 GB de RAM), versión actual: mediana de 2,5 s para el Safetensors (153 contextos), mediana de 1,7 s y p95 de 1,9 s para el GGUF (171 contextos). La versión anterior, en una CPU de 16 hilos y 64 GB de RAM, dio medianas de 7,4 s y 1,8 s. Estos valores dependen de la máquina y de su carga.
 
 Sin esquema, el GGUF devuelve JSON no válido en el 8,2 % de los contextos de test. Con el esquema JSON no devuelve ninguno, y su acuerdo sube del 86,6 % al 94,2 %.
 

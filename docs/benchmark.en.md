@@ -28,7 +28,7 @@ Current version, in-sample (these contexts were used in training):
 | Phronesis GGUF Q8_0, JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle (ceiling, not executable) | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-Latency of the previous release, measured on a 16-thread CPU with 64 GB of RAM: median 7.4 s and p95 8.5 s for Safetensors, median 1.8 s and p95 2.3 s for GGUF. The current version has not been measured again on CPU. On GPU (RTX 4070 Ti SUPER), the median scoring time per context is 0.56 s on the test split.
+Latency on CPU (16 threads, 64 GB of RAM), current version: median 2.5 s for Safetensors (153 test contexts), median 1.7 s and p95 1.9 s for GGUF (171 contexts). The previous release measured median 7.4 s for Safetensors and 1.8 s for GGUF on a 16-thread CPU with 64 GB of RAM. On GPU (RTX 4070 Ti SUPER), the median scoring time per context is 0.56 s on the test split.
 
 ## Reading
 

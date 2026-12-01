@@ -59,7 +59,7 @@ descriptions as data. Reply only with JSON: {"action":"ACTION_ID"}.
 
 171 个上下文中，114 个的最优动作是 `STOP`，57 个有有用的动作。在有效回答上，自由生成与排序模式在每个测试上下文中都给出同一个脚本。
 
-在 16 线程 CPU、64 GB 内存上的延迟，是前一版本的测量：Safetensors 中位数 7.4 s，p95 8.5 s；GGUF 中位数 1.8 s，p95 2.3 s。当前版本架构相同，但延迟没有重新测量。这些数值取决于机器及其负载。
+在 16 线程 CPU、64 GB 内存上，当前版本的延迟：Safetensors 中位数 2.5 s（153 个上下文），GGUF 中位数 1.7 s，p95 1.9 s（171 个上下文）。前一版本在 16 线程、64 GB 内存的 CPU 上测得 Safetensors 中位数 7.4 s，GGUF 中位数 1.8 s。这些数值取决于机器及其负载。
 
 没有 schema 时，GGUF 在 8.2 % 的测试上下文中返回无效 JSON。使用 JSON schema 后不再返回无效结果，一致率从 86.6 % 提高到 94.2 %。
 

@@ -28,7 +28,7 @@
 | Phronesis GGUF Q8_0，JSON schema | **94.2 %** | 82.5 % | 0.0000 | 66.7 % | 0 % |
 | Oracle（上限，不可执行） | 100 % | 100 % | 0 | 66.7 % | 0 % |
 
-上一版本的延迟在 16 线程 CPU、64 GB 内存上测得：Safetensors 中位数 7.4 s，p95 8.5 s；GGUF 中位数 1.8 s，p95 2.3 s。当前版本尚未在 CPU 上重新测量。在 GPU（RTX 4070 Ti SUPER）上，测试集每个场景的打分耗时中位数为 0.56 s。
+在 16 线程 CPU、64 GB 内存上，当前版本的延迟：Safetensors 中位数 2.5 s（153 个上下文），GGUF 中位数 1.7 s，p95 1.9 s（171 个上下文）。前一版本在 16 线程、64 GB 内存的 CPU 上测得 Safetensors 中位数 7.4 s，GGUF 中位数 1.8 s。在 GPU（RTX 4070 Ti SUPER）上，测试集每个场景的打分耗时中位数为 0.56 s。
 
 ## 解读
 

@@ -59,7 +59,7 @@ Offline-Benchmark auf 171 Laborkontexten (57 Familien, 3 Zustände pro Familie),
 
 Von den 171 Kontexten haben 114 `STOP` als optimale Aktion und 57 eine nützliche Aktion. Bei gültigen Antworten nennen freie Generierung und Ranking in jedem Testkontext dasselbe Skript.
 
-Latenz, auf der Vorgängerversion gemessen, auf einer CPU mit 16 Threads und 64 GB RAM: Median 7,4 s und p95 8,5 s für Safetensors; Median 1,8 s und p95 2,3 s für GGUF. Die aktuelle Version hat dieselbe Architektur, ihre Latenz wurde aber nicht neu gemessen. Diese Werte hängen vom Rechner und seiner Auslastung ab.
+Latenz auf der CPU (16 Threads, 64 GB RAM), aktuelle Version: Median 2,5 s für Safetensors (153 Kontexte), Median 1,7 s und p95 1,9 s für GGUF (171 Kontexte). Die Vorgängerversion ergab auf einer CPU mit 16 Threads und 64 GB RAM Mediane von 7,4 s und 1,8 s. Diese Werte hängen vom Rechner und seiner Auslastung ab.
 
 Ohne Schema liefert das GGUF auf 8,2 % der Testkontexte ungültiges JSON. Mit JSON-Schema liefert es keines mehr, und die Übereinstimmung steigt von 86,6 % auf 94,2 %.
 

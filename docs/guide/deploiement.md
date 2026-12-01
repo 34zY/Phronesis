@@ -16,7 +16,7 @@
 - Bibliothèque NSE : environ 25 Mo, dans `nse-library/`.
 - Prévoyez de l'espace pour le modèle, le catalogue NSE et les résultats de scan.
 
-Un GPU n'est pas nécessaire pour l'analyse d'un XML. Le benchmark CPU de la version précédente indique une médiane de 7,4 s par décision avec le Safetensors ; la version actuelle n'a pas encore été mesurée sur CPU. La mémoire disponible doit couvrir le modèle et le contexte envoyé.
+Un GPU n'est pas nécessaire pour l'analyse d'un XML. Sur CPU, la version actuelle met en médiane 2,5 s par décision avec le Safetensors et 1,7 s avec le GGUF. La mémoire disponible doit couvrir le modèle et le contexte envoyé.
 
 ## Installation
 

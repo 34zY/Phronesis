@@ -59,7 +59,7 @@ Offline benchmark on 171 lab contexts (57 families, 3 states per family), all se
 
 Of the 171 contexts, 114 have `STOP` as the optimal action and 57 have a useful action. On valid answers, free generation and the ranking path name the same script on every test context.
 
-Latency, measured on the previous release on a 16-thread CPU with 64 GB of RAM: median 7.4 s and p95 8.5 s for Safetensors; median 1.8 s and p95 2.3 s for GGUF. The current release has the same architecture, and its latency has not been measured again. These values depend on the machine and its load.
+Latency on CPU (16 threads, 64 GB of RAM), current version: median 2.5 s for Safetensors (153 contexts), median 1.7 s and p95 1.9 s for GGUF (171 contexts). The previous release, on a 16-thread CPU with 64 GB of RAM, measured 7.4 s and 1.8 s median. These values depend on the machine and its load.
 
 Without a schema, the GGUF returns invalid JSON on 8.2 % of the test contexts. With the JSON schema it returns none, and its agreement rises from 86.6 % to 94.2 %.
 
