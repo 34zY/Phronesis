@@ -56,7 +56,7 @@ python nmap_select.py --xml examples/quickstart-scan.xml --top 8
 Este comando comprueba que el modelo carga y elige un script del XML de demostración, sin tráfico de red. No reproduce la tabla.
 
 !!! note "Datos de reproducción"
-    Los contextos de entrenamiento y de evaluación no se publican en el repositorio. Los comandos de medición de esta página documentan el protocolo. Los resultados brutos están en `reports/`.
+    Los contextos de entrenamiento y de evaluación no se publican en el repositorio. Los comandos de medición de esta página documentan el protocolo.
 
 ## Sugerencias ordenadas
 

@@ -26,14 +26,11 @@ phronesis = "nmap_select:main"
 
 [tool.setuptools]
 py-modules = ["nmap_select"]
-# Le code lit ses ressources a cote de nmap_select.py (ROOT) : elles sont installees au meme
-# niveau dans site-packages. Liste explicite : tests, reports, runs, exports, research,
-# .venv-grpo, ship, models et internal-docs ne sont jamais embarques.
-packages = ["nseft", "nse-library", "data", "configs"]
+# Le code lit la bibliotheque NSE a cote de nmap_select.py (ROOT). Les poids, les corpus
+# d entrainement et les rapports ne sont jamais embarques.
+packages = ["nseft", "nse-library"]
 include-package-data = false
 
 [tool.setuptools.package-data]
 nseft = ["calibration.json"]
 "nse-library" = ["**/*"]
-data = ["**/*"]
-configs = ["edge.json"]

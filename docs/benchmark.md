@@ -56,7 +56,7 @@ python nmap_select.py --xml examples/quickstart-scan.xml --top 8
 Cette commande vérifie que le modèle se charge et choisit un script sur le XML de démonstration, sans trafic réseau. Ce n'est pas une reproduction du tableau.
 
 !!! note "Données de reproduction"
-    Les contextes d'entraînement et d'évaluation ne sont pas publiés dans le dépôt. Les commandes de mesure de cette page documentent le protocole. Les résultats bruts sont dans `reports/`.
+    Les contextes d'entraînement et d'évaluation ne sont pas publiés dans le dépôt. Les commandes de mesure de cette page documentent le protocole.
 
 ## Suggestions classées
 

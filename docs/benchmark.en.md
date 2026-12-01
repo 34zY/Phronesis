@@ -56,7 +56,7 @@ python nmap_select.py --xml examples/quickstart-scan.xml --top 8
 This command checks that the model loads and picks a script on the demo XML, with no network traffic. It is not a reproduction of the table.
 
 !!! note "Reproduction data"
-    The training and evaluation contexts are not published in the repository. The measurement commands on this page document the protocol. Raw results are in `reports/`.
+    The training and evaluation contexts are not published in the repository. The measurement commands on this page document the protocol.
 
 ## Ranked suggestions
 

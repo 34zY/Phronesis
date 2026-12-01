@@ -56,7 +56,7 @@ python nmap_select.py --xml examples/quickstart-scan.xml --top 8
 Dieser Befehl prüft, dass das Modell lädt und auf dem Demo-XML ein Skript wählt, ganz ohne Netzwerkverkehr. Er ist keine Reproduktion der Tabelle.
 
 !!! note "Reproduktionsdaten"
-    Die Trainings- und Auswertungskontexte sind nicht im Repository veröffentlicht. Die Messbefehle auf dieser Seite dokumentieren das Protokoll. Die Rohergebnisse liegen in `reports/`.
+    Die Trainings- und Auswertungskontexte sind nicht im Repository veröffentlicht. Die Messbefehle auf dieser Seite dokumentieren das Protokoll.
 
 ## Klassifizierte Vorschläge
 
