@@ -1,6 +1,7 @@
 site_name: Phronesis
 site_description: Sélection assistée de scripts NSE pour Nmap, conditionnée à l'état du scan
 site_author: 34zY
+site_url: https://phronesis.34zy.red/
 
 docs_dir: website
 site_dir: site

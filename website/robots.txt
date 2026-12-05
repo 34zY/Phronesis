@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phronesis.34zy.red/sitemap.xml
