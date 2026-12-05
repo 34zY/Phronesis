@@ -726,6 +726,10 @@ def main(argv=None):
             except Exception as exc:
                 logger.error(f"port {ps['port']}/{ps.get('protocol', 'tcp')} : inférence impossible ({exc})")
                 return 1
+            if action == "STOP":
+                # La génération sur-prédit STOP : on garde un script qui bat STOP malgré STOP_MARGIN.
+                action = rank_candidates(model, tokenizer, state, cands,
+                                         calibration["temperature"])[0]["script_id"]
             selected = next((row for row in cands if row["script_id"] == action), None)
             command = command_for(host, ps, selected, library) if selected else None
             if command:

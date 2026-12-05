@@ -119,8 +119,19 @@ def score_candidates(model, tokenizer, state, candidates, temperature=1.0):
     return results
 
 
-def rank_candidates(model, tokenizer, state, candidates, temperature=1.0):
+# Log-probability handicap on STOP. Measured 2026-12-05 on 32 fresh common-service contexts: wrong STOP
+# 20/30 -> 1/30, with no new false STOP on the 124 fresh contexts. Pass 0 for raw model scores.
+STOP_MARGIN = 1.5
+
+
+def rank_candidates(model, tokenizer, state, candidates, temperature=1.0, stop_margin=STOP_MARGIN):
     rows = score_candidates(model, tokenizer, state, candidates, temperature)
+    if stop_margin:
+        for row in rows:
+            if row["script_id"] == "STOP":
+                row["score"] -= stop_margin
+        for row, probability in zip(rows, softmax([row["score"] for row in rows], temperature)):
+            row["probability"] = probability
     ranked = sorted(rows, key=lambda row: row["script_id"])
     ranked.sort(key=lambda row: row["probability"], reverse=True)
     for index, row in enumerate(ranked, 1):

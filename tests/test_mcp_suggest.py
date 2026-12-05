@@ -35,9 +35,9 @@ end
 """
 
 EXPECTED = [
-    ("http-title", 0.331, "official"),
-    ("http-server-header", 0.271, "official"),
-    ("http-methods", 0.177, "official"),
+    ("http-title", 0.333, "official"),
+    ("http-server-header", 0.272, "official"),
+    ("http-methods", 0.178, "official"),
     ("http-internal-admin-panel", 0.099, "personal"),
     ("http-robots.txt", 0.043, "official"),
     ("http-api-version", 0.039, "personal"),

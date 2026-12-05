@@ -128,6 +128,8 @@ The automatic pool includes official scripts in the `safe`, `default`, `discover
 
 The JSON schema setting is the one to use with the GGUF: it removes invalid outputs. On 124 contexts that the model never trained on, the ranking gets the strict top-1 right 13.7 % of the time, and a useful script (reward above 0.01 of the maximum) in the top 3 for 76 % of the 80 contexts that have one. `STOP` is correct on 7 of 44 contexts where nothing is worth running, so the stop decision is the weak point. Those 124 contexts were also used to choose this release, so treat them as a check, not a validation. Full details in the [benchmark](https://phronesis.34zy.red/en/benchmark/).
 
+**STOP margin (main, not yet on PyPI).** The model over-predicts `STOP`. The Python package now handicaps `STOP` by 1.5 in log-probability (`nseft.scoring.STOP_MARGIN`), and the CLI re-checks a generated `STOP` against the ranking. Measured with the real CLI on 32 single-port hosts for common services (FTP to MongoDB, never used in training), labelled with the scripts a pentester runs first: wrong `STOP` went from 20/30 to 2/30, acceptable first choice from 5/32 to 11/32. On the 124 fresh contexts it adds no false `STOP` (0/80) but keeps only 4 of 44 correct `STOP`, and the 32 services were used to pick the margin, so a clean holdout is still owed. Remaining weakness: the model often picks the generic `banner` where a service script (`mysql-info`, `smb-protocols`) is better. The tables above use raw scores (`stop_margin=0`). The GGUF path is unchanged.
+
 ## Usage
 
 Analyze an XML file you already have:
