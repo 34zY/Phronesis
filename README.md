@@ -138,7 +138,7 @@ The JSON schema setting is the one to use with the GGUF: it removes invalid outp
 
 On the 124 fresh contexts: useful top 1 55/80 → 62/80, top 3 63/80 → 67/80, correct `STOP` 4/44 → 7/44, no false `STOP`. HTTP contexts hold (top 3 24/32 both, top 1 21 → 20); the gain is on non-HTTP (top 1 34/48 → 42/48).
 
-Limits: the 0.5 margin was chosen while looking at the 124 fresh contexts, so 7/44 is a ceiling. The test lab shares service types with the training lab (n = 11). "Useful" favours talkative scripts and ignores brute force. On the holdout, AJP moves from `http-title` to `http-robots.txt`. `STOP` is still weak. The GGUF was regenerated from the 0.4.0 weights. The tables above this note describe the 0.3 weights and were not re-measured. 0.4.0 downloads into a new cache folder per weights revision; the old `phronesis/model` folder can be deleted. `pip install phronesis-nse==0.3.2` keeps the 0.3 weights.
+Limits: the 0.5 margin was chosen while looking at the 124 fresh contexts, so 7/44 is a ceiling. The test lab shares service types with the training lab (n = 11). "Useful" favours talkative scripts and ignores brute force. On the holdout, AJP moves from `http-title` to `http-robots.txt`. `STOP` is still weak. The GGUF was regenerated from the 0.4.0 weights. The tables above this note describe the 0.3 weights and were not re-measured. 0.4.0 downloads into a new cache folder per weights revision; the old `phronesis/model` folder can be deleted. `pip install "phronesis-nse<0.4"` keeps the 0.3 weights.
 
 ## Usage
 
