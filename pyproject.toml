@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "phronesis-nse"
-version = "0.3.2"
+version = "0.4.0"
 description = "Choisit un script Nmap NSE utile à partir d'un état de scan"
 readme = "README.md"
 license = {file = "LICENSE"}

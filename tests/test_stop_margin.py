@@ -14,7 +14,7 @@ def fake_scores(stop_score):
 
 
 def test_margin_turns_a_narrow_stop_into_a_script(monkeypatch):
-    monkeypatch.setattr(scoring, "score_candidates", fake_scores(-1.0))  # STOP ahead by 1.0 < 1.5
+    monkeypatch.setattr(scoring, "score_candidates", fake_scores(-1.7))  # STOP ahead by 0.3 < STOP_MARGIN
     assert scoring.rank_candidates(None, None, {}, [], stop_margin=0)[0]["script_id"] == "STOP"
     ranked = scoring.rank_candidates(None, None, {}, [])
     assert ranked[0]["script_id"] == "redis-info"
@@ -22,5 +22,5 @@ def test_margin_turns_a_narrow_stop_into_a_script(monkeypatch):
 
 
 def test_clear_stop_survives_the_margin(monkeypatch):
-    monkeypatch.setattr(scoring, "score_candidates", fake_scores(0.0))  # STOP ahead by 2.0 > 1.5
+    monkeypatch.setattr(scoring, "score_candidates", fake_scores(0.0))  # STOP ahead by 2.0 > STOP_MARGIN
     assert scoring.rank_candidates(None, None, {}, [])[0]["script_id"] == "STOP"

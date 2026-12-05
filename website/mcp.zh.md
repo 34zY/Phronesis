@@ -92,12 +92,12 @@ claude mcp add --transport stdio --scope project phronesis --env PHRONESIS_DEVIC
 
 | 脚本 | 概率 | 来源 |
 |---|---|---|
-| `http-title` | 0.331 | `official` |
-| `http-server-header` | 0.271 | `official` |
-| `http-methods` | 0.177 | `official` |
-| `http-internal-admin-panel` | 0.099 | `personal` |
-| `http-robots.txt` | 0.043 | `official` |
-| `http-api-version` | 0.039 | `personal` |
+| `http-title` | 0.291 | `official` |
+| `http-server-header` | 0.198 | `official` |
+| `http-methods` | 0.182 | `official` |
+| `http-internal-admin-panel` | 0.157 | `personal` |
+| `http-robots.txt` | 0.066 | `official` |
+| `http-aspnet-debug` | 0.051 | `official` |
 
 打印出的建议，不是执行指令：
 

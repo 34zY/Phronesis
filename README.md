@@ -128,15 +128,17 @@ The automatic pool includes official scripts in the `safe`, `default`, `discover
 
 The JSON schema setting is the one to use with the GGUF: it removes invalid outputs. On 124 contexts that the model never trained on, the ranking gets the strict top-1 right 13.7 % of the time, and a useful script (reward above 0.01 of the maximum) in the top 3 for 76 % of the 80 contexts that have one. `STOP` is correct on 7 of 44 contexts where nothing is worth running, so the stop decision is the weak point. Those 124 contexts were also used to choose this release, so treat them as a check, not a validation. Full details in the [benchmark](https://phronesis.34zy.red/en/benchmark/).
 
-**0.3.2: fewer wrong `STOP`.** The model over-predicts `STOP`. 0.3.2 handicaps `STOP` by 1.5 in log-probability (`nseft.scoring.STOP_MARGIN`), re-checks a generated `STOP` against the ranking of the listed candidates, and gives unknown services (`ldap`, `amqp`, MQTT on 1883) their own script prefix instead of only `banner`. Measured with the installed CLI (CPU, torch 2.9.1), 0.3.1 then 0.3.2:
+**0.4.0: retrained on real non-HTTP observations.** Every candidate script was run against a Docker lab of 14 non-HTTP ports (Redis, MariaDB, PostgreSQL, MongoDB, memcached, RabbitMQ, Samba, SNMP, OpenLDAP, FTP, Postfix, BIND, Mosquitto). A script counts as useful when the first line it prints is a result, not an error. The 0.3 weights were fine-tuned with LoRA on those labels, plus the original training contexts anchored to the 0.3 scores so HTTP behaviour moves as little as possible. The `STOP` margin is now 0.5. Measured with the installed CLI (CPU, torch 2.9.1; a fresh `pip install` with torch 2.15 gives the same 0.4.0 numbers), 0.3.2 then 0.4.0:
 
-| Set | Useful or acceptable first choice | Wrong `STOP` |
+| Set | First choice useful or acceptable | Wrong `STOP` |
 |---|---|---|
-| Real Docker lab, 13 non-HTTP services, labels from running every candidate script | 2/13 → 6/13 | 9/13 → 1/13 |
-| 32 common services, expert labels (used to pick the margin) | 5/32 → 14/32 | 20/30 → 3/30 |
-| 28-host holdout written before any tuning, expert labels | 6/28 → 9/28 | 15/28 → 2/28 |
+| Separate Docker test lab, never used for training or tuning (other products and versions, same service types) | 6/11 → 11/11 | 2/11 → 0/11 |
+| 28-host holdout written before any tuning, expert labels | 9/28 → 18/28 | 2/28 → 0/28 |
+| 32 common services, expert labels | 14/32 → 22/32 | 3/30 → 0/30 |
 
-Costs and limits: on the 124 fresh contexts it adds no false `STOP` (0/80) but keeps only 4 of 44 correct `STOP`. The model still often picks the generic `banner` (15 of the 28 holdout hosts), which printed nothing on 9 of the 13 lab services; a handicap on `banner` did not help. Near-ties can flip with the torch version. The tables above use raw scores (`stop_margin=0`). The GGUF path is unchanged.
+On the 124 fresh contexts: useful top 1 55/80 → 62/80, top 3 63/80 → 67/80, correct `STOP` 4/44 → 7/44, no false `STOP`. HTTP contexts hold (top 3 24/32 both, top 1 21 → 20); the gain is on non-HTTP (top 1 34/48 → 42/48).
+
+Limits: the 0.5 margin was chosen while looking at the 124 fresh contexts, so 7/44 is a ceiling. The test lab shares service types with the training lab (n = 11). "Useful" favours talkative scripts and ignores brute force. On the holdout, AJP moves from `http-title` to `http-robots.txt`. `STOP` is still weak. The GGUF was regenerated from the 0.4.0 weights. The tables above this note describe the 0.3 weights and were not re-measured. 0.4.0 downloads into a new cache folder per weights revision; the old `phronesis/model` folder can be deleted. `pip install phronesis-nse==0.3.2` keeps the 0.3 weights.
 
 ## Usage
 

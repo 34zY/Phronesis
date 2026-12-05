@@ -437,7 +437,7 @@ def main(argv=None):
             from importlib.metadata import version
             print(f"phronesis {version('phronesis-nse')}")
         except Exception:
-            print("phronesis 0.3.2")
+            print("phronesis 0.4.0")
         return 0
     if args.top < 1:
         parser.error("--top doit être supérieur ou égal à 1")

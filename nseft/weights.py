@@ -25,7 +25,7 @@ from pathlib import Path
 
 ENV_VAR = "PHRONESIS_MODEL_DIR"
 REPO_ID = "34zY/Phronesis"
-REVISION = "9efc0b33d888078d622be7a01dea26fbf889d48e"
+REVISION = "6b5873e8929027dcebb783bb26b34eab4a53e241"
 WEIGHTS_FILE = "model.safetensors"
 
 # Fichiers nécessaires à l'inférence : nom -> (taille en octets, SHA-256).
@@ -35,7 +35,7 @@ MANIFEST = {
     "generation_config.json": (256, "5d96401f1e0cdfa5d5f5c99bbdaa04e2de719ae512d9570764c9c104ab0e052a"),
     "tokenizer.json": (11421892, "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"),
     "tokenizer_config.json": (751, "e04b9955fe51b42cd5e3155cac468a3dc26b7a4f203f384d89789162fe2ee301"),
-    "model.safetensors": (988097824, "bcb0e6992fc18641ce25fab1d428157fece0d12e6089caf40b5ede014e43939a"),
+    "model.safetensors": (988097824, "87a0484bbc5192072333dab249189209265ceccbcba91afc0d8113a70b642950"),
 }
 
 ACCESS_HELP = (
@@ -54,11 +54,12 @@ def _repo_root() -> Path:
 
 
 def user_cache_dir() -> Path:
+    # One folder per revision: a folder with weights is never modified, so an upgrade must not reuse an older one.
     if os.name == "nt":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        return Path(base) / "phronesis" / "model"
+        return Path(base) / "phronesis" / "model" / REVISION[:12]
     base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-    return Path(base) / "phronesis" / "model"
+    return Path(base) / "phronesis" / "model" / REVISION[:12]
 
 
 def has_weights(path: Path | None) -> bool:

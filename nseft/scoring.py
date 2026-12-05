@@ -119,9 +119,9 @@ def score_candidates(model, tokenizer, state, candidates, temperature=1.0):
     return results
 
 
-# Log-probability handicap on STOP. Measured 2026-12-05 on 32 fresh common-service contexts: wrong STOP
-# 20/30 -> 1/30, with no new false STOP on the 124 fresh contexts. Pass 0 for raw model scores.
-STOP_MARGIN = 1.5
+# Log-probability handicap on STOP. 0.4.0 weights: margins 0 to 1 give the same decisions on the expert service
+# sets (0 wrong STOP); above 0.5, correct STOP on the 124 fresh contexts falls from 7/44 to 0/44. Pass 0 for raw scores.
+STOP_MARGIN = 0.5
 
 
 def rank_candidates(model, tokenizer, state, candidates, temperature=1.0, stop_margin=STOP_MARGIN):
