@@ -49,15 +49,6 @@ GGUF · Safetensors
 
 You give it the state of a scan (open ports, detected services, output already collected) and a list of candidate scripts. It answers with one script id, or `STOP`. The wrapper then prints the matching Nmap command, without running it.
 
-## Support the project
-
-A star, a like or a word about how you use it already goes a long way.
-
-- ⭐ Star it on GitHub: [github.com/34zY/Phronesis](https://github.com/34zY/Phronesis)
-- ❤️ Like the model card: [34zY/Phronesis](https://huggingface.co/34zY/Phronesis)
-- 💖 GitHub Sponsors: [github.com/sponsors/34zY](https://github.com/sponsors/34zY)
-- ☕ Buy me a coffee: [buymeacoffee.com/34zy](https://buymeacoffee.com/34zy)
-
 ## Requirements
 
 | Resource | Minimum | Recommended |
@@ -210,6 +201,15 @@ Use Phronesis from Claude to rank NSE scripts from Nmap XML without executing a 
 - `STOP` is weak on new environments: it is right on 7 of 44 fresh contexts that need no script.
 - `--run` really runs the suggested scripts. Check the command, the script and the target first.
 - Personal NSE scripts are executable code that you provide.
+
+## Support the project
+
+A star, a like or a word about how you use it already goes a long way.
+
+- ⭐ Star it on GitHub: [github.com/34zY/Phronesis](https://github.com/34zY/Phronesis)
+- ❤️ Like the model card: [34zY/Phronesis](https://huggingface.co/34zY/Phronesis)
+- 💖 GitHub Sponsors: [github.com/sponsors/34zY](https://github.com/sponsors/34zY)
+- ☕ Buy me a coffee: [buymeacoffee.com/34zy](https://buymeacoffee.com/34zy)
 
 ## License
 
