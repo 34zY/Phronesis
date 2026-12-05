@@ -1,0 +1,41 @@
+name: Wrong recommendation
+description: Phronesis suggested a useless script, missed an obvious one, or said STOP when a script was worth running.
+title: "[wrong] <service/port>: <what it said> instead of <what you expected>"
+labels: ["wrong-recommendation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are the test set for the next model. Please remove IP addresses, hostnames and anything that identifies a client before posting.
+  - type: input
+    id: service
+    attributes:
+      label: Port and service
+      placeholder: "6379/tcp redis 7.2.4"
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What Phronesis answered
+      placeholder: "STOP"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What you expected, and why
+      placeholder: "redis-info: unauthenticated INFO is the first thing to check"
+    validations:
+      required: true
+  - type: textarea
+    id: scan
+    attributes:
+      label: Nmap output for that port (sanitized)
+      description: The XML or -sV lines for the port. Remove identifying data.
+      render: xml
+  - type: input
+    id: version
+    attributes:
+      label: phronesis-nse version and backend
+      placeholder: "0.3.1, Safetensors (or GGUF with JSON schema)"
