@@ -11,7 +11,8 @@ SERVICE_FAMILIES = {
 PORT_FAMILIES = {80: "http", 443: "https", 8000: "http", 8080: "http",
                  8443: "https", 5000: "http", 9000: "http", 6379: "redis",
                  3306: "mysql", 5432: "postgresql", 11211: "memcached",
-                 27017: "mongodb", 53: "domain", 161: "snmp", 445: "microsoft-ds"}
+                 27017: "mongodb", 53: "domain", 161: "snmp", 445: "microsoft-ds",
+                 1883: "mqtt"}
 
 PRODUCT_PATTERNS = (
     (re.compile(r"nginx|apache|httpd|tomcat|jetty|gunicorn|werkzeug|caddy|traefik|lighttpd|iis|openresty", re.I), "http", 5),
@@ -93,5 +94,8 @@ def infer_families(port):
               for name, values in scores.items() if values["score"] > 0]
     result.sort(key=lambda item: (-item["score"], item["name"]))
     if not result:
-        result = [{"name": "banner", "score": 1, "reasons": ["fallback"]}]
+        # Unknown service: keep its own script prefix (ldap -> ldap-rootdse), as pick_candidates does without families.
+        token = service.split("-")[0].split()[0] if service.strip() else ""
+        result = [{"name": token, "score": 1, "reasons": ["fallback:service"]}] if token else []
+        result.append({"name": "banner", "score": 1, "reasons": ["fallback"]})
     return result

@@ -142,6 +142,9 @@ def test_unlisted_model_action_is_treated_as_stop(monkeypatch, tmp_path, capsys)
 
     monkeypatch.setattr(phronesis, "load_model", lambda *args: (None, None))
     monkeypatch.setattr(phronesis, "choose_action", unlisted)
+    # The unlisted action is never run: the decision goes back to the ranking of the listed candidates.
+    monkeypatch.setattr(nmap_select, "rank_candidates",
+                        lambda *args: [{"script_id": "STOP", "probability": 0.9}])
     (tmp_path / "model.safetensors").write_bytes(b"")
     xml = tmp_path / "scan.xml"
     xml.write_text(
